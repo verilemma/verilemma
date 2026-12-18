@@ -541,6 +541,7 @@ version = "0.1.0-dev"
 name = "verilemma-evidence"
 version = "0.1.0-dev"
 dependencies = [
+ "serde",
  "sha2",
  "tempfile",
 ]

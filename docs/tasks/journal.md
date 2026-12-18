@@ -115,3 +115,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 32 tests passed including tracked, untracked, renamed and lockfile mutations.
 - Limits — A stable tree is required. No immutable snapshot is created.
+
+## VL-010b · 2026-12-19
+- Change — Bound the source digest to policy, specification and a named binary inventory.
+- Test — `sh scripts/check.sh`
+- Result — All 34 tests passed, including replacement of a binary at the same path.
+- Limits — The caller must supply an independently trusted inventory and stable files.

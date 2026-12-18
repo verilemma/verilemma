@@ -1,11 +1,13 @@
 //! Deterministic SHA-256 identities for local verification inputs.
+mod inputs;
 mod source;
+pub use inputs::Inputs;
 pub use source::fingerprint;
 
 use sha2::{Digest, Sha256};
 use std::{fmt, fs::File, io, path::Path};
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Hash([u8; 32]);
 
 impl Hash {
