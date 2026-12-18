@@ -121,3 +121,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 34 tests passed, including replacement of a binary at the same path.
 - Limits — The caller must supply an independently trusted inventory and stable files.
+
+## VL-012a · 2026-12-19
+- Change — Stored raw streams and normalized observations under write-once content addresses.
+- Test — `sh scripts/check.sh`
+- Result — All 37 tests passed including binary stream round trips, altered metadata, missing output and corrupted object reuse.
+- Limits — A trusted directory and independent root digest are required. No signing or filesystem access control is implemented.

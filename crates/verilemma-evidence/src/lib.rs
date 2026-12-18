@@ -35,3 +35,6 @@ impl fmt::Display for Hash {
         Ok(())
     }
 }
+
+mod store;
+pub use store::{Record, Run, Store};

@@ -9,7 +9,8 @@ pub struct Invocation {
     pub args: Vec<OsString>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum ProcessStatus {
     Exited(i32),
     SpawnFailed,
@@ -28,7 +29,8 @@ pub struct Execution {
     pub stderr: Vec<u8>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum Outcome {
     Passed,
     Counterexample,
@@ -36,7 +38,8 @@ pub enum Outcome {
     Unsupported,
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Finding {
     pub property_id: String,
     pub entry: String,
