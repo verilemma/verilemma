@@ -1,5 +1,6 @@
 //! Strict TOML boundary for the experimental planning schema.
 pub mod contracts;
+mod settings;
 
 use serde::Deserialize;
 use std::collections::BTreeMap;
@@ -18,6 +19,8 @@ pub enum Error {
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Manifest {
+    workspace: Option<settings::WorkspaceInput>,
+    backends: Option<settings::Backends>,
     schema_version: u32,
     profiles: BTreeMap<String, Profile>,
     properties: Vec<Declaration>,
@@ -79,5 +82,10 @@ pub fn parse(input: &str) -> Result<Registry, Error> {
             },
         })
         .collect();
-    Registry::new(properties, profiles).map_err(Error::Invalid)
+    Registry::with_settings(
+        properties,
+        profiles,
+        settings::decode(manifest.workspace, manifest.backends),
+    )
+    .map_err(Error::Invalid)
 }

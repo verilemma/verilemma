@@ -1,4 +1,6 @@
 //! Backend-independent declarations. A plan carries no verification result.
+pub mod settings;
+use settings::Settings;
 use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug)]
@@ -18,6 +20,7 @@ pub enum Backend {
 
 #[derive(Debug)]
 pub struct Registry {
+    settings: Settings,
     properties: BTreeMap<String, Property>,
     profiles: BTreeMap<String, BTreeSet<String>>,
 }
@@ -43,6 +46,26 @@ impl Registry {
         properties: Vec<Property>,
         profiles: BTreeMap<String, Vec<String>>,
     ) -> Result<Self, String> {
+        Self::with_settings(properties, profiles, Settings::default())
+    }
+
+    pub fn settings(&self) -> &Settings {
+        &self.settings
+    }
+
+    pub fn with_settings(
+        properties: Vec<Property>,
+        profiles: BTreeMap<String, Vec<String>>,
+        settings: Settings,
+    ) -> Result<Self, String> {
+        if let Some(workspace) = &settings.workspace {
+            workspace.validate()?;
+            for p in &properties {
+                if !workspace.packages.contains(&p.package) {
+                    return Err(format!("{}: package outside workspace selection", p.id));
+                }
+            }
+        }
         if properties.is_empty() || profiles.is_empty() {
             return Err("at least one property and profile are required".into());
         }
@@ -83,6 +106,7 @@ impl Registry {
             requirements.insert(name, required);
         }
         Ok(Self {
+            settings,
             properties: index,
             profiles: requirements,
         })

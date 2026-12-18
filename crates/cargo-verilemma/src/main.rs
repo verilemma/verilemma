@@ -77,6 +77,21 @@ fn run(cli: Cli) -> Result<(), String> {
             };
             let plan = registry.plan(&profile)?;
             println!("Profile {profile} (plan only, no verification performed)");
+            if let Some(w) = &registry.settings().workspace {
+                println!(
+                    "Target {}  packages={}  features={}  all_features={}",
+                    w.target,
+                    w.packages.join(","),
+                    w.features.join(","),
+                    w.all_features
+                );
+            }
+            if let Some(k) = &registry.settings().kani {
+                println!(
+                    "Requested Kani limits: {}s  {} MiB  {} jobs",
+                    k.timeout_secs, k.max_memory_mib, k.jobs
+                );
+            }
             for p in plan {
                 let Backend::Kani { unwind } = p.backend;
                 println!(

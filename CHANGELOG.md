@@ -4,6 +4,8 @@
 
 ### Added
 
+- Validate workspace scope and display requested Kani resource limits in plans (VL-005d).
+
 - Compare plans with a separate contract lock using `plan --contracts PATH` (VL-005c).
 
 - Create a starter manifest with `cargo verilemma init` without overwriting local edits (VL-009c).

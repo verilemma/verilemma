@@ -30,3 +30,22 @@ cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml 
 The optional [v1 contract lock](../../examples/minimal-arithmetic/contracts.lock) records the SHA-256 of the exact manifest bytes and one table per property. Each table names a harness file relative to the manifest directory, its SHA-256, the reviewed assertion, the input domain and distinct required cover labels. Hash the reviewed bytes using `shasum -a 256 FILE`. Changes to formatting also require review. All entries must match before any profile is printed.
 
 The lock is the trust input. Supply it from an independently reviewed location in automation. An editable example lock demonstrates the format only. A match detects file changes but does not validate the reviewer's description, transitive dependencies, Rust symbol resolution or actual reachability. Verification still requires backend evidence.
+
+## Optional workspace and resource settings
+
+Version 1 accepts either or both tables below. Omitting them leaves the corresponding settings unspecified. The planner displays requested settings without resolving Cargo metadata or enforcing execution budgets.
+
+```toml
+[workspace]
+packages = ["minimal-arithmetic"]
+target = "x86_64-unknown-linux-gnu"
+features = []
+all_features = false
+
+[backends.kani]
+timeout_secs = 180
+max_memory_mib = 8192
+jobs = 2
+```
+
+Packages must be distinct and include every property package. The target requires at least three hyphen-separated components. Only syntax is checked. Features default to an empty list and all_features defaults to false. Explicit features must be unique and cannot be combined with all_features enabled. Names use ASCII letters, digits, underscores and hyphens without a leading hyphen. All three Kani limits are required together and accept positive 32-bit unsigned integers.

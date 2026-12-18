@@ -79,3 +79,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh` and `cargo run --locked -p cargo-verilemma -- plan --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock`.
 - Result — Twelve tests passed including changed assertions, domains, cover removal, altered bounds and invalid lock entries. The example displayed both contracts.
 - Limits — Matching assumes a trusted lock and stable local files. It does not prove the declared assertions or execute Kani.
+
+## VL-005d · 2026-12-19
+- Change — Added optional workspace and Kani tables to manifest v1, validated selection consistency and displayed requested settings during planning.
+- Test — `sh scripts/check.sh`.
+- Result — Fourteen tests passed, including backward compatibility and twelve invalid settings cases.
+- Limits — Target validation is syntactic. Cargo resolution and execution budgets are separate tasks.
