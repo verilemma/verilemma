@@ -61,3 +61,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `git push -u origin main dev` and a GitHub repository metadata lookup.
 - Result — Blocked. Shell Git could not resolve github.com and the GitHub connector returned 404.
 - Limits — Remote history and permissions remain unknown. Inspect remote refs before retrying and preserve existing commits.
+
+## VL-009c · 2026-12-19
+- Change — Added exclusive starter manifest creation, a packaged template, CLI regression coverage and a README directory guide.
+- Test — `cargo test --locked -p cargo-verilemma --test init`, `sh scripts/check.sh` and the README init, list and plan commands in a temporary directory.
+- Result — Eight Rust tests passed. The new test covered default and custom paths, preservation of edits and missing parent directories. The walkthrough planned EXAMPLE-01.
+- Limits — The starter uses placeholders and does not resolve Rust symbols or run Kani.

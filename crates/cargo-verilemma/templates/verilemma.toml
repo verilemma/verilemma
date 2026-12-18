@@ -1,0 +1,15 @@
+# Replace these example names and the claim before using this plan.
+schema_version = 1
+
+[profiles.ci]
+require = ["EXAMPLE-01"]
+
+[[properties]]
+id = "EXAMPLE-01"
+package = "example"
+item = "example::add"
+claim = "Overflow returns None"
+backend = "kani"
+entry = "verification::overflow"
+# Choose a limit appropriate to the actual harness.
+bounds = { unwind = 1 }

@@ -1,3 +1,5 @@
+mod init;
+
 use clap::{Parser, Subcommand};
 use std::{env, fs, path::PathBuf, process::ExitCode};
 use verilemma_core::Backend;
@@ -18,6 +20,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Create a starter manifest without overwriting an existing file.
+    Init,
     /// Show every declared property.
     List {
         #[arg(long)]
@@ -32,16 +36,21 @@ enum Command {
 
 fn run(cli: Cli) -> Result<(), String> {
     let path = cli.manifest_path;
-    let input = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
-    let registry =
-        verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))?;
+    let load = || {
+        let input = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+
+        verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
+    };
     match cli.command {
+        Command::Init => return init::create(&path),
         Command::List { .. } => {
+            let registry = load()?;
             for p in registry.properties() {
                 println!("{}  {}", p.id, p.claim);
             }
         }
         Command::Plan { profile } => {
+            let registry = load()?;
             let plan = registry.plan(&profile)?;
             println!("Profile {profile} (plan only, no verification performed)");
             for p in plan {

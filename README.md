@@ -1,6 +1,6 @@
 # Verilemma
 
-Verilemma is a Cargo tool for planning Rust verification work. The current build validates declarations, lists claims and resolves profiles. It does **not** execute Kani or make merge decisions.
+Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It does **not** execute Kani or make merge decisions.
 
 ## Run the first example
 
@@ -15,6 +15,29 @@ cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/ve
 ```
 
 Expect ADD-01 and ADD-02 in that order. Select the smoke profile for ADD-01 alone. Configuration errors exit with code 4. A successful plan only means the declarations were resolved.
+
+## Start a new plan
+
+After building the CLI and adding it to your PATH, run these commands from a Rust project directory.
+
+```sh
+cargo verilemma init
+cargo verilemma list
+cargo verilemma plan
+```
+
+The first command creates `verilemma.toml` and refuses to overwrite an existing file. Use `--manifest-path` to choose a different destination. Replace the sample claim, package, function, harness and unwind limit with your own values. The planner does not check whether the named Rust functions exist.
+
+## Repository layout
+
+| Directory | Responsibility |
+| --- | --- |
+| [cargo-verilemma](crates/cargo-verilemma/) | Cargo subcommand, starter template and CLI tests |
+| [verilemma-config](crates/verilemma-config/) | Strict TOML decoding |
+| [verilemma-core](crates/verilemma-core/) | Property registry and deterministic planning |
+| [minimal-arithmetic](examples/minimal-arithmetic/) | Runnable planning example and draft Kani harnesses |
+| [docs](docs/engineering/) | Architecture, task history and manifest reference |
+| [scripts](scripts/) | Workspace checks and task validation |
 
 ## Engineering
 

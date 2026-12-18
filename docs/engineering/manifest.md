@@ -14,3 +14,7 @@ Use the [complete example](../../examples/minimal-arithmetic/verilemma.toml). By
 | bounds.unwind | Positive u32, a requested limit only |
 
 All fields are required. Unknown fields fail decoding. The CLI validates even unselected profiles. The plan defaults to ci. A plan cannot establish that a symbol exists, that the harness proves the claim or that an unwind limit suffices. The broader RFC schema remains under development.
+
+## Starting a project
+
+Run `cargo verilemma init` to create the [starter manifest](../../crates/cargo-verilemma/templates/verilemma.toml). The destination directory must exist. The command creates the file exclusively and returns code 4 if the destination already exists. It never merges or rewrites declarations. Replace the example property and bounds manually.
