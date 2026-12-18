@@ -11,3 +11,4 @@ workspace = true
 clap.workspace = true
 verilemma-config.workspace = true
 verilemma-core.workspace = true
+verilemma-workspace.workspace = true

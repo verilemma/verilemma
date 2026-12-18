@@ -40,3 +40,7 @@ These controls are planned. The workspace CI job runs ordinary development check
 ## Local execution
 
 The Unix executor starts trusted programs directly with argument vectors and closed stdin. Both pipes share one output budget. It polls nonblocking pipes until EOF and reaps the leader. A deadline, cancellation or excess output triggers group termination. A failed cleanup blocks assessment. The deadline is checked after spawning and during collection. This runner inherits the environment and provides no filesystem or network isolation. It is unsuitable for untrusted submissions.
+
+## Cargo workspace discovery
+
+The workspace crate consumes version 1 Cargo metadata through the bounded executor. It resolves crate roots for selected properties and validates explicitly requested features against workspace members. Normal planning remains independent of Cargo execution.

@@ -29,7 +29,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 
 | ID | State | Deliverable and acceptance test |
 | --- | --- | --- |
-| VL-006a | Open | Resolve package and target via Cargo metadata. Reject ambiguous targets. |
+| VL-006a | Done | Resolve package and target via Cargo metadata. Reject ambiguous targets. |
 | VL-006b | Open | Compare production and verification configuration. Reject unapproved conditional substitutions. |
 | VL-007a | Done | Separate process status, verification outcome and policy decision. Test a mock backend. |
 | VL-007b | Done | Bound output and terminate process trees on cancellation or timeout. |

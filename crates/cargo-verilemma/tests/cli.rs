@@ -70,3 +70,22 @@ fn contract_plan_validates_before_printing() {
         assert!(output.stdout.is_empty());
     }
 }
+
+#[cfg(unix)]
+#[test]
+fn discovers_real_workspace_with_contracts_before_printing() {
+    let out = run(&[
+        "plan",
+        "--cargo-manifest-path",
+        "../../Cargo.toml",
+        "--contracts",
+        "contracts.lock",
+    ]);
+    assert!(out.status.success(), "{:?}", out.stderr);
+    let text = String::from_utf8(out.stdout).unwrap();
+    assert_eq!(text.matches("Cargo target: minimal_arithmetic").count(), 2);
+    assert!(text.contains("minimal-arithmetic/src/lib.rs"));
+    let invalid = run(&["plan", "--cargo-manifest-path", "missing.toml"]);
+    assert_eq!(invalid.status.code(), Some(4));
+    assert!(invalid.stdout.is_empty());
+}

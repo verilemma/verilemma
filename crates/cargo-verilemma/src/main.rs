@@ -34,6 +34,9 @@ enum Command {
         /// Compare all declarations and harness files to a trusted contract lock.
         #[arg(long)]
         contracts: Option<PathBuf>,
+        /// Resolve crate roots against this trusted Cargo.toml using frozen metadata.
+        #[arg(long)]
+        cargo_manifest_path: Option<PathBuf>,
     },
 }
 
@@ -54,7 +57,11 @@ fn run(cli: Cli) -> Result<(), String> {
                 println!("{}  {}", p.id, p.claim);
             }
         }
-        Command::Plan { profile, contracts } => {
+        Command::Plan {
+            profile,
+            contracts,
+            cargo_manifest_path,
+        } => {
             let (registry, bindings) = if let Some(lock_path) = contracts {
                 let lock = fs::read_to_string(&lock_path)
                     .map_err(|e| format!("{}: {e}", lock_path.display()))?;
@@ -76,6 +83,9 @@ fn run(cli: Cli) -> Result<(), String> {
                 (load()?, None)
             };
             let plan = registry.plan(&profile)?;
+            let targets = cargo_manifest_path
+                .map(|path| verilemma_workspace::discover(&path, &registry, &profile))
+                .transpose()?;
             println!("Profile {profile} (plan only, no verification performed)");
             if let Some(w) = &registry.settings().workspace {
                 println!(
@@ -98,6 +108,14 @@ fn run(cli: Cli) -> Result<(), String> {
                     "{}  {}  {} -> {}  kani unwind={unwind}",
                     p.id, p.package, p.item, p.entry
                 );
+                if let Some(resolved) = &targets {
+                    let target = &resolved[&p.id];
+                    println!(
+                        "  Cargo target: {} ({})",
+                        target.name,
+                        target.source.display()
+                    );
+                }
                 if let Some(contracts) = &bindings {
                     let c = &contracts[&p.id];
                     println!(

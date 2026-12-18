@@ -97,3 +97,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test -q --locked -p verilemma-executor --test process` three times and `sh scripts/check.sh`.
 - Result — All five process tests passed on each rerun. All 23 workspace tests passed, including cancellation and a descendant holding inherited pipes after its parent exited.
 - Limits — Trusted tools only. Process groups cannot contain a child that deliberately starts a new session. Linux CI and isolation remain outstanding.
+
+## VL-006a · 2026-12-19
+- Change — Added opt-in Cargo discovery with frozen metadata and explicit workspace membership, feature and target selection.
+- Test — `sh scripts/check.sh` and `cargo run --offline -p cargo-verilemma -- plan --manifest-path examples/minimal-arithmetic/verilemma.toml --cargo-manifest-path Cargo.toml --contracts examples/minimal-arithmetic/contracts.lock`.
+- Result — All 27 tests passed. Both arithmetic properties resolved to the library source. Tests rejected ambiguous binary and library roots, missing members, undeclared features and malformed metadata.
+- Limits — Resolves crate targets only. Function resolution, target triple compatibility and conditional compilation equivalence remain separate.

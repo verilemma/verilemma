@@ -49,3 +49,9 @@ jobs = 2
 ```
 
 Packages must be distinct and include every property package. The target requires at least three hyphen-separated components. Only syntax is checked. Features default to an empty list and all_features defaults to false. Explicit features must be unique and cannot be combined with all_features enabled. Names use ASCII letters, digits, underscores and hyphens without a leading hyphen. All three Kani limits are required together and accept positive 32-bit unsigned integers.
+
+## Cargo target discovery
+
+Pass `--cargo-manifest-path Cargo.toml` to `plan` on Unix for a trusted workspace. This runs `cargo metadata --format-version=1 --no-deps --frozen` with a 30-second timeout and 16 MiB shared output budget. Cargo metadata is optional and can be combined with contract comparisons.
+
+Every package in the workspace selection must be a member and support each requested feature. For selected properties, the first segment of the item must match exactly one library or binary target after converting hyphens to underscores. Integration tests, examples and build scripts cannot satisfy a target. Ambiguity blocks the plan before any output. Resolution stops at the crate root.

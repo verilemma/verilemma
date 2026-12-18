@@ -4,6 +4,8 @@
 
 ### Added
 
+- Resolve workspace members, crate targets and declared feature names with `plan --cargo-manifest-path` (VL-006a).
+
 - Validate workspace scope and display requested Kani resource limits in plans (VL-005d).
 
 - Compare plans with a separate contract lock using `plan --contracts PATH` (VL-005c).
