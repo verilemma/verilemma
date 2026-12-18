@@ -7,3 +7,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 scripts/check_tasks.py`
 - Result — All task records passed the structural checks.
 - Limits — The checker validates record structure. Reviewers assess the evidence.
+
+## VL-004a · 2026-12-19
+- Change — Added the pinned workspace, lockfile, local checks and CI definition.
+- Test — `sh scripts/check.sh`
+- Result — Formatting, Clippy with warnings denied, seven Rust tests and ledger checks passed.
+- Limits — No remote CI run. Local Git initialization was denied by workspace permissions.
