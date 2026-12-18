@@ -19,3 +19,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — Formatting, Clippy with warnings denied, seven Rust tests and ledger checks passed.
 - Limits — No remote CI run. Local Git initialization was denied by workspace permissions.
+
+## VL-002a · 2026-12-19
+- Change — Added checked byte addition and two candidate symbolic harnesses.
+- Test — `cargo test --locked -p minimal-arithmetic`
+- Result — One test passed across all 65,536 ordered input pairs.
+- Limits — Ordinary Rust tests exclude cfg(kani) code.

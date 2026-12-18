@@ -13,7 +13,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-004b | Open | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Active | Set up task commits and verify that main and dev preserve the bootstrap history locally. |
 | VL-004d | Active | Publish main and dev and confirm both upstream branch tips. |
-| VL-002a | Open | Compare byte addition against a widened reference for every input pair. |
+| VL-002a | Done | Compare byte addition against a widened reference for every input pair. |
 | VL-002b | Open | Pin Kani, compiler and CBMC on Linux and record versions and digests. |
 | VL-002c | Open | Run both arithmetic harnesses and a deliberate failing variant with the pinned backend. |
 | VL-002d | Open | Freeze raw pass, failure, timeout, insufficient unwind and unreachable cover outputs. |

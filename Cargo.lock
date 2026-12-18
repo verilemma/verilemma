@@ -3,5 +3,9 @@
 version = 4
 
 [[package]]
+name = "minimal-arithmetic"
+version = "0.1.0-dev"
+
+[[package]]
 name = "verilemma-core"
 version = "0.1.0-dev"
