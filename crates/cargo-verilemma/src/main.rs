@@ -1,3 +1,4 @@
+mod doctor;
 mod init;
 
 use clap::{Parser, Subcommand};
@@ -9,7 +10,7 @@ use verilemma_core::Backend;
     name = "cargo verilemma",
     bin_name = "cargo verilemma",
     version,
-    about = "Inspect verification declarations without running a verifier"
+    about = "Plan Rust verification and inspect local tooling"
 )]
 struct Cli {
     #[arg(long, global = true, default_value = "verilemma.toml")]
@@ -20,6 +21,12 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Probe the local Kani version without loading a project manifest.
+    Doctor {
+        /// Require an exact semantic version, including any build metadata.
+        #[arg(long)]
+        expect_kani: Option<semver::Version>,
+    },
     /// Create a starter manifest without overwriting an existing file.
     Init,
     /// Show every declared property.
@@ -50,6 +57,7 @@ fn run(cli: Cli) -> Result<(), String> {
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
+        Command::Doctor { expect_kani } => return doctor::run(expect_kani),
         Command::Init => return init::create(&path),
         Command::List { .. } => {
             let registry = load()?;

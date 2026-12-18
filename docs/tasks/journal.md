@@ -103,3 +103,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh` and `cargo run --offline -p cargo-verilemma -- plan --manifest-path examples/minimal-arithmetic/verilemma.toml --cargo-manifest-path Cargo.toml --contracts examples/minimal-arithmetic/contracts.lock`.
 - Result — All 27 tests passed. Both arithmetic properties resolved to the library source. Tests rejected ambiguous binary and library roots, missing members, undeclared features and malformed metadata.
 - Limits — Resolves crate targets only. Function resolution, target triple compatibility and conditional compilation equivalence remain separate.
+
+## VL-009b · 2026-12-19
+- Change — Added a bounded Unix doctor command for Kani availability and optional exact semantic version comparison.
+- Test — `cargo run --offline -p cargo-verilemma -- doctor` and `sh scripts/check.sh`.
+- Result — The actual missing Kani installation produced exit 4. All 29 tests passed, including fixture-based matching, mismatched, malformed and missing tool responses.
+- Limits — A real successful version response still needs confirmation against the pinned Linux installation. A version probe does not verify the solver or binary identity.

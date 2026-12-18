@@ -4,6 +4,8 @@
 
 ### Added
 
+- Diagnose missing Kani installations and mismatched versions with `doctor` (VL-009b).
+
 - Resolve workspace members, crate targets and declared feature names with `plan --cargo-manifest-path` (VL-006a).
 
 - Validate workspace scope and display requested Kani resource limits in plans (VL-005d).

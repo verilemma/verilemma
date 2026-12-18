@@ -1,6 +1,6 @@
 # Verilemma
 
-Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It does **not** execute Kani or make merge decisions.
+Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version but does **not** run proofs or make merge decisions.
 
 ## Run the first example
 
@@ -15,6 +15,18 @@ cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/ve
 ```
 
 Expect ADD-01 and ADD-02 in that order. Select the smoke profile for ADD-01 alone. Configuration errors exit with code 4. A successful plan only means the declarations were resolved.
+
+## Inspect local tooling
+
+From a trusted Unix workspace, check whether Cargo can find Kani and resolve a plan against real Cargo metadata.
+
+```sh
+cargo verilemma doctor
+cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml \
+  --contracts examples/minimal-arithmetic/contracts.lock --cargo-manifest-path Cargo.toml
+```
+
+Use `doctor --expect-kani VERSION` to require an exact semantic version. The probe exits with code 4 if it cannot confirm the requested version. The planning example works even if Kani is absent.
 
 ## Start a new plan
 

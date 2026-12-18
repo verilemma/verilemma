@@ -12,3 +12,6 @@ clap.workspace = true
 verilemma-config.workspace = true
 verilemma-core.workspace = true
 verilemma-workspace.workspace = true
+semver.workspace = true
+verilemma-backend.workspace = true
+verilemma-executor.workspace = true

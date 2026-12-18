@@ -24,3 +24,7 @@ The [original Turkish RFC](../VERILEMMA_DEVELOPMENT_PLAN.md) is historical desig
 ## Current handoff
 
 The planning example works locally. Next, capture backend fixtures on Linux (VL-002b–d). The planner supports [contract comparisons](manifest.md#comparing-declared-contracts). Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.
+
+## Tool diagnostics
+
+On Unix, run `cargo verilemma doctor` in a trusted environment. The probe invokes `cargo kani --version` with a ten-second deadline and 64 KiB combined output budget. It does not load a manifest or install tools. Use `--expect-kani VERSION` for exact comparison. A successful probe establishes only the reported version. Keep toolchain pinning and proof evidence separate.
