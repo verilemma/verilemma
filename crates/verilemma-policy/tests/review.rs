@@ -117,3 +117,12 @@ fn rejects_non_success_and_incomplete_results() {
         Err(Rejection::Obligations(_))
     ));
 }
+
+#[test]
+fn rejects_missing_or_substituted_domains() {
+    let (review, mut run) = fixture();
+    for domain in [None, Some("only zero inputs".into())] {
+        run.records[0].domain = domain;
+        assert!(matches!(review.evaluate(&run), Err(Rejection::Bounds(_))));
+    }
+}

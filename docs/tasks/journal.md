@@ -139,3 +139,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 45 tests passed. A stored mock fixture matched while stale identities, weaker bounds, added assumptions, incomplete coverage and non-success outcomes were rejected.
 - Limits — The coordinator must provide freshness and trusted evidence. No public merge gate is wired.
+
+## VL-013a · 2026-12-19
+- Change — Added a read-only report command and a synthetic counterexample walkthrough. Enforced recorded domain equality during review.
+- Test — `sh scripts/check.sh`
+- Result — All 48 tests passed, including JSON round-trip validation, raw stream corruption and domain substitution. Both example reports preserved the counterexample.
+- Limits — This command reports observations without evaluating policy or authenticating collectors.

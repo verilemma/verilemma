@@ -73,6 +73,9 @@ version = "0.1.0-dev"
 dependencies = [
  "clap",
  "semver",
+ "serde",
+ "serde_json",
+ "tempfile",
  "verilemma-backend",
  "verilemma-config",
  "verilemma-core",

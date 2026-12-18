@@ -21,6 +21,8 @@
 
 The [original Turkish RFC](../VERILEMMA_DEVELOPMENT_PLAN.md) is historical design context. The English ledger tracks delivery. Proposed commands, version pins and protocol assumptions in the RFC do not describe shipped functionality.
 
+See [evidence and policy](evidence.md) for input fingerprints, stored run integrity, reconciliation and reporting.
+
 ## Current handoff
 
 The planning example works locally. Next, capture backend fixtures on Linux (VL-002b–d). The planner supports [contract comparisons](manifest.md#comparing-declared-contracts). Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.

@@ -1,5 +1,6 @@
 mod doctor;
 mod init;
+mod report;
 
 use clap::{Parser, Subcommand};
 use std::{env, fs, path::PathBuf, process::ExitCode};
@@ -21,6 +22,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Inspect recorded observations without making a verification decision.
+    Report {
+        #[arg(long)]
+        store: PathBuf,
+        #[arg(long)]
+        run: verilemma_evidence::Hash,
+        #[arg(long, value_enum, default_value = "text")]
+        format: report::Format,
+    },
     /// Hash the workspace tree and requested planning configuration.
     Fingerprint {
         #[arg(long, default_value = ".")]
@@ -64,6 +74,7 @@ fn run(cli: Cli) -> Result<(), String> {
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
+        Command::Report { store, run, format } => return report::show(&store, run, format),
         Command::Fingerprint { root, profile } => {
             let input = read_manifest()?;
             let registry = verilemma_config::parse(&input).map_err(|e| e.to_string())?;

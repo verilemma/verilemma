@@ -13,6 +13,8 @@ use verilemma_backend::{Finding, ProcessStatus};
 pub struct Record {
     pub status: ProcessStatus,
     pub finding: Finding,
+    #[serde(default)]
+    pub domain: Option<String>,
     pub unwind: u32,
     pub complete_unwinding: bool,
     pub covers: Vec<String>,
@@ -44,6 +46,10 @@ pub struct Store(PathBuf);
 impl Store {
     pub fn open(root: &Path) -> io::Result<Self> {
         fs::create_dir_all(root)?;
+        Self::existing(root)
+    }
+
+    pub fn existing(root: &Path) -> io::Result<Self> {
         if !root.symlink_metadata()?.is_dir() {
             return Err(io::Error::other("expected evidence directory"));
         }

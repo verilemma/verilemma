@@ -16,3 +16,8 @@ semver.workspace = true
 verilemma-backend.workspace = true
 verilemma-executor.workspace = true
 verilemma-evidence.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

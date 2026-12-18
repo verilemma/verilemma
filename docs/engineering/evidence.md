@@ -25,3 +25,9 @@ The policy crate selects expected properties from a caller-supplied profile. It 
 Review::prepare obtains the expected profile, fresh run ID, source digest, manifest, reviewed lock, binaries and harness reader from the coordinator. Review::evaluate requires identity equality, exact obligation and cover sets, a successful process and finding, complete unwinding and at least the requested unwind limit. Version 1 allows no additional assumptions. Supply only independently authenticated collector results. Use a new unpredictable ID for each run. The library compares IDs but does not create them or prevent reuse by the caller.
 
 The review tests use mock observations. They do not establish a Kani result. No public merge gate is enabled until there is a trusted collector and execution path.
+
+## Inspecting recorded observations
+
+The report reader takes an existing directory and a 64-digit hex run digest, optionally prefixed with `sha256:`. It checks the envelope and all referenced streams before writing output. Text reports escape untrusted labels. JSON schema version 1 includes the evidence digest, the normalized run and `policy_evaluated: false`. Raw streams remain in the store. A missing domain is displayed as unspecified and blocks policy review. The reported domain must exactly match the reviewed contract.
+
+For a runnable, deliberately synthetic failure see the [report walkthrough](../../README.md#inspect-an-example-report).

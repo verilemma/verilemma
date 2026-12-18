@@ -81,7 +81,10 @@ impl Review {
                 return Err(Rejection::Finding(id.clone(), r.finding.outcome));
             }
             let Backend::Kani { unwind } = pair.property.backend;
-            if !r.complete_unwinding || r.unwind < unwind {
+            if r.domain.as_deref() != Some(self.contracts[id].domain.as_str())
+                || !r.complete_unwinding
+                || r.unwind < unwind
+            {
                 return Err(Rejection::Bounds(id.clone()));
             }
             // Version 1 has no approved extra assumptions.

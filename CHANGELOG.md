@@ -4,6 +4,8 @@
 
 ### Added
 
+- Inspect stored observations, bounds and assumptions with `report --format text` or `report --format json` (VL-013a).
+
 - Fingerprint local sources and planning settings with `cargo verilemma fingerprint` (VL-010a).
 
 - Diagnose missing Kani installations and mismatched versions with `doctor` (VL-009b).

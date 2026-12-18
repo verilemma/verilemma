@@ -38,3 +38,18 @@ impl fmt::Display for Hash {
 
 mod store;
 pub use store::{Record, Run, Store};
+
+impl std::str::FromStr for Hash {
+    type Err = &'static str;
+    fn from_str(input: &str) -> Result<Self, Self::Err> {
+        let hex = input.strip_prefix("sha256:").unwrap_or(input);
+        if hex.len() != 64 || !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+            return Err("expected a 64-digit SHA-256 digest");
+        }
+        let mut raw = [0; 32];
+        for (i, byte) in raw.iter_mut().enumerate() {
+            *byte = u8::from_str_radix(&hex[2 * i..2 * i + 2], 16).map_err(|_| "invalid digest")?;
+        }
+        Ok(Self(raw))
+    }
+}

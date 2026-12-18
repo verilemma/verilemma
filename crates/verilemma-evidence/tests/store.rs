@@ -21,6 +21,7 @@ fn fixture(store: &Store) -> Run {
                 entry: "proof::a".into(),
                 outcome: Outcome::Counterexample,
             },
+            domain: None,
             unwind: 5,
             complete_unwinding: false,
             covers: vec![],

@@ -67,3 +67,15 @@ cargo verilemma fingerprint --root . --manifest-path examples/minimal-arithmetic
 ```
 
 The digest covers the selected tree, including untracked files and lockfiles, the exact manifest and the profile name. See [evidence and policy](docs/engineering/evidence.md) for exclusions and trust limits.
+
+## Inspect an example report
+
+This creates an explicitly synthetic counterexample for the report reader. No verifier is involved.
+
+```sh
+RUN=$(cargo run --quiet --locked -p verilemma-evidence --example report_fixture)
+cargo verilemma report --store target/report-demo --run "$RUN"
+cargo verilemma report --store target/report-demo --run "$RUN" --format json
+```
+
+A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.

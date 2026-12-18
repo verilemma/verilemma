@@ -20,6 +20,14 @@ pub fn observations() -> Vec<Record> {
             outcome: Outcome::Passed,
         },
         status: ProcessStatus::Exited(0),
+        domain: Some(
+            if id == "ADD-01" {
+                "a and b are u8, widened sum <= 255"
+            } else {
+                "a and b are u8, widened sum > 255"
+            }
+            .into(),
+        ),
         unwind: 1,
         complete_unwinding: true,
         covers: vec![cover.into()],
