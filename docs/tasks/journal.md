@@ -55,3 +55,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `git fsck --full && git branch -v` with GIT_DIR pointing to .local-history/repo.git.
 - Result — Integrity checks passed. Both branches shared the VL-009a bootstrap commit before the workflow changes.
 - Limits — The sandbox blocks the standard .git path. This checkout uses separate local metadata.
+
+## VL-004d · 2026-12-19
+- Change — Configured origin as https://github.com/verilemma/verilemma.git and attempted to publish both branches.
+- Test — `git push -u origin main dev` and a GitHub repository metadata lookup.
+- Result — Blocked. Shell Git could not resolve github.com and the GitHub connector returned 404.
+- Limits — Remote history and permissions remain unknown. Inspect remote refs before retrying and preserve existing commits.
