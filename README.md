@@ -35,6 +35,7 @@ The first command creates `verilemma.toml` and refuses to overwrite an existing 
 | [cargo-verilemma](crates/cargo-verilemma/) | Cargo subcommand, starter template and CLI tests |
 | [verilemma-config](crates/verilemma-config/) | Strict TOML decoding |
 | [verilemma-core](crates/verilemma-core/) | Property registry and deterministic planning |
+| [verilemma-backend](crates/verilemma-backend/) | Adapter and executor interfaces with mock-based assessment tests |
 | [minimal-arithmetic](examples/minimal-arithmetic/) | Runnable planning example and draft Kani harnesses |
 | [docs](docs/engineering/) | Architecture, task history and manifest reference |
 | [scripts](scripts/) | Workspace checks and task validation |

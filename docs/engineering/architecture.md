@@ -7,13 +7,20 @@ crates/cargo-verilemma    arguments, file reads, rendering, process exit
     ├── verilemma-config  strict TOML decoding and conversion
     │   └── verilemma-core
     └── verilemma-core    declarations, registry invariants, profile selection
+crates/verilemma-backend  adapter and executor contracts, depends on core
 examples/minimal-arithmetic  independent verification target
 scripts/                  repeatable developer checks
 docs/adr/                 architectural decisions
 docs/tasks/               work status and observed outcomes
 ```
 
-The CLI reads one file. The decoder rejects unsupported fields. The registry validates every profile before exposing any plan. Stable IDs determine order. A property stores a declared target and harness path. Neither path has been resolved against source at this stage.
+The CLI reads a manifest and optionally compares it with a contract lock and harness files. The decoder rejects unsupported fields. The registry validates every profile before exposing any plan. Stable IDs determine order. A property stores a declared target and harness path. Neither path has been resolved against source at this stage.
+
+## Single-obligation assessment
+
+The backend crate separates invocation planning, process execution and output decoding. The assessment retains the raw execution, any decoded finding and a decision. Interrupted runs skip decoding even if a partial output looks successful. Normal nonzero exits can carry counterexamples. A zero exit with a matching positive report makes an obligation eligible for further review. Eligibility cannot authorize a merge.
+
+These interfaces are tested with mocks. The CLI has no execution command yet. A real adapter must still validate the complete check set, unwind checks and required covers before reporting a positive outcome.
 
 ## Planned execution
 

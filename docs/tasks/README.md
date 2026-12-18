@@ -31,7 +31,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | --- | --- | --- |
 | VL-006a | Open | Resolve package and target via Cargo metadata. Reject ambiguous targets. |
 | VL-006b | Open | Compare production and verification configuration. Reject unapproved conditional substitutions. |
-| VL-007a | Open | Separate process status, verification outcome and policy decision. Test a mock backend. |
+| VL-007a | Done | Separate process status, verification outcome and policy decision. Test a mock backend. |
 | VL-007b | Open | Bound output and terminate process trees on cancellation or timeout. |
 | VL-018a | Open | Mount inputs read-only and deny network access. Exercise both restrictions. |
 | VL-018b | Open | Enforce memory and CPU budgets. Distinguish resource failure from timeout. |

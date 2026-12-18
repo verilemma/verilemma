@@ -85,3 +85,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`.
 - Result — Fourteen tests passed, including backward compatibility and twelve invalid settings cases.
 - Limits — Target validation is syntactic. Cargo resolution and execution budgets are separate tasks.
+
+## VL-007a · 2026-12-19
+- Change — Added separate adapter and executor interfaces with typed process status, findings and eligibility decisions.
+- Test — `cargo test --offline -p verilemma-backend` and `sh scripts/check.sh`.
+- Result — Four mock tests and eighteen total workspace tests passed. Partial output was never decoded after interruption and a nonzero exit retained its counterexample.
+- Limits — No external backend or policy gate runs. Single-obligation eligibility is an intermediate decision.
