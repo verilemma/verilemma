@@ -15,3 +15,4 @@ verilemma-workspace.workspace = true
 semver.workspace = true
 verilemma-backend.workspace = true
 verilemma-executor.workspace = true
+verilemma-evidence.workspace = true

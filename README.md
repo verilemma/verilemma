@@ -57,3 +57,11 @@ The first command creates `verilemma.toml` and refuses to overwrite an existing 
 ## Engineering
 
 Start with the [knowledge base](docs/engineering/README.md), [task ledger](docs/tasks/README.md) and [development journal](docs/tasks/journal.md).
+
+## Fingerprint a local checkout
+
+```sh
+cargo verilemma fingerprint --root . --manifest-path examples/minimal-arithmetic/verilemma.toml --profile ci
+```
+
+The digest covers the selected tree, including untracked files and lockfiles, the exact manifest and the profile name. See [evidence and policy](docs/engineering/evidence.md) for exclusions and trust limits.

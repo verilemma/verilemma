@@ -109,3 +109,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo run --offline -p cargo-verilemma -- doctor` and `sh scripts/check.sh`.
 - Result — The actual missing Kani installation produced exit 4. All 29 tests passed, including fixture-based matching, mismatched, malformed and missing tool responses.
 - Limits — A real successful version response still needs confirmation against the pinned Linux installation. A version probe does not verify the solver or binary identity.
+
+## VL-010a · 2026-12-19
+- Change — Added a deterministic local source fingerprint and CLI command.
+- Test — `sh scripts/check.sh`
+- Result — All 32 tests passed including tracked, untracked, renamed and lockfile mutations.
+- Limits — A stable tree is required. No immutable snapshot is created.

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Fingerprint local sources and planning settings with `cargo verilemma fingerprint` (VL-010a).
+
 - Diagnose missing Kani installations and mismatched versions with `doctor` (VL-009b).
 
 - Resolve workspace members, crate targets and declared feature names with `plan --cargo-manifest-path` (VL-006a).

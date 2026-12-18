@@ -20,6 +20,8 @@ verilemma-workspace = { path = "crates/verilemma-workspace" }
 toml = "1.1"
 thiserror = "2"
 sha2 = "0.10"
+verilemma-evidence = { path = "crates/verilemma-evidence" }
+tempfile = "3"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"

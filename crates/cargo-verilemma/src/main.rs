@@ -21,6 +21,13 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Hash the workspace tree and requested planning configuration.
+    Fingerprint {
+        #[arg(long, default_value = ".")]
+        root: PathBuf,
+        #[arg(long, default_value = "ci")]
+        profile: String,
+    },
     /// Probe the local Kani version without loading a project manifest.
     Doctor {
         /// Require an exact semantic version, including any build metadata.
@@ -57,6 +64,14 @@ fn run(cli: Cli) -> Result<(), String> {
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
+        Command::Fingerprint { root, profile } => {
+            let input = read_manifest()?;
+            let registry = verilemma_config::parse(&input).map_err(|e| e.to_string())?;
+            let _plan = registry.plan(&profile)?;
+            let digest = verilemma_evidence::fingerprint(&root, input.as_bytes(), &profile)
+                .map_err(|e| format!("{}: {e}", root.display()))?;
+            println!("sha256:{digest}");
+        }
         Command::Doctor { expect_kani } => return doctor::run(expect_kani),
         Command::Init => return init::create(&path),
         Command::List { .. } => {
