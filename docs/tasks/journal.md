@@ -31,3 +31,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo kani --version`
 - Result — Blocked. Cargo reported no such command on this macOS host.
 - Limits — A Linux worker with a verified Kani installation is needed for the planned baseline.
+
+## VL-005b · 2026-12-19
+- Change — Validated all profile references and indexed declarations by ID.
+- Test — `cargo test --locked -p verilemma-config`
+- Result — Two tests passed including sorted CI selection, smoke selection and unknown profile rejection.
+- Limits — No source resolution or proof binding yet.
