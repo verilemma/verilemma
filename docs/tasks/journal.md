@@ -73,3 +73,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Maintainer ran `git --git-dir=.local-history/sha256.git push -u origin main dev`. Checked `git branch -vv`, `git fsck --full` and compared each branch with its remote-tracking ref using `git rev-parse`.
 - Result — GitHub accepted both new branches. Local tracking refs matched main at 75c2514 and dev at 864eed1 immediately after publication. Integrity checks passed.
 - Limits — Confirmation uses the maintainer's push output and local tracking refs. The sandbox could not independently query GitHub.
+
+## VL-005c · 2026-12-19
+- Change — Added contract lock comparisons before plan output and separated the arithmetic harness from its implementation.
+- Test — `sh scripts/check.sh` and `cargo run --locked -p cargo-verilemma -- plan --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock`.
+- Result — Twelve tests passed including changed assertions, domains, cover removal, altered bounds and invalid lock entries. The example displayed both contracts.
+- Limits — Matching assumes a trusted lock and stable local files. It does not prove the declared assertions or execute Kani.

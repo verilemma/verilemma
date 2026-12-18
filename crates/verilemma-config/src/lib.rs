@@ -1,4 +1,6 @@
 //! Strict TOML boundary for the experimental planning schema.
+pub mod contracts;
+
 use serde::Deserialize;
 use std::collections::BTreeMap;
 use verilemma_core::{Backend, Property, Registry};

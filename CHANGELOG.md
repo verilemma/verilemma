@@ -4,6 +4,8 @@
 
 ### Added
 
+- Compare plans with a separate contract lock using `plan --contracts PATH` (VL-005c).
+
 - Create a starter manifest with `cargo verilemma init` without overwriting local edits (VL-009c).
 
 - List declared properties and plan verification by profile in stable ID order (VL-009a).

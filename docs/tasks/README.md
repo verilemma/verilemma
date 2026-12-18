@@ -19,7 +19,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-002d | Open | Freeze raw pass, failure, timeout, insufficient unwind and unreachable cover outputs. |
 | VL-005a | Done | Parse the planning subset and reject unknown keys and unsupported versions. |
 | VL-005b | Done | Reject duplicate or missing requirements and resolve deterministic profile plans. |
-| VL-005c | Open | Bind each contract to an approved assertion, input domain and required covers. Reject a changed assertion. |
+| VL-005c | Done | Bind each contract to an approved assertion, input domain and required covers. Reject a changed assertion. |
 | VL-005d | Open | Validate workspace, target, feature and resource settings against a versioned schema. |
 | VL-009a | Done | Exercise list and plan through direct and Cargo-style invocations. |
 | VL-009b | Open | Add doctor with explicit diagnostics for a missing or mismatched backend. |

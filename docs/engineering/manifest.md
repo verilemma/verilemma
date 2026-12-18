@@ -18,3 +18,15 @@ All fields are required. Unknown fields fail decoding. The CLI validates even un
 ## Starting a project
 
 Run `cargo verilemma init` to create the [starter manifest](../../crates/cargo-verilemma/templates/verilemma.toml). The destination directory must exist. The command creates the file exclusively and returns code 4 if the destination already exists. It never merges or rewrites declarations. Replace the example property and bounds manually.
+
+## Comparing declared contracts
+
+Run from the repository root.
+
+```sh
+cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock
+```
+
+The optional [v1 contract lock](../../examples/minimal-arithmetic/contracts.lock) records the SHA-256 of the exact manifest bytes and one table per property. Each table names a harness file relative to the manifest directory, its SHA-256, the reviewed assertion, the input domain and distinct required cover labels. Hash the reviewed bytes using `shasum -a 256 FILE`. Changes to formatting also require review. All entries must match before any profile is printed.
+
+The lock is the trust input. Supply it from an independently reviewed location in automation. An editable example lock demonstrates the format only. A match detects file changes but does not validate the reviewer's description, transitive dependencies, Rust symbol resolution or actual reachability. Verification still requires backend evidence.

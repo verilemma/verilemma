@@ -23,4 +23,4 @@ The [original Turkish RFC](../VERILEMMA_DEVELOPMENT_PLAN.md) is historical desig
 
 ## Current handoff
 
-The planning example works locally. Next, capture backend fixtures on Linux (VL-002b–d). Contract validation (VL-005c) can proceed independently. Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.
+The planning example works locally. Next, capture backend fixtures on Linux (VL-002b–d). The planner supports [contract comparisons](manifest.md#comparing-declared-contracts). Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.

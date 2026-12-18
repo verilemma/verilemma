@@ -31,13 +31,18 @@ enum Command {
     Plan {
         #[arg(long, default_value = "ci")]
         profile: String,
+        /// Compare all declarations and harness files to a trusted contract lock.
+        #[arg(long)]
+        contracts: Option<PathBuf>,
     },
 }
 
 fn run(cli: Cli) -> Result<(), String> {
     let path = cli.manifest_path;
+    let read_manifest =
+        || fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()));
     let load = || {
-        let input = fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+        let input = read_manifest()?;
 
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
@@ -49,8 +54,27 @@ fn run(cli: Cli) -> Result<(), String> {
                 println!("{}  {}", p.id, p.claim);
             }
         }
-        Command::Plan { profile } => {
-            let registry = load()?;
+        Command::Plan { profile, contracts } => {
+            let (registry, bindings) = if let Some(lock_path) = contracts {
+                let lock = fs::read_to_string(&lock_path)
+                    .map_err(|e| format!("{}: {e}", lock_path.display()))?;
+                let root = path.canonicalize().map_err(|e| e.to_string())?;
+                let root = root.parent().ok_or("missing manifest directory")?;
+                let (registry, bindings) =
+                    verilemma_config::contracts::check(&read_manifest()?, &lock, |file| {
+                        let source = root
+                            .join(file)
+                            .canonicalize()
+                            .map_err(|e| format!("{}: {e}", file.display()))?;
+                        if !source.starts_with(root) || !source.is_file() {
+                            return Err(format!("invalid harness file: {}", file.display()));
+                        }
+                        fs::read(source).map_err(|e| e.to_string())
+                    })?;
+                (registry, Some(bindings))
+            } else {
+                (load()?, None)
+            };
             let plan = registry.plan(&profile)?;
             println!("Profile {profile} (plan only, no verification performed)");
             for p in plan {
@@ -59,6 +83,15 @@ fn run(cli: Cli) -> Result<(), String> {
                     "{}  {}  {} -> {}  kani unwind={unwind}",
                     p.id, p.package, p.item, p.entry
                 );
+                if let Some(contracts) = &bindings {
+                    let c = &contracts[&p.id];
+                    println!(
+                        "  assertion: {}\n  domain: {}\n  required covers: {}",
+                        c.assertion,
+                        c.domain,
+                        c.covers.join(", ")
+                    );
+                }
             }
         }
     }

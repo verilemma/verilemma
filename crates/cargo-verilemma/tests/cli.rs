@@ -50,3 +50,23 @@ fn no_verification_command_can_report_success() {
         assert!(!run(&[cmd]).status.success());
     }
 }
+
+#[test]
+fn contract_plan_validates_before_printing() {
+    let output = run(&[
+        "plan",
+        "--contracts",
+        "contracts.lock",
+        "--profile",
+        "smoke",
+    ]);
+    assert!(output.status.success());
+    let plan = String::from_utf8(output.stdout).unwrap();
+    assert!(plan.contains("maximum representable sum"));
+    assert!(!plan.contains("ADD-02"));
+    for file in ["missing.lock", "Cargo.toml"] {
+        let output = run(&["plan", "--contracts", file]);
+        assert_eq!(output.status.code(), Some(4));
+        assert!(output.stdout.is_empty());
+    }
+}

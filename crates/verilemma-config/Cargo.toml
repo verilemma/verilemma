@@ -12,3 +12,4 @@ serde.workspace = true
 toml.workspace = true
 thiserror.workspace = true
 verilemma-core.workspace = true
+sha2.workspace = true
