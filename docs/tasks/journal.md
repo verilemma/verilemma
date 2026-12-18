@@ -43,3 +43,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p verilemma-config`
 - Result — Two tests passed including sorted CI selection, smoke selection and unknown profile rejection.
 - Limits — No source resolution or proof binding yet.
+
+## VL-009a · 2026-12-19
+- Change — Added Cargo and direct entry points for list and plan.
+- Test — `cargo test --locked -p cargo-verilemma` and the README walkthrough.
+- Result — Four tests passed. Cargo printed ADD-01 followed by ADD-02 for the CI plan.
+- Limits — Success indicates manifest processing only.
