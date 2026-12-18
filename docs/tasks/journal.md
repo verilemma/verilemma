@@ -133,3 +133,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 40 tests passed including empty sets, duplicate substitution, extra IDs, missing IDs and wrong harnesses.
 - Limits — A structural match is not an acceptance decision.
+
+## VL-011b · 2026-12-19
+- Change — Implemented independent preparation and evaluation of bounded run requirements.
+- Test — `sh scripts/check.sh`
+- Result — All 45 tests passed. A stored mock fixture matched while stale identities, weaker bounds, added assumptions, incomplete coverage and non-success outcomes were rejected.
+- Limits — The coordinator must provide freshness and trusted evidence. No public merge gate is wired.

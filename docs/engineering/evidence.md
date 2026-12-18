@@ -19,3 +19,9 @@ Only recorded findings can be stored in this initial format. A missing finding m
 ## Obligation reconciliation
 
 The policy crate selects expected properties from a caller-supplied profile. It matches each property ID and exact harness entry once and returns pairs in stable ID order. Unknown profiles and incomplete, duplicated, extra or substituted observations are errors. Matching the set is only a structural check. Negative findings are retained for evaluation.
+
+## Reviewing a run
+
+Review::prepare obtains the expected profile, fresh run ID, source digest, manifest, reviewed lock, binaries and harness reader from the coordinator. Review::evaluate requires identity equality, exact obligation and cover sets, a successful process and finding, complete unwinding and at least the requested unwind limit. Version 1 allows no additional assumptions. Supply only independently authenticated collector results. Use a new unpredictable ID for each run. The library compares IDs but does not create them or prevent reuse by the caller.
+
+The review tests use mock observations. They do not establish a Kani result. No public merge gate is enabled until there is a trusted collector and execution path.
