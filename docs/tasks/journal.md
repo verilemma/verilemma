@@ -91,3 +91,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --offline -p verilemma-backend` and `sh scripts/check.sh`.
 - Result — Four mock tests and eighteen total workspace tests passed. Partial output was never decoded after interruption and a nonzero exit retained its counterexample.
 - Limits — No external backend or policy gate runs. Single-obligation eligibility is an intermediate decision.
+
+## VL-007b · 2026-12-19
+- Change — Added a Unix executor with bounded shared output, process groups, deadline checks and cancellation. Fixed a macOS cleanup race discovered by the output overflow test.
+- Test — `cargo test -q --locked -p verilemma-executor --test process` three times and `sh scripts/check.sh`.
+- Result — All five process tests passed on each rerun. All 23 workspace tests passed, including cancellation and a descendant holding inherited pipes after its parent exited.
+- Limits — Trusted tools only. Process groups cannot contain a child that deliberately starts a new session. Linux CI and isolation remain outstanding.

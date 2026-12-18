@@ -36,3 +36,7 @@ A coordinator loads independently approved contracts and policy. A contract iden
 | Agent edits | Scratch-only suggestions and independent clean rerun | Change an approved bound |
 
 These controls are planned. The workspace CI job runs ordinary development checks only. Use trusted local source until worker isolation exists.
+
+## Local execution
+
+The Unix executor starts trusted programs directly with argument vectors and closed stdin. Both pipes share one output budget. It polls nonblocking pipes until EOF and reaps the leader. A deadline, cancellation or excess output triggers group termination. A failed cleanup blocks assessment. The deadline is checked after spawning and during collection. This runner inherits the environment and provides no filesystem or network isolation. It is unsuitable for untrusted submissions.

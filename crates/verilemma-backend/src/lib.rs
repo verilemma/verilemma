@@ -17,6 +17,8 @@ pub enum ProcessStatus {
     TimedOut,
     Cancelled,
     ResourceLimit,
+    StreamError,
+    CleanupFailed,
 }
 
 #[derive(Debug)]
