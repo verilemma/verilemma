@@ -25,3 +25,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p minimal-arithmetic`
 - Result — One test passed across all 65,536 ordered input pairs.
 - Limits — Ordinary Rust tests exclude cfg(kani) code.
+
+## VL-002b · 2026-12-19
+- Change — Probed local backend availability before choosing a toolchain lock.
+- Test — `cargo kani --version`
+- Result — Blocked. Cargo reported no such command on this macOS host.
+- Limits — A Linux worker with a verified Kani installation is needed for the planned baseline.
