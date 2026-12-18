@@ -32,6 +32,12 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Result — Blocked. Cargo reported no such command on this macOS host.
 - Limits — A Linux worker with a verified Kani installation is needed for the planned baseline.
 
+## VL-005a · 2026-12-19
+- Change — Added strict TOML decoding and version checks for declarations and profiles.
+- Test — `cargo test --locked -p verilemma-config rejects_invalid`
+- Result — One table-driven test rejected all 14 invalid inputs across decoding and validation.
+- Limits — Unsupported RFC fields trigger errors until implemented.
+
 ## VL-005b · 2026-12-19
 - Change — Validated all profile references and indexed declarations by ID.
 - Test — `cargo test --locked -p verilemma-config`

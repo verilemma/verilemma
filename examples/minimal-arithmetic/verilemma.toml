@@ -1,0 +1,25 @@
+schema_version = 1
+
+[profiles.ci]
+require = ["ADD-02", "ADD-01"]
+
+[profiles.smoke]
+require = ["ADD-01"]
+
+[[properties]]
+id = "ADD-01"
+package = "minimal-arithmetic"
+item = "minimal_arithmetic::add"
+claim = "Representable sums return their exact value"
+backend = "kani"
+entry = "verification::exact_sum"
+bounds = { unwind = 1 }
+
+[[properties]]
+id = "ADD-02"
+package = "minimal-arithmetic"
+item = "minimal_arithmetic::add"
+claim = "Overflow returns None"
+backend = "kani"
+entry = "verification::overflow"
+bounds = { unwind = 1 }
