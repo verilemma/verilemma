@@ -67,3 +67,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p cargo-verilemma --test init`, `sh scripts/check.sh` and the README init, list and plan commands in a temporary directory.
 - Result — Eight Rust tests passed. The new test covered default and custom paths, preservation of edits and missing parent directories. The walkthrough planned EXAMPLE-01.
 - Limits — The starter uses placeholders and does not resolve Rust symbols or run Kani.
+
+## VL-004d · 2026-12-19
+- Change — Published main and dev from the SHA-256 conversion and documented the repository object format.
+- Test — Maintainer ran `git --git-dir=.local-history/sha256.git push -u origin main dev`. Checked `git branch -vv`, `git fsck --full` and compared each branch with its remote-tracking ref using `git rev-parse`.
+- Result — GitHub accepted both new branches. Local tracking refs matched main at 75c2514 and dev at 864eed1 immediately after publication. Integrity checks passed.
+- Limits — Confirmation uses the maintainer's push output and local tracking refs. The sandbox could not independently query GitHub.

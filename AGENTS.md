@@ -11,6 +11,8 @@
 
 ## Git and releases
 
+- This repository uses SHA-256 Git objects. Check `git rev-parse --show-object-format` before committing. Use the SHA-256 checkout tracking origin/dev.
+
 - Use https://github.com/verilemma/verilemma.git as origin and dev as the working branch. Keep main for reviewed milestones after bootstrap.
 - Commit each task separately with its VL identifier, tests and journal entry. Preserve existing remote history and never force-push as part of normal development.
 - Update CHANGELOG.md under Unreleased for user-visible changes. Prepare the v1.0.0 release notes from that history at release time. Development commits do not authorize a release or tag.
