@@ -15,3 +15,7 @@ Inputs::capture binds the source fingerprint to policy bytes, specification byte
 Store::put saves exact bytes under a SHA-256 filename using exclusive creation. Existing files are verified before reuse. Store::save serializes a versioned run envelope only after checking both raw streams of every observation. Store::load takes a separately trusted digest, checks the envelope and checks every referenced stream again. A partial write or a corrupt object fails closed and requires operator recovery. A trusted directory and independent expected digest are essential. These files are not signed or protected from the filesystem owner.
 
 Only recorded findings can be stored in this initial format. A missing finding must block reconciliation. Storage integrity does not establish that a report came from an authorized backend.
+
+## Obligation reconciliation
+
+The policy crate selects expected properties from a caller-supplied profile. It matches each property ID and exact harness entry once and returns pairs in stable ID order. Unknown profiles and incomplete, duplicated, extra or substituted observations are errors. Matching the set is only a structural check. Negative findings are retained for evaluation.

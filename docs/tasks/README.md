@@ -39,7 +39,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-008b | Open | Match harness and assertion IDs. Require covers and complete unwind checks. |
 | VL-010a | Done | Fingerprint source, features and lockfiles. Test tracked and untracked edits. |
 | VL-010b | Done | Bind tool, policy and specification digests. Reject a changed tool. |
-| VL-011a | Open | Reconcile expected obligations. Block missing, duplicate and unexpected results. |
+| VL-011a | Done | Reconcile expected obligations. Block missing, duplicate and unexpected results. |
 | VL-011b | Open | Reject stale evidence, weaker bounds, unapproved assumptions and inconclusive results. |
 | VL-012a | Done | Store immutable raw outputs and normalized evidence. Detect digest mismatch. |
 | VL-012b | Open | Replay a clean snapshot and compare the obligation set. |

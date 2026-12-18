@@ -127,3 +127,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 37 tests passed including binary stream round trips, altered metadata, missing output and corrupted object reuse.
 - Limits — A trusted directory and independent root digest are required. No signing or filesystem access control is implemented.
+
+## VL-011a · 2026-12-19
+- Change — Added deterministic one-to-one matching against an independently selected profile.
+- Test — `sh scripts/check.sh`
+- Result — All 40 tests passed including empty sets, duplicate substitution, extra IDs, missing IDs and wrong harnesses.
+- Limits — A structural match is not an acceptance decision.
