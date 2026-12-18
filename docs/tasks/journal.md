@@ -8,6 +8,12 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Result — All task records passed the structural checks.
 - Limits — The checker validates record structure. Reviewers assess the evidence.
 
+## VL-001b · 2026-12-19
+- Change — Recorded dependency direction, planned trust boundaries and execution risks.
+- Test — `cargo tree --locked -p verilemma-core`
+- Result — Only the core package was listed.
+- Limits — Ownership approval and runtime isolation remain open.
+
 ## VL-004a · 2026-12-19
 - Change — Added the pinned workspace, lockfile, local checks and CI definition.
 - Test — `sh scripts/check.sh`

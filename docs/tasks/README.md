@@ -7,7 +7,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | ID | State | Deliverable and acceptance test |
 | --- | --- | --- |
 | VL-001a | Done | Establish English knowledge base and validate task records locally. |
-| VL-001b | Open | Document crate boundaries and identify untrusted inputs before execution. |
+| VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
 | VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
 | VL-004b | Open | Run the repository checks on Linux CI and retain the job result. |
