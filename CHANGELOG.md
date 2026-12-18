@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- List declared properties and plan verification by profile in stable ID order (VL-009a).
+- Validate the experimental TOML planning schema and reject missing or duplicate requirements (VL-005a, VL-005b).
+- Explore checked byte addition with the minimal arithmetic example (VL-002a).
+
+### Current limitations
+
+The CLI only plans verification. The example harnesses have not been run with Kani. No verification gate is available.

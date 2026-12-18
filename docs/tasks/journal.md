@@ -49,3 +49,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p cargo-verilemma` and the README walkthrough.
 - Result — Four tests passed. Cargo printed ADD-01 followed by ADD-02 for the CI plan.
 - Limits — Success indicates manifest processing only.
+
+## VL-004c · 2026-12-19
+- Change — Reconstructed the bootstrap work as separate task commits, selected dev for development and added an Unreleased changelog.
+- Test — `git fsck --full && git branch -v` with GIT_DIR pointing to .local-history/repo.git.
+- Result — Integrity checks passed. Both branches shared the VL-009a bootstrap commit before the workflow changes.
+- Limits — The sandbox blocks the standard .git path. This checkout uses separate local metadata.

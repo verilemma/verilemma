@@ -8,3 +8,9 @@
 - For each completed or blocked task, update the ledger and append a dated record to docs/tasks/journal.md in the same change. Include implementation notes, exact test commands, observed results and limitations. Never invent missing results.
 - Update the knowledge base when behavior changes. Record architectural decisions in docs/adr/.
 - Keep ordinary tests, plans and actual backend evidence distinct. Never silently downgrade required verification.
+
+## Git and releases
+
+- Use https://github.com/verilemma/verilemma.git as origin and dev as the working branch. Keep main for reviewed milestones after bootstrap.
+- Commit each task separately with its VL identifier, tests and journal entry. Preserve existing remote history and never force-push as part of normal development.
+- Update CHANGELOG.md under Unreleased for user-visible changes. Prepare the v1.0.0 release notes from that history at release time. Development commits do not authorize a release or tag.
