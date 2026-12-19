@@ -163,3 +163,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust and five Python tests passed, including simulated OOM, nonzero exit and timeout states.
 - Limits — Blocked until a Linux Docker host confirms the configured limits.
+
+## VL-002b · 2026-12-19
+- Change — Selected Kani 0.68.0 and the upstream nightly, and added an image builder and inventory collector.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust and six Python tests passed. cargo kani --version failed locally and the offline registry lacks kani-verifier 0.68.0.
+- Limits — Blocked pending the real Linux image build, captured compiler and CBMC digests and review.
