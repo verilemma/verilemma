@@ -1,4 +1,4 @@
-"""Linux Docker smoke runner for the fixed, trusted arithmetic fixture."""
+"""Linux Docker isolation options and arithmetic smoke runner."""
 import json
 from pathlib import Path
 import re
@@ -65,10 +65,10 @@ print("uid=gid=10001, no new privileges, zero capabilities, read-only root and i
 """
 
 
-def create_args(image, name, command):
+def create_args(image, name, command, source=FIXTURE):
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
         raise ValueError("expected an immutable local image ID")
-    if FIXTURE.resolve() != FIXTURE or "," in str(FIXTURE):
+    if source.resolve(strict=True) != source or not source.is_dir() or any(c in str(source) for c in ',"\r\n'):
         raise ValueError("invalid input mount")
     return [
         "docker", "create", "--name", name, "--platform", "linux/amd64",
@@ -76,7 +76,7 @@ def create_args(image, name, command):
         "--user", "10001:10001", "--cap-drop", "ALL",
         "--cpus", "2", "--memory", "4g", "--memory-swap", "4g", "--pids-limit", "256",
         "--security-opt", "no-new-privileges=true",
-        "--mount", f"type=bind,src={FIXTURE},dst=/input,readonly",
+        "--mount", f"type=bind,src={source},dst=/input,readonly",
         "--tmpfs", "/tmp:rw,nosuid,nodev,size=1024m,mode=1777",
         "--workdir", "/tmp", "--env", "CARGO_NET_OFFLINE=true",
         "--env", "CARGO_TARGET_DIR=/tmp/target", "--env", "CARGO_HOME=/tmp/cargo",

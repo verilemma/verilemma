@@ -1,5 +1,5 @@
 #!/bin/sh
-# The caller supplies the reviewed worker pin and target-specific configuration.
+# Default to the native macOS example. Linux requires a previously probed image.
 set -eu
 cd "$(dirname "$0")/../.."
 export VERILEMMA_KANI_HOME="${VERILEMMA_KANI_HOME:-$PWD/target/kani-host}"
@@ -10,13 +10,26 @@ worker="$PWD/scripts/kani/project_worker.py"
 pin=91277f2efea792e2e0007488fdd77512118255292985d2ccee350e74843b02ac
 target=aarch64-apple-darwin
 prefix=""
-work=$(mktemp -d "$PWD/target/workspace.XXXXXXXX")
+case "$#" in
+    0) work=$(mktemp -d "$PWD/target/workspace.XXXXXXXX") ;;
+    1) worker="$PWD/scripts/kani/linux_worker.py"
+       pin=cbc280bc10501326ebd54e28f5d6b48e4671ad6a5bba2a5f84cc0e25fd336dce
+       target=x86_64-unknown-linux-gnu
+       prefix=linux-
+       image=$(cat "$1/image.txt")
+       work=$(mktemp -d "$1/workspace.XXXXXXXX") ;;
+    *) echo "Expected zero arguments or a Kani smoke directory" >&2; exit 4 ;;
+esac
 echo "Evidence directory: $work/store"
 for profile in ci quick; do
     id=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
     set -- --manifest-path "$project/${prefix}verilemma.toml" --contracts "$project/${prefix}contracts.lock" \
         --profile "$profile" --worker "$worker" --worker-sha256 "$pin" --target "$target" \
         --store "$work/store" --run-id "$id"
+    if [ "$prefix" = linux- ]; then
+        set -- "$@" --worker-image "$image"
+    fi
+    printf '%s\n' "$id" >"$work/$profile.id"
     "$cli" check "$@" >"$work/$profile"
     cat "$work/$profile"
     digest=$(awk '/^run /{print $2}' "$work/$profile")

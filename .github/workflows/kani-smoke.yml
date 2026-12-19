@@ -19,6 +19,8 @@ jobs:
         run: python3 -B -m unittest discover -s scripts/kani
       - name: Probe isolation and verify arithmetic
         run: cargo run --locked -p cargo-verilemma -- kani-smoke --output target/kani-smoke
+      - name: Check and gate both workspace profiles in the probed image
+        run: sh scripts/kani/test-workspace.sh target/kani-smoke
       - name: Retain diagnostics even on failure
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

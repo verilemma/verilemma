@@ -215,3 +215,73 @@ fn workspace_features_are_forwarded_and_target_drift_is_rejected() {
         }
     }
 }
+
+#[test]
+fn linux_workspace_replay_binds_the_image_to_both_obligations() {
+    let tmp = tempfile::tempdir().unwrap();
+    let root = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .canonicalize()
+        .unwrap();
+    let worker = tmp.path().join("replay");
+    fs::write(
+        &worker,
+        r#"#!/bin/sh
+set -eu
+test "$1" = --image
+test "$2" = "$IMAGE"
+test "$3" = --workspace-v2
+test "$4" = proofs
+test -f "$5/Cargo.lock"
+test "$8" = 1
+test "$9" = x86_64-unknown-linux-gnu
+case "$6:$7" in
+  demo-counter:proofs::monotone) cat "$CORPUS/counter.json" ;;
+  demo-limits:proofs::upper_bound) cat "$CORPUS/limits.json" ;;
+  *) exit 1 ;;
+esac
+"#,
+    )
+    .unwrap();
+    fs::set_permissions(&worker, fs::Permissions::from_mode(0o700)).unwrap();
+    let image = "sha256:d53b5524997b8e4875d50781dd3b070ffe17b19ae589f866194a52b6f8b1c6db";
+    let run = |gate: Option<Hash>, selected: &str| {
+        let mut cmd = Command::new(env!("CARGO_BIN_EXE_cargo-verilemma"));
+        cmd.current_dir(&root).env("IMAGE", image).env(
+            "CORPUS",
+            root.join("tests/fixtures/kani/0.68.0/linux-workspace"),
+        );
+        if let Some(id) = gate {
+            cmd.args(["gate", "--run", &id.to_string()]);
+        } else {
+            cmd.arg("check");
+        }
+        cmd.args([
+            "--manifest-path",
+            "examples/feature-workspace/linux-verilemma.toml",
+            "--contracts",
+            "examples/feature-workspace/linux-contracts.lock",
+            "--target",
+            "x86_64-unknown-linux-gnu",
+            "--run-id",
+            "offline-regression",
+            "--worker-image",
+            selected,
+            "--worker-sha256",
+            &Hash::file(&worker).unwrap().to_string(),
+        ])
+        .arg("--worker")
+        .arg(&worker)
+        .arg("--store")
+        .arg(tmp.path().join("store"))
+        .output()
+        .unwrap()
+    };
+    let id = digest(run(None, image));
+    let gate = run(Some(id), image);
+    assert!(gate.status.success(), "{gate:?}");
+    assert!(String::from_utf8_lossy(&gate.stdout).contains("2 bounded obligations"));
+    let mismatch = run(Some(id), &"a".repeat(64));
+    assert_eq!(mismatch.status.code(), Some(4));
+    assert!(String::from_utf8_lossy(&mismatch.stderr).contains("tool inventory mismatch"));
+}

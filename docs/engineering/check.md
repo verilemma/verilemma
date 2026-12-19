@@ -44,3 +44,19 @@ The [reference worker](../../scripts/kani/project_worker.py) checks selected exe
 A reviewed workspace table selects protocol v2. The coordinator checks that the requested worker target matches the workspace target and selects one package per required property. It prepends two arguments to the v1 invocation. The first is `--workspace-v2`. The second is a comma-separated feature list, an empty argument for Cargo defaults, or a literal `*` for all features. The worker passes named features as a single argument to Kani. The version and target are bound to the tool role in evidence. Both versions reject backend resource overrides.
 
 The [two-member example](../../examples/feature-workspace/) keeps its harnesses behind the proofs feature. Reviewed source locations are relative to the workspace root. Run `sh scripts/kani/test-workspace.sh` with the provisioned macOS tools. The ci profile requires both packages and quick selects only demo-limits. Each invocation uses its own scratch build directory. The package name and feature list are enforced by the worker and Cargo. Use the plan command with Cargo metadata for preflight checks.
+
+## Linux workspace worker
+
+The [Linux launcher](../../scripts/kani/linux_worker.py) accepts `--image sha256:…` before either protocol. Supply the independently trusted local image ID to both CLI commands using `--worker-image`. The coordinator includes it in the tool role and rejects non-Linux targets. The launcher checks the hashes of its two Python helpers, stages a separate readable copy under a private parent and mounts only that copy read-only. It uses network-none, a read-only root, UID and GID 10001, dropped capabilities and the [smoke limits](kani.md). The container has its own 145-second deadline and a five-second termination grace period. A forced kill cannot establish an OOM diagnosis.
+
+For a development run with Docker access, use a new output directory and the image just built and probed by the smoke command.
+
+```sh
+out="target/kani-$(date +%s)"
+cargo run --locked -p cargo-verilemma -- kani-smoke --output "$out"
+sh scripts/kani/test-workspace.sh "$out"
+```
+
+The workflow runs ci and quick, saving their run IDs, digest lines and content-addressed store under the smoke artifact. Check the artifact independently before relying on the results. This is a trusted development workflow. It has no protected approval authority.
+
+On 2026-12-19 both feature-gated workspace harnesses passed in separate linux/amd64 Docker runs. The limits harness passed with all features and failed to match with proofs disabled. The local Python process lacked socket access, so the CLI regression used the captured exports. A complete CI invocation still requires confirmation.

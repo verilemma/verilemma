@@ -27,6 +27,9 @@ pub struct Options {
     /// Expected worker digest from protected configuration.
     #[arg(long)]
     worker_sha256: Hash,
+    /// Immutable local Docker image digest for the Linux worker.
+    #[arg(long)]
+    worker_image: Option<Hash>,
     #[arg(long, value_parser=["aarch64-apple-darwin","x86_64-unknown-linux-gnu"])]
     target: String,
 }
@@ -67,6 +70,10 @@ fn execute(
     use verilemma_executor::LocalExecutor;
     let Backend::Kani { unwind } = p.backend;
     let mut args = Vec::new();
+    if let Some(image) = options.worker_image {
+        args.push("--image".into());
+        args.push(format!("sha256:{image}").into());
+    }
     if let Some(scope) = scope {
         // Shift the snapshot argument so a legacy worker cannot silently ignore features.
         args.push("--workspace-v2".into());
@@ -90,6 +97,29 @@ fn execute(
         },
     );
     match result.status {
+        // The Linux worker wraps Kani in GNU timeout. A forced kill alone
+        // cannot distinguish a timeout from a resource failure.
+        ProcessStatus::Exited(124 | 137) if options.worker_image.is_some() => {
+            Err(Failure::Inconclusive(format!(
+                "{}: container interrupted ({:?})",
+                p.id, result.status
+            )))
+        }
+        ProcessStatus::Exited(code) if result.stdout.is_empty() => {
+            let diagnostic = String::from_utf8_lossy(&result.stderr)
+                .lines()
+                .rev()
+                .find(|line| !line.trim().is_empty())
+                .unwrap_or("no worker diagnostics")
+                .chars()
+                .take(300)
+                .flat_map(char::escape_default)
+                .collect::<String>();
+            Err(Failure::Invalid(format!(
+                "{}: worker exited {code} without a report: {diagnostic}",
+                p.id
+            )))
+        }
         ProcessStatus::CleanupFailed | ProcessStatus::StreamError => {
             Err(Failure::Internal(result.status))
         }
@@ -171,7 +201,15 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
         return Err(Invalid("missing reviewed Kani sites".into()));
     }
     let version = if scope.is_some() { 2 } else { 1 };
-    let role = format!("kani-worker-v{version}:{}", opts.target);
+    let mut role = format!("kani-worker-v{version}:{}", opts.target);
+    if let Some(image) = opts.worker_image {
+        if opts.target != "x86_64-unknown-linux-gnu" {
+            return Err(Invalid(
+                "Docker worker requires the Linux x86-64 target".into(),
+            ));
+        }
+        role.push_str(&format!(":sha256:{image}"));
+    }
     let tools = [(role.as_str(), opts.worker.as_path())];
     let review = Review::prepare(
         &opts.run_id,

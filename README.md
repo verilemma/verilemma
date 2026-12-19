@@ -99,6 +99,10 @@ cargo verilemma report --store target/report-demo --run "$RUN" --format json
 
 A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.
 
+## Verify multiple workspace members
+
+The [workspace example](docs/engineering/check.md#workspace-protocol-v2) selects feature-gated harnesses from two packages. Run it with the native macOS worker or the [Linux Docker worker](docs/engineering/check.md#linux-workspace-worker). Only trusted development projects are supported.
+
 ## Verify a standalone package
 
 The [bounded counter walkthrough](docs/engineering/check.md#live-standalone-counter-example) runs check and gate on macOS arm64 with a pinned native worker. It also demonstrates how changing the implementation invalidates stored evidence and produces a counterexample. Use only trusted source code.

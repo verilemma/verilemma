@@ -295,3 +295,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/kani/test-workspace.sh`, `sh scripts/kani/test-project.sh`, `cargo fmt --manifest-path examples/feature-workspace/Cargo.toml --all -- --check` and `sh scripts/check.sh`.
 - Result — Native Kani checked two obligations for ci and one for quick. Gate accepted both fresh runs. Target mismatch failed, and the standalone mutation test retained its expected failures. 74 Rust and 16 Python tests passed.
 - Limits — Backend limit overrides remain unsupported. Native execution assumes a trusted project and local installation.
+
+## VL-018c · 2026-12-19
+- Change — Added a Linux project launcher, pinned helper hashes, image-aware tool identity, isolated staging, workflow artifact collection and regression coverage for two Linux exports.
+- Test — Ran the commands from `linux_worker.docker_args` with `docker run --rm --platform linux/amd64` for both members, repeated demo-limits with all features and no features, then ran `sh scripts/kani/test-workspace.sh target/kani-docker-local` and `sh scripts/check.sh`.
+- Result — Both members passed and satisfied their covers with proofs enabled. All features passed and missing proofs exited 1. Replaying the exports accepted both obligations and rejected an altered image ID. 75 Rust and 20 Python tests passed.
+- Limits — Docker Desktop ran individual commands. The CLI launch returned 4 on Python socket denial. The full Linux workflow and stored CI artifact await independent confirmation under VL-004b.

@@ -25,7 +25,7 @@ See [evidence and policy](evidence.md) for input fingerprints, stored run integr
 
 ## Current handoff
 
-The [standalone counter walkthrough](check.md) exercises check and gate with a native macOS worker. Compare the [local Kani sandbox results](kani.md) with the next Linux CI artifact. The planner supports [contract comparisons](manifest.md#comparing-declared-contracts). Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.
+The [standalone counter walkthrough](check.md) exercises check and gate with a native macOS worker. Compare the [Linux workspace run](check.md#linux-workspace-worker) and [local sandbox results](kani.md) with the next CI artifact. The planner supports [contract comparisons](manifest.md#comparing-declared-contracts). Keep raw output, exit status, exact invocation, tool digests and target together. Never substitute synthetic output for observed Kani results.
 
 ## Tool diagnostics
 
