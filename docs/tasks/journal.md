@@ -523,3 +523,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo build --offline --locked -p cargo-verilemma`, `target/debug/cargo-verilemma --version`, `target/debug/cargo-verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock` and `sh scripts/check.sh`.
 - Result — The CLI reported 0.1.0-alpha.1 and planned ADD-01 and ADD-02. Repository checks passed.
 - Limits — Registry installation and tagged links require publication. No tag or public release was created.
+
+## VL-024h · 2026-12-20
+- Change — Added revision-bound source archive preparation, workspace inventory checks, independent package rehearsal and an unsigned checksum list. Documented first publication and partial upload handling.
+- Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Nine release tests passed including dirty checkout, revision mismatch and stale inventory rejection. Repository checks passed.
+- Limits — Generated files are for review. Signing, registry upload, owner changes, tagging and release approval remain separate.
