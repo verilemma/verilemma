@@ -9,7 +9,7 @@ import tempfile
 
 from baseline import INVENTORY, validate_inventory
 from provision import MAC, VERSION
-from smoke import CASES, command, validate
+from smoke import CASES, command, validate, check_export
 from worker import FIXTURE
 
 
@@ -50,6 +50,7 @@ def main():
     for case in CASES:
         code, report, log = capture(case, env, args.output)
         validate(case, code, log)
+        check_export(MAC, case, code, args.output / f"{case}.stdout")
         print(f"{case}: expected result observed (exit {code})")
 
 

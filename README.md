@@ -52,7 +52,7 @@ The first command creates `verilemma.toml` and refuses to overwrite an existing 
 | [verilemma-workspace](crates/verilemma-workspace/) | Cargo workspace member, feature and target discovery |
 | [verilemma-evidence](crates/verilemma-evidence/) | Source fingerprints, input identities and content-addressed run storage |
 | [verilemma-policy](crates/verilemma-policy/) | Expected property and harness reconciliation |
-| [minimal-arithmetic](examples/minimal-arithmetic/) | Runnable planning example and draft Kani harnesses |
+| [minimal-arithmetic](examples/minimal-arithmetic/) | Planning example and two Kani arithmetic harnesses |
 | [OCIP test fixtures](tests/fixtures/ocip/) | Test-only protocol reference cases, outside production crates |
 | [docs](docs/engineering/) | Architecture, task history and manifest reference |
 | [scripts](scripts/) | Workspace checks and task validation |
@@ -80,6 +80,10 @@ cargo verilemma report --store target/report-demo --run "$RUN" --format json
 ```
 
 A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.
+
+## Kani experiment
+
+The [native reproduction](docs/engineering/kani.md#native-macos-arm64-reproduction) runs real Kani 0.68.0 and CBMC 6.11.0 on macOS arm64 for the trusted arithmetic fixture. Two bounded checks passed and an intentional overflow assertion failed. The [Rust decoder](crates/verilemma-kani/) also checks six captured reports, including a timeout and an impossible cover.
 
 ## Kani sandbox experiment
 

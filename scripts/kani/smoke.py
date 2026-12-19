@@ -6,7 +6,8 @@ import re
 import subprocess
 
 from baseline import prepare
-from worker import execute
+from worker import execute, ROOT
+from provision import LINUX
 
 CASES = ("exact_sum", "overflow", "negative_control")
 MARKER = "VL_EXPECTED_OVERFLOW_FAILURE"
@@ -73,6 +74,13 @@ def validate(case, status, output):
         raise ValueError(f"{case}: expected exactly one successful verification")
 
 
+def check_export(target, case, status, path):
+    # Decode on the host, outside the container that produced the observation.
+    subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "verilemma-kani",
+                    "--", target, case, str(status), path.resolve()], cwd=ROOT,
+                   check=True, timeout=180)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
@@ -88,7 +96,7 @@ def main():
         try:
             status = execute(image, command(case), output, case)
             log = (output / f"{case}.stderr").read_text()
-            json.loads((output / f"{case}.stdout").read_bytes())
+            check_export(LINUX, case, status, output / f"{case}.stdout")
             print(log, flush=True)
             validate(case, status, log)
             summary[case] = "expected failure" if case == "negative_control" else "successful"

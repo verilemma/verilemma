@@ -230,3 +230,93 @@ impl Export {
         Ok(())
     }
 }
+
+/// Expectations supplied independently of the observed export.
+pub struct Obligation<'a> {
+    pub target: &'a str,
+    pub crate_name: &'a str,
+    pub entry: &'a str,
+    pub file: &'a str,
+    pub assertion: Site<'a>,
+    pub cover: Option<Site<'a>>,
+}
+
+pub struct Site<'a> {
+    pub line: u32,
+    pub description: &'a str,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+pub enum Observation {
+    VerifiedWithinInvocation,
+    Counterexample,
+    IncompleteUnwinding,
+    UnreachableCover,
+    Timeout,
+}
+
+impl Export {
+    /// The runner must independently pin the invocation and enable unwind checks.
+    /// The JSON alone cannot prove which flags were used.
+    pub fn observe(&self, expected: &Obligation<'_>, exit: i32) -> Result<Observation, String> {
+        let h = &self.harness_metadata[0];
+        let row = &self.verification_results.results[0];
+        let error = &self.error_details[0];
+        if self.metadata.target != expected.target
+            || h.crate_name != expected.crate_name
+            || h.pretty_name != expected.entry
+            || h.source.file != expected.file
+            || exit != i32::from(error.has_errors)
+        {
+            return Err("target, harness or process exit mismatch".into());
+        }
+        if error.exit_status.as_deref() == Some("timeout") {
+            return Ok(Observation::Timeout);
+        }
+        if row
+            .checks
+            .iter()
+            .any(|c| c.category == "unwind" && c.status != "Success")
+        {
+            return Ok(Observation::IncompleteUnwinding);
+        }
+        if row.checks.iter().any(|c| c.status == "Undetermined") {
+            return Err("undetermined check".into());
+        }
+        let at = |c: &Check, s: &Site<'_>| {
+            c.function == expected.entry
+                && c.location.file == expected.file
+                && (h.source.start_line..=h.source.end_line).contains(&s.line)
+                && c.location.line == s.line.to_string()
+                && c.description == s.description
+        };
+        let mut assertions = row
+            .checks
+            .iter()
+            .filter(|c| c.category == "assertion" && at(c, &expected.assertion));
+        let assertion = assertions.next().ok_or("missing required assertion")?;
+        if assertions.next().is_some() {
+            return Err("duplicate required assertion".into());
+        }
+        let mut covers = row.checks.iter().filter(|c| c.category == "cover");
+        match (expected.cover.as_ref(), covers.next(), covers.next()) {
+            (Some(site), Some(c), None) if at(c, site) => {
+                if c.status != "Satisfied" {
+                    return Ok(Observation::UnreachableCover);
+                }
+            }
+            (None, None, None) => {}
+            _ => return Err("required cover mismatch".into()),
+        }
+        if error.has_errors {
+            if error.error_type.as_deref() == Some("assertion_failure")
+                && assertion.status == "Failure"
+                && row.checks.iter().filter(|c| c.status == "Failure").count() == 1
+            {
+                return Ok(Observation::Counterexample);
+            }
+            return Err("failure is not the expected assertion".into());
+        }
+        Ok(Observation::VerifiedWithinInvocation)
+    }
+}

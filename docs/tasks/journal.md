@@ -217,3 +217,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --offline -p verilemma-kani` and `sh scripts/check.sh`.
 - Result — All six live captures decoded. Truncation, wrong versions, duplicate IDs, mismatched totals and inconsistent harnesses were rejected. 56 Rust and ten Python tests passed.
 - Limits — Only the observed arithmetic check categories are supported. Decoding does not establish acceptance.
+
+## VL-008b · 2026-12-19
+- Change — Added host-side Rust validation for exact harness, assertion and cover sites, exit status, architecture, timeouts and unwind failures in both experiment runners.
+- Test — `sh scripts/check.sh` and `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/native-checked`.
+- Result — 60 Rust and ten Python tests passed. Fresh runs matched both required positive obligations and the named negative control. The impossible cover with process exit 0 was classified as unreachable.
+- Limits — These bindings cover only the pinned arithmetic experiment. The runner controls the unwind flag because the export alone does not attest invocation options.
