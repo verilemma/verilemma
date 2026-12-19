@@ -1,0 +1,39 @@
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import worker
+
+IMAGE = "sha256:" + "a" * 64
+
+
+class WorkerTests(unittest.TestCase):
+    def test_no_writable_host_mount_or_network(self):
+        args = worker.create_args(IMAGE, "test", ["true"])
+        for key, value in [("--network", "none"), ("--cap-drop", "ALL"),
+                           ("--user", "10001:10001"), ("--pull=never", None),
+                           ("--security-opt", "no-new-privileges=true")]:
+            self.assertIn(key, args)
+            if value is not None:
+                self.assertEqual(args[args.index(key) + 1], value)
+        self.assertIn("--read-only", args)
+        self.assertEqual(args.count("--mount"), 1)
+        self.assertEqual(args[args.index("--mount") + 1],
+                         f"type=bind,src={worker.FIXTURE},dst=/input,readonly")
+        self.assertEqual(args[-2:], [IMAGE, "true"])
+        compile(worker.ISOLATION_PROBE, "isolation", "exec")
+
+    def test_no_mutable_tag(self):
+        with self.assertRaises(ValueError):
+            worker.create_args("example:latest", "test", ["true"])
+
+    @patch("worker.subprocess.run")
+    def test_cleanup_after_timeout(self, run):
+        run.side_effect = [None, subprocess.TimeoutExpired("start", 1), None]
+        with tempfile.TemporaryDirectory() as tmp, self.assertRaises(subprocess.TimeoutExpired):
+            worker.isolation_check(IMAGE, Path(tmp))
+        cleanup = run.call_args.args[0]
+        self.assertEqual(cleanup[:3], ["docker", "rm", "-f"])
+        self.assertEqual(cleanup[-1], run.call_args_list[0].args[0][3])

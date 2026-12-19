@@ -151,3 +151,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust tests passed. The fixture directory is outside workspace crate membership.
 - Limits — Protocol cases and reference functions remain separate test tasks.
+
+## VL-018a · 2026-12-19
+- Change — Implemented a read-only input mount, network denial, non-root execution and cleanup after timeouts.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust and three Python tests passed. Neither Docker context had a running daemon and Docker Desktop startup failed.
+- Limits — Blocked pending the live Linux isolation probe. Argument and cleanup tests alone cannot demonstrate sandbox enforcement.
