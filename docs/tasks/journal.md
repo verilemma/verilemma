@@ -403,3 +403,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `docker run --rm --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2048m --memory-swap 2048m --tmpfs /tmp:exec,size=1g -v "$PWD/examples/feature-workspace:/input:ro" -v "$PWD/scripts/kani/measure.py:/measure.py:ro" sha256:d53b5524997b8e4875d50781dd3b070ffe17b19ae589f866194a52b6f8b1c6db timeout 180 python3 -I /measure.py` and `sh scripts/check.sh`.
 - Result — Cold runs took 2.814 and 2.325 seconds, warm runs 1.598 and 1.605. Peak RSS values recorded in ci.md. Repository checks passed.
 - Limits — Emulated amd64, single samples, largest process RSS.
+
+## VL-024b · 2026-12-19
+- Change — Added a clean hosted Apple Silicon walkthrough and let both example scripts use the installed CLI.
+- Test — `CARGO_NET_OFFLINE=true sh scripts/test-install.sh` and `sh scripts/check.sh`.
+- Result — Local installation, arithmetic, counter, workspace and repository checks passed. Online installation could not resolve the index locally.
+- Limits — Clean hosted result pending. Local run reused cached dependencies and pinned tools.

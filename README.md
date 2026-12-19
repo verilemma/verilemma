@@ -96,6 +96,17 @@ cargo verilemma kani-smoke --output target/kani-docker-first
 cargo verilemma kani-smoke --native-toolchain target/kani-host --output target/kani-native-first
 ```
 
+### Reproduce a source installation
+
+From a fresh trusted checkout on Apple Silicon with rustup installed, run
+
+```sh
+python3 -B scripts/kani/provision.py aarch64-apple-darwin target/kani-host
+sh scripts/test-install.sh
+```
+
+This installs a locked debug build under a new directory in target, plans all three examples and uses the installed CLI for arithmetic, counter and workspace checks. The smoke command depends on the original checkout. Native execution has no sandbox.
+
 ## Inspect an example report
 
 This walkthrough creates a synthetic counterexample so you can explore the report formats without running a verifier.
