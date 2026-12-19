@@ -16,7 +16,7 @@ class Preparation(unittest.TestCase):
                 self.assertFalse(out.exists())
 
     def test_rejects_stale_versions_and_missing_cli(self):
-        names = ["verilemma", "cargo-verilemma"] + [f"internal-{i}" for i in range(10)]
+        names = ["verilemma", "cargo-verilemma"] + ["minimal-arithmetic", "verilemma-assist"]
         rows = [{"name": name, "bom-ref": f"workspace:{name}", "version": VERSION}
                 for name in names]
         check_inventory({"components": rows}, VERSION)

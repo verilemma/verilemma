@@ -3,8 +3,8 @@ use std::{
     path::Path,
     process::{Command, Output},
 };
-use verilemma_backend::{Finding, Outcome, ProcessStatus};
-use verilemma_evidence::{Hash, Inputs, Record, Run, Store};
+use verilemma::backend::{Finding, Outcome, ProcessStatus};
+use verilemma::evidence::{Hash, Inputs, Record, Run, Store};
 
 fn fixture(root: &Path) -> (Hash, Run) {
     let store = Store::open(root).unwrap();

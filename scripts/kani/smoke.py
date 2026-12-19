@@ -61,7 +61,7 @@ def validate(case, status, output):
 
 def check_export(target, case, status, path):
     # Decode on the host, outside the container that produced the observation.
-    subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "verilemma-kani",
+    subprocess.run(["cargo", "run", "--quiet", "--locked", "-p", "verilemma", "--example", "kani_smoke",
                     "--", target, case, str(status), path.resolve()], cwd=ROOT,
                    check=True, timeout=180)
 

@@ -2,8 +2,8 @@ use semver::Version;
 
 #[cfg(unix)]
 pub fn run(expected: Option<Version>) -> Result<(), String> {
-    use verilemma_backend::{Executor, Invocation, ProcessStatus};
-    use verilemma_executor::LocalExecutor;
+    use verilemma::backend::{Executor, Invocation, ProcessStatus};
+    use verilemma::executor::LocalExecutor;
 
     let invocation = Invocation {
         executable: std::env::var_os("CARGO")

@@ -1,6 +1,6 @@
 mod sarif;
 use std::path::Path;
-use verilemma_evidence::{Hash, Run, Store};
+use verilemma::evidence::{Hash, Run, Store};
 
 #[derive(Clone, clap::ValueEnum)]
 pub enum Format {

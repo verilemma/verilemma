@@ -3,7 +3,7 @@ from pathlib import Path
 import tarfile
 import tempfile
 import unittest
-from rehearse import VERSION, unpack
+from rehearse import VERSION, check_packages, unpack
 
 
 class Rehearsal(unittest.TestCase):
@@ -19,3 +19,20 @@ class Rehearsal(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     unpack(archive, root / "dest", "sample")
                 self.assertFalse((root / "dest/outside").exists())
+
+    def test_rejects_legacy_dependencies_extra_binaries_and_missing_execution(self):
+        library = dict(name="verilemma", version=VERSION, dependencies=[],
+                       targets=[dict(name="verilemma", kind=["lib"])])
+        dep = dict(name="verilemma", req="=" + VERSION, features=["execution"])
+        cli = dict(name="cargo-verilemma", version=VERSION, dependencies=[dep],
+                   targets=[dict(name="cargo-verilemma", kind=["bin"])])
+        check_packages([library, cli])
+        for packages in [
+            [dict(library, dependencies=[dict(dep, name="verilemma-core")]), cli],
+            [dict(library, targets=library["targets"] + cli["targets"]), cli],
+            [library, dict(cli, dependencies=[dict(dep, features=[])])],
+            [library, dict(cli, dependencies=[dict(dep, req="*")])],
+            [library, cli, dict(library, name="verilemma-core")],
+        ]:
+            with self.subTest(packages=packages), self.assertRaises(ValueError):
+                check_packages(packages)

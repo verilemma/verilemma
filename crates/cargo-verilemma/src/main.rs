@@ -6,7 +6,7 @@ mod smoke;
 
 use clap::{Parser, Subcommand};
 use std::{env, fs, path::PathBuf, process::ExitCode};
-use verilemma_core::Backend;
+use verilemma::core::Backend;
 
 #[derive(Parser)]
 #[command(
@@ -31,7 +31,7 @@ enum Command {
         #[command(flatten)]
         options: check::Options,
         #[arg(long)]
-        run: verilemma_evidence::Hash,
+        run: verilemma::evidence::Hash,
     },
     /// Run the fixed arithmetic Kani experiment in Docker from a trusted checkout.
     KaniSmoke {
@@ -47,7 +47,7 @@ enum Command {
         #[arg(long)]
         store: PathBuf,
         #[arg(long)]
-        run: verilemma_evidence::Hash,
+        run: verilemma::evidence::Hash,
         #[arg(long, value_enum, default_value = "text")]
         format: report::Format,
     },
@@ -99,7 +99,7 @@ fn local(cli: Cli) -> Result<(), String> {
     let load = || {
         let input = read_manifest()?;
 
-        verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
+        verilemma::config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
         Command::Check(_) | Command::Gate { .. } => unreachable!(),
@@ -112,9 +112,9 @@ fn local(cli: Cli) -> Result<(), String> {
         Command::Report { store, run, format } => return report::show(&store, run, format),
         Command::Fingerprint { root, profile } => {
             let input = read_manifest()?;
-            let registry = verilemma_config::parse(&input).map_err(|e| e.to_string())?;
+            let registry = verilemma::config::parse(&input).map_err(|e| e.to_string())?;
             let _plan = registry.plan(&profile)?;
-            let digest = verilemma_evidence::fingerprint(&root, input.as_bytes(), &profile)
+            let digest = verilemma::evidence::fingerprint(&root, input.as_bytes(), &profile)
                 .map_err(|e| format!("{}: {e}", root.display()))?;
             println!("sha256:{digest}");
         }
@@ -137,7 +137,7 @@ fn local(cli: Cli) -> Result<(), String> {
                 let root = path.canonicalize().map_err(|e| e.to_string())?;
                 let root = root.parent().ok_or("missing manifest directory")?;
                 let (registry, bindings) =
-                    verilemma_config::contracts::check(&read_manifest()?, &lock, |file| {
+                    verilemma::config::contracts::check(&read_manifest()?, &lock, |file| {
                         let source = root
                             .join(file)
                             .canonicalize()
@@ -153,7 +153,7 @@ fn local(cli: Cli) -> Result<(), String> {
             };
             let plan = registry.plan(&profile)?;
             let targets = cargo_manifest_path
-                .map(|path| verilemma_workspace::discover(&path, &registry, &profile))
+                .map(|path| verilemma::workspace::discover(&path, &registry, &profile))
                 .transpose()?;
             println!("Profile {profile} (plan only, no verification performed)");
             if let Some(w) = &registry.settings().workspace {

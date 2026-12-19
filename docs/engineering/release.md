@@ -1,6 +1,6 @@
 # Release readiness
 
-Verilemma uses the [MIT License](../../LICENSE). The workspace is unpublished. Keep publish disabled until maintainers confirm crate ownership, signing identities and release approval. Repository access alone cannot establish those decisions.
+Verilemma uses the [MIT License](../../LICENSE). The library and CLI are pending publication. Five earlier component packages were uploaded separately. Keep publish disabled until maintainers confirm crate ownership, signing identities and release approval. Repository access alone cannot establish those decisions.
 
 ## Dependency inventory
 
@@ -28,7 +28,7 @@ For a trusted read-only staging directory run `python3 scripts/release/verify.py
 
 ## Alpha candidates
 
-The workspace version is 0.1.0-alpha.1. The candidate set is the dependency closure of verilemma and cargo-verilemma. Internal dependencies require the exact same prerelease. The experimental assistant and arithmetic example remain private. Package archives include the MIT license, a [registry README](../alpha/README.md), sources and the CLI template where applicable. Integration tests depend on checkout fixtures and run in the repository.
+The workspace version is 0.1.0-alpha.1. Publish only `verilemma` followed by `cargo-verilemma`. The CLI requires the exact library prerelease with the `execution` feature. The experimental assistant and arithmetic example remain private. Package archives include the MIT license, a [registry README](../alpha/README.md), sources and the CLI template where applicable. Integration tests depend on checkout fixtures and run in the repository.
 
 The user confirmed email verification on 2026-12-20. Publication and crate ownership remain separate decisions. No release credentials are needed for rehearsals.
 
@@ -36,13 +36,13 @@ The user confirmed email verification on 2026-12-20. Publication and crate owner
 
 Run `python3 -B scripts/release/rehearse.py` from a trusted checkout with registry access. It uses a fresh directory, changes only the staged workspace publication setting and runs Cargo publish with --dry-run and the locked dependency graph. It never issues an upload command. No credentials are configured in the rehearsal workflow.
 
-With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`. This skips registry checks. Cargo 1.95.0 failed to read a checksum from its temporary offline registry during multi-package verification. The offline path therefore separates archive generation from verification. Both paths check the expected license, README and template, rebuild all ten unpacked packages together with local patches and the original lockfile, then run the packaged CLI against the arithmetic fixture. Review warnings about omitted checkout-only integration tests separately from the repository test suite.
+With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`. This skips registry checks. Cargo 1.95.0 failed to read a checksum from its temporary offline registry during multi-package verification. The offline path therefore separates archive generation from verification. Both paths check the expected license, README and template, check the normalized library and binary targets, rebuild both archives with a local patch and the original lockfile, install the CLI into a temporary directory and run the arithmetic plan. A standalone application also consumes the unpacked library with default features. Review warnings about omitted checkout-only integration tests separately from the repository test suite.
 
-### Hosted result on 2026-12-20
+### Historical rehearsal and partial upload on 2026-12-20
 
 [Linux rehearsal 155951475671](https://github.com/verilemma/verilemma/actions/runs/50541913253/job/155951475671) at `83e86d5c369d214202c8dd3479a7a54c6a36fb7b1bdc46b2637e09c06ac93998` verified ten 0.1.0-alpha.1 candidates. Cargo skipped every upload. The independent rebuild and both planned properties passed.
 
-One valid dependency order is verilemma-core, verilemma-backend, verilemma-config, verilemma-evidence, verilemma-executor, verilemma-kani, verilemma-policy, verilemma-workspace, cargo-verilemma and verilemma. Separate crates.io API lookups returned HTTP 404 for all ten names. A dry run neither reserves names nor establishes ownership, registry authorization or acceptance.
+The initial upload published `verilemma-core`, `verilemma-backend`, `verilemma-config`, `verilemma-evidence` and `verilemma-executor` before a registry rate limit stopped publication. The [new layout](../adr/004-public-packages.md) has no dependency on those packages. Do not resume the old batch or reuse its staged files. Rebuild from the reviewed two-package revision. The earlier hosted rehearsal only covers the previous layout.
 
 ## GitHub prerelease draft
 
@@ -60,7 +60,7 @@ python3.11 -B scripts/release/prepare.py "$revision" "target/alpha/$revision"
 ```
 
 3. Review the unsigned source archive, workspace SBOM, RELEASE.md and REVISION. Every revision needs a new bundle. The approved signer signs SHA256SUMS using the verilemma-release namespace. Independently verify the signature and the four filenames using verify.py before attaching any assets. A successful checksum comparison alone provides no proof of signer identity.
-4. Confirm all ten names immediately before publication. Use the approved publisher's local Cargo credential store. Keep tokens out of chat, Git, logs and shell arguments. Use only the permissions required for first publication and revoke the temporary token afterward.
+4. Confirm both names immediately before publication. Use the approved publisher's local Cargo credential store. Keep tokens out of chat, Git, logs and shell arguments. Use only the permissions required for first publication and revoke the temporary token afterward.
 5. After approval, use the reviewed source archive in a fresh directory and the same staging function as the rehearsal. The following commands only stage the packages and run a final dry run. Run them from the extracted source root.
 
 ```sh
@@ -73,8 +73,7 @@ from rehearse import stage
 stage(Path(sys.argv[1]))
 PY
 cd "$stage_dir"
-cargo publish --dry-run --registry crates-io --locked --workspace \
-  --exclude minimal-arithmetic --exclude verilemma-assist
+cargo publish --dry-run --registry crates-io --locked -p verilemma -p cargo-verilemma
 ```
 
 6. Only after the final approval, the publisher can run that command without the dry-run flag. A multi-package upload can partially succeed. On interruption, inspect the registry versions and ownership for every package before retrying only missing packages in dependency order. Stop on any conflicting package identity.

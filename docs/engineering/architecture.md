@@ -3,31 +3,30 @@
 ## Current code
 
 ```text
-crates/verilemma          library entry point for application developers
-crates/verilemma-assist  isolated scratch proposals outside the verification path
-crates/verilemma-evidence source identities and content-addressed records
-crates/verilemma-policy   obligation matching and review
-crates/verilemma-kani     pinned Kani export interpretation
-crates/verilemma-executor bounded Unix process handling
-crates/verilemma-workspace Cargo metadata resolution
-crates/cargo-verilemma    arguments, file reads, rendering, process exit
-    ├── verilemma-config  strict TOML decoding and conversion
-    │   └── verilemma-core
-    └── verilemma-core    declarations, registry invariants, profile selection
-crates/verilemma-backend  adapter and executor contracts, depends on core
+crates/cargo-verilemma    arguments, worker protocol, rendering and process exit
+crates/verilemma/src      library API and replay
+    core/                 declarations, registry invariants and profile selection
+    config/               strict TOML decoding and contract conversion
+    backend/              adapter and executor contracts
+    evidence/             source identities and content-addressed records
+    policy/               obligation matching and review
+    kani/                 pinned Kani export interpretation
+    executor/             bounded Unix process handling (execution feature)
+    workspace/            Cargo metadata resolution (execution feature)
+crates/verilemma-assist   private scratch proposals outside the verification path
 examples/minimal-arithmetic  independent verification target
 scripts/                  repeatable developer checks
 docs/adr/                 architectural decisions
 docs/tasks/               work status and observed outcomes
 ```
 
-The CLI reads a manifest and optionally compares it with a contract lock and harness files. The decoder rejects unsupported fields. The registry validates every profile before exposing any plan. Stable IDs determine order. A property stores a declared target and harness path. Neither path has been resolved against source at this stage.
+The [two-package design](../adr/004-public-packages.md) keeps execution opt-in for library consumers. The CLI reads a manifest and optionally compares it with a contract lock and harness files. The decoder rejects unsupported fields. The registry validates every profile before exposing any plan. Stable IDs determine order. A property stores a declared target and harness path. Neither path has been resolved against source at this stage.
 
 ## Single-obligation assessment
 
-The backend crate separates invocation planning, process execution and output decoding. The assessment retains the raw execution, any decoded finding and a decision. Interrupted runs skip decoding even if a partial output looks successful. Normal nonzero exits can carry counterexamples. A zero exit with a matching positive report makes an obligation eligible for further review. Eligibility cannot authorize a merge.
+The backend module separates invocation planning, process execution and output decoding. The assessment retains the raw execution, any decoded finding and a decision. Interrupted runs skip decoding even if a partial output looks successful. Normal nonzero exits can carry counterexamples. A zero exit with a matching positive report makes an obligation eligible for further review. Eligibility cannot authorize a merge.
 
-The backend interfaces have mock-based tests. The [Kani adapter](../../crates/verilemma-kani/) also checks captured exports against expected assertion sites, reachability and unwind checks. The CLI uses this adapter in [check and gate](check.md). The separate `kani-smoke` command runs the fixed arithmetic experiment.
+The backend interfaces have mock-based tests. The [Kani adapter](../../crates/verilemma/src/kani/) also checks captured exports against expected assertion sites, reachability and unwind checks. The CLI uses this adapter in [check and gate](check.md). The separate `kani-smoke` command runs the fixed arithmetic experiment.
 
 ## Protected execution goals
 
