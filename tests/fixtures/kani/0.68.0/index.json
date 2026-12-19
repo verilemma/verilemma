@@ -1,0 +1,43 @@
+{
+  "target": "aarch64-apple-darwin",
+  "kani": "0.68.0",
+  "cbmc": "6.11.0 (cbmc-6.11.0)",
+  "rustc": "rustc 1.100.0-nightly (8925ea358 2026-08-20)\nbinary: rustc\ncommit-hash: 8925ea358a0f265ca61026aadc7ecc506c545cbe\ncommit-date: 2026-08-20\nhost: aarch64-apple-darwin\nrelease: 1.100.0-nightly\nLLVM version: 23.1.0",
+  "unwind": 1,
+  "inputs": {
+    "lib.rs": "41cd9254d04976d89247cddc226f8e3d0489804b7bcff4f2a2bd8642cbf130b5",
+    "verification.rs": "572f11e6e2dc448c7eb2cd6a3097a9fbac0a08aa30bd0c5471bab1a2ddf54374"
+  },
+  "runs": {
+    "exact_sum": {
+      "exit": 0,
+      "harness": "verification::exact_sum",
+      "sha256": "c7dc69980ea4f0ca08b8c9dde4f1982c3227ad3b6899dca6645fba9c69ff9e96"
+    },
+    "overflow": {
+      "exit": 0,
+      "harness": "verification::overflow",
+      "sha256": "393915ec3a04f84085bb3422afb7a9c90feb2952fd3800f0fa0bf3dda298e541"
+    },
+    "negative_control": {
+      "exit": 1,
+      "harness": "verification::negative_control",
+      "sha256": "c16bab10d529885df8c632a134eb6d0d74d0e361d1b9a8dfe8f6b1de87deee78"
+    },
+    "unreachable_cover": {
+      "exit": 0,
+      "harness": "verification::unreachable_cover",
+      "sha256": "866398656dca9a349db21da136a7b4e099449ef992da7caee1b05ddfce46a2da"
+    },
+    "insufficient_unwind": {
+      "exit": 1,
+      "harness": "verification::insufficient_unwind",
+      "sha256": "247f432691c502009685fd3c73f4d7bfda322d4e7ebc00d8df0efb3429496df3"
+    },
+    "timeout": {
+      "exit": 1,
+      "harness": "verification::overflow",
+      "sha256": "b1232bee2e93486f0e3d71ad80e5090efbdf497e7b7477bf73077b81fdacdf9f"
+    }
+  }
+}

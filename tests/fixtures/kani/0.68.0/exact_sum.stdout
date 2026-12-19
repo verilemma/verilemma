@@ -1,0 +1,556 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2026-12-19T18:13:45.359002Z",
+    "kani_version": "0.68.0",
+    "target": "aarch64-apple-darwin",
+    "build_mode": "release"
+  },
+  "project": {
+    "crate_name": [
+      "minimal_arithmetic"
+    ],
+    "workspace_root": "/private/tmp/tmpnqoi0j0v",
+    "output_dir": "/private/tmp/tmpnqoi0j0v/target/kani/aarch64-apple-darwin/debug/build/minimal-arithmetic/d243ad2b0ef29f48/out"
+  },
+  "tools": {
+    "kani": "0.68.0",
+    "rustc": "rustc 1.100.0-nightly (8925ea358 2026-08-20)",
+    "cbmc": "6.11.0 (cbmc-6.11.0)",
+    "goto_cc": "clang version 21.0.0 (goto-cc 6.11.0 (cbmc-6.11.0))",
+    "goto_instrument": "6.11.0 (cbmc-6.11.0)",
+    "solvers": [
+      {
+        "name": "cadical",
+        "version": null
+      }
+    ]
+  },
+  "harness_metadata": [
+    {
+      "pretty_name": "verification::exact_sum",
+      "mangled_name": "_RNvNtCshTldVdd4jzp_18minimal_arithmetic12verification9exact_sum",
+      "crate_name": "minimal_arithmetic",
+      "source": {
+        "file": "src/verification.rs",
+        "start_line": 4,
+        "end_line": 11
+      },
+      "goto_file": "/private/tmp/tmpnqoi0j0v/target/kani/aarch64-apple-darwin/debug/build/minimal-arithmetic/d243ad2b0ef29f48/out/minimal_arithmetic-d243ad2b0ef29f48__RNvNtCshTldVdd4jzp_18minimal_arithmetic12verification9exact_sum.symtab.out",
+      "attributes": {
+        "kind": "Proof",
+        "should_panic": false
+      },
+      "contract": {
+        "contracted_function_name": null,
+        "recursion_tracker": null
+      },
+      "has_loop_contracts": false,
+      "is_automatically_generated": false,
+      "is_bounded": false,
+      "is_ctor_based": false
+    }
+  ],
+  "error_details": [
+    {
+      "harness_id": "verification::exact_sum",
+      "has_errors": false
+    }
+  ],
+  "property_details": [
+    {
+      "harness_id": "verification::exact_sum",
+      "property_details": {
+        "total_properties": 36,
+        "passed": 35,
+        "failed": 0,
+        "unreachable": 0,
+        "undetermined": 0,
+        "solver_error": 0,
+        "satisfied": 1,
+        "unsatisfiable": 0,
+        "covered": 0,
+        "uncovered": 0
+      }
+    }
+  ],
+  "cbmc": [
+    {
+      "harness_id": "verification::exact_sum",
+      "cbmc_metadata": {
+        "version": "6.11.0",
+        "os_info": "aarch64 macos unix"
+      },
+      "configuration": {
+        "object_bits": 16,
+        "solver": "cadical"
+      },
+      "cbmc_stats": {
+        "runtime_symex_s": 0.00577837,
+        "size_program_expression": 656,
+        "slicing_removed_assignments": 342,
+        "vccs_generated": 39,
+        "vccs_remaining": 9,
+        "runtime_postprocess_equation_s": 0.0000635,
+        "runtime_convert_ssa_s": 0.000408583,
+        "runtime_post_process_s": 0.000015,
+        "runtime_solver_s": 0.000065167,
+        "runtime_decision_procedure_s": 0.000073333
+      }
+    }
+  ],
+  "verification_results": {
+    "summary": {
+      "total_harnesses": 1,
+      "executed": 1,
+      "status": "completed",
+      "successful": 1,
+      "failed": 0,
+      "duration_ms": 19
+    },
+    "results": [
+      {
+        "harness_id": "verification::exact_sum",
+        "status": "Success",
+        "duration_ms": 19,
+        "checks": [
+          {
+            "id": 1,
+            "function": "core::num::<impl u8>::checked_add",
+            "status": "Success",
+            "description": "attempt to compute `unchecked_add` which would overflow",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs",
+              "line": "942",
+              "column": "31"
+            },
+            "category": "arithmetic_overflow"
+          },
+          {
+            "id": 2,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "unreachable code",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "unreachable"
+          },
+          {
+            "id": 3,
+            "function": "std::option::Option::<u8>::map::<u16, fn(u8) -> u16 {<u16 as std::convert::From<u8>>::from}>",
+            "status": "Success",
+            "description": "unreachable code",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "1162",
+              "column": "15"
+            },
+            "category": "unreachable"
+          },
+          {
+            "id": 4,
+            "function": "verification::exact_sum",
+            "status": "Success",
+            "description": "attempt to add with overflow",
+            "location": {
+              "file": "src/verification.rs",
+              "line": "6",
+              "column": "15"
+            },
+            "category": "assertion"
+          },
+          {
+            "id": 5,
+            "function": "verification::exact_sum",
+            "status": "Satisfied",
+            "description": "maximum representable sum",
+            "location": {
+              "file": "src/verification.rs",
+              "line": "8",
+              "column": "9"
+            },
+            "category": "cover"
+          },
+          {
+            "id": 6,
+            "function": "verification::exact_sum",
+            "status": "Success",
+            "description": "assertion failed: add(a, b).map(u16::from) == Some(sum)",
+            "location": {
+              "file": "src/verification.rs",
+              "line": "9",
+              "column": "9"
+            },
+            "category": "assertion"
+          },
+          {
+            "id": 7,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 8,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 9,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 10,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 11,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 12,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 13,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 14,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 15,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 16,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 17,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 18,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 19,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 20,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 21,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 22,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 23,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 24,
+            "function": "<std::option::Option<u16> as std::cmp::PartialEq>::eq",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "2439",
+              "column": "15"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 25,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 26,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 27,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 28,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 29,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 30,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "54"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 31,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 32,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 33,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 34,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 35,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 36,
+            "function": "std::cmp::impls::<impl std::cmp::PartialEq for u16>::eq",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/cmp.rs",
+              "line": "2153",
+              "column": "63"
+            },
+            "category": "pointer_dereference"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "enabled": false
+  }
+}

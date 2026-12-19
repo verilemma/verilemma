@@ -42,19 +42,22 @@ fn negative_control() {
 '''
 
 
-def command(case):
-    if case not in CASES:
+def command(case, extra_source="", extra_args=()):
+    if case not in CASES and not extra_source:
         raise ValueError("unknown fixture")
     return ["python3", "-c", STAGE + """
 import subprocess
+if sys.argv[2]:
+    with (src / "verification.rs").open("a") as f:
+        f.write(sys.argv[2])
 args = ["cargo", "kani", "--default-unwind", "1", "--exact",
         "--harness", "verification::" + sys.argv[1],
-        "-Z", "unstable-options", "--export-json", "result.json"]
+        "-Z", "unstable-options", "--export-json", "result.json", *sys.argv[3:]]
 result = subprocess.run(args, stdout=sys.stderr)
 if Path("result.json").is_file():
     sys.stdout.buffer.write(Path("result.json").read_bytes())
 sys.exit(result.returncode)
-""", case]
+""", case, extra_source, *extra_args]
 
 
 def validate(case, status, output):

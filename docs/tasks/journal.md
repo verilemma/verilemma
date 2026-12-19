@@ -205,3 +205,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/native-first` and `sh scripts/check.sh`.
 - Result — Actual Kani 0.68.0 and CBMC 6.11.0 on macOS arm64 passed exact_sum (35 checks, one satisfied cover) and overflow (34 checks, one satisfied cover). The deliberate assertion failed with exit 1 and VL_EXPECTED_OVERFLOW_FAILURE.
 - Limits — Native results apply to this fixture with default unwind 1 on this platform. Linux sandbox validation is pending.
+
+## VL-002d · 2026-12-19
+- Change — Captured six unmodified Kani JSON exports with a source and output digest index.
+- Test — `TMPDIR=/private/tmp python3 -B scripts/kani/capture.py --toolchain target/kani-host --output target/exports-068` and `sh scripts/check.sh`.
+- Result — Both positive cases returned 0, the negative control, timeout and insufficient unwind returned 1. The unreachable cover returned 0 with Unsatisfiable status. All six export hashes matched.
+- Limits — The captures are native macOS regression data, not Linux evidence.

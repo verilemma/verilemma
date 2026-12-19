@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "timestamp": "2026-12-19T18:13:46.38856Z",
+    "kani_version": "0.68.0",
+    "target": "aarch64-apple-darwin",
+    "build_mode": "release"
+  },
+  "project": {
+    "crate_name": [
+      "minimal_arithmetic"
+    ],
+    "workspace_root": "/private/tmp/tmp4gglvfgs",
+    "output_dir": "/private/tmp/tmp4gglvfgs/target/kani/aarch64-apple-darwin/debug/build/minimal-arithmetic/f7ccc5b7cfaae157/out"
+  },
+  "tools": {
+    "kani": "0.68.0",
+    "rustc": "rustc 1.100.0-nightly (8925ea358 2026-08-20)",
+    "cbmc": "6.11.0 (cbmc-6.11.0)",
+    "goto_cc": "clang version 21.0.0 (goto-cc 6.11.0 (cbmc-6.11.0))",
+    "goto_instrument": "6.11.0 (cbmc-6.11.0)",
+    "solvers": [
+      {
+        "name": "cadical",
+        "version": null
+      }
+    ]
+  },
+  "harness_metadata": [
+    {
+      "pretty_name": "verification::negative_control",
+      "mangled_name": "_RNvNtCshTldVdd4jzp_18minimal_arithmetic12verification16negative_control",
+      "crate_name": "minimal_arithmetic",
+      "source": {
+        "file": "src/verification.rs",
+        "start_line": 23,
+        "end_line": 25
+      },
+      "goto_file": "/private/tmp/tmp4gglvfgs/target/kani/aarch64-apple-darwin/debug/build/minimal-arithmetic/f7ccc5b7cfaae157/out/minimal_arithmetic-f7ccc5b7cfaae157__RNvNtCshTldVdd4jzp_18minimal_arithmetic12verification16negative_control.symtab.out",
+      "attributes": {
+        "kind": "Proof",
+        "should_panic": false
+      },
+      "contract": {
+        "contracted_function_name": null,
+        "recursion_tracker": null
+      },
+      "has_loop_contracts": false,
+      "is_automatically_generated": false,
+      "is_bounded": false,
+      "is_ctor_based": false
+    }
+  ],
+  "error_details": [
+    {
+      "harness_id": "verification::negative_control",
+      "has_errors": true,
+      "error_type": "assertion_failure",
+      "failed_properties_type": "PanicsOnly",
+      "exit_status": "properties_failed"
+    }
+  ],
+  "property_details": [
+    {
+      "harness_id": "verification::negative_control",
+      "property_details": {
+        "total_properties": 9,
+        "passed": 8,
+        "failed": 1,
+        "unreachable": 0,
+        "undetermined": 0,
+        "solver_error": 0,
+        "satisfied": 0,
+        "unsatisfiable": 0,
+        "covered": 0,
+        "uncovered": 0
+      }
+    }
+  ],
+  "cbmc": [
+    {
+      "harness_id": "verification::negative_control",
+      "cbmc_metadata": {
+        "version": "6.11.0",
+        "os_info": "aarch64 macos unix"
+      },
+      "configuration": {
+        "object_bits": 16,
+        "solver": "cadical"
+      },
+      "cbmc_stats": {
+        "runtime_symex_s": 0.00146142,
+        "size_program_expression": 180,
+        "slicing_removed_assignments": 111,
+        "vccs_generated": 8,
+        "vccs_remaining": 2,
+        "runtime_postprocess_equation_s": 0.000016208,
+        "runtime_convert_ssa_s": 0.000075417,
+        "runtime_post_process_s": 4.959e-6,
+        "runtime_solver_s": 0.000028833,
+        "runtime_decision_procedure_s": 0.000124751
+      }
+    }
+  ],
+  "verification_results": {
+    "summary": {
+      "total_harnesses": 1,
+      "executed": 1,
+      "status": "completed",
+      "successful": 0,
+      "failed": 1,
+      "duration_ms": 5
+    },
+    "results": [
+      {
+        "harness_id": "verification::negative_control",
+        "status": "Failure",
+        "duration_ms": 5,
+        "checks": [
+          {
+            "id": 1,
+            "function": "core::num::<impl u8>::checked_add",
+            "status": "Success",
+            "description": "attempt to compute `unchecked_add` which would overflow",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/num/uint_macros.rs",
+              "line": "942",
+              "column": "31"
+            },
+            "category": "arithmetic_overflow"
+          },
+          {
+            "id": 2,
+            "function": "verification::negative_control",
+            "status": "Failure",
+            "description": "\"VL_EXPECTED_OVERFLOW_FAILURE\"",
+            "location": {
+              "file": "src/verification.rs",
+              "line": "24",
+              "column": "5"
+            },
+            "category": "assertion"
+          },
+          {
+            "id": 3,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "unreachable code",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "633",
+              "column": "5"
+            },
+            "category": "unreachable"
+          },
+          {
+            "id": 4,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: pointer NULL",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 5,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: pointer invalid",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 6,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: deallocated dynamic object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 7,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: dead object",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 8,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: pointer outside object bounds",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          },
+          {
+            "id": 9,
+            "function": "std::option::Option::<u8>::is_some",
+            "status": "Success",
+            "description": "dereference failure: invalid integer address",
+            "location": {
+              "file": "/Users/runner/.rustup/toolchains/nightly-2026-08-21-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/option.rs",
+              "line": "634",
+              "column": "18"
+            },
+            "category": "pointer_dereference"
+          }
+        ]
+      }
+    ]
+  },
+  "coverage": {
+    "enabled": false
+  }
+}

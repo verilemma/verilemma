@@ -22,15 +22,16 @@ def environment(root):
     }
 
 
-def capture(case, env, output):
+def capture(case, env, output, extra_source="", extra_args=(), label=None):
+    label = label or case
     with tempfile.TemporaryDirectory() as tmp:
-        args = command(case)
+        args = command(case, extra_source, extra_args)
         args[0] = sys.executable
         args[2] = args[2].replace('Path("/input")', f"Path({str(FIXTURE)!r})")
         result = subprocess.run(args, env=env, cwd=tmp, capture_output=True, timeout=180)
         for stream in ("stdout", "stderr"):
-            (output / f"{case}.{stream}").write_bytes(getattr(result, stream))
-        (output / f"{case}.exit").write_text(str(result.returncode) + "\n")
+            (output / f"{label}.{stream}").write_bytes(getattr(result, stream))
+        (output / f"{label}.exit").write_text(str(result.returncode) + "\n")
         if not result.stdout:
             raise RuntimeError(result.stderr.decode(errors="replace"))
         return result.returncode, result.stdout, result.stderr.decode()

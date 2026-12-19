@@ -16,7 +16,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-002a | Done | Compare byte addition against a widened reference for every input pair. |
 | VL-002b | Blocked | Pin Kani, compiler and CBMC on Linux and record versions and digests. |
 | VL-002c | Done | Run both arithmetic harnesses and a deliberate failing variant with the pinned backend. |
-| VL-002d | Active | Freeze raw pass, failure, timeout, insufficient unwind and unreachable cover outputs. |
+| VL-002d | Done | Freeze raw pass, failure, timeout, insufficient unwind and unreachable cover outputs. |
 | VL-005a | Done | Parse the planning subset and reject unknown keys and unsupported versions. |
 | VL-005b | Done | Reject duplicate or missing requirements and resolve deterministic profile plans. |
 | VL-005c | Done | Bind each contract to an approved assertion, input domain and required covers. Reject a changed assertion. |
