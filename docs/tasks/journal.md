@@ -511,3 +511,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/release/rehearse.py` on job 155951098671, then `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh` locally.
 - Result — Cargo verified all ten candidates and skipped every upload. The subsequent archive lookup failed because publish did not leave the expected files. Explicit package generation and local checks passed after correction.
 - Limits — The full corrected hosted job still needs confirmation.
+
+## VL-024f · 2026-12-20
+- Change — Recorded the successful clean Linux rehearsal and the ten-package order in the release knowledge base.
+- Test — `python3 -B scripts/release/rehearse.py` on job 155951475671, `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json` and `sh scripts/check.sh`.
+- Result — Ten Cargo verifications and ten skipped uploads. The archive rebuild passed, and the packaged CLI planned both arithmetic properties. The inventory listed 74 components including 12 local packages. Repository checks passed.
+- Limits — No packages were published and no names were reserved. Real publication requires a separate review and approval.
