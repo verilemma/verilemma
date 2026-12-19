@@ -235,3 +235,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Ran RESOURCE_PROBE with the worker flags via `docker run --rm --platform linux/amd64` and `sh scripts/check.sh`.
 - Result — The live kernel reported two CPUs of quota, 4 GiB of memory, zero swap, 256 processes and 1 GiB scratch. The unit suite distinguished OOMKilled, exit 137 and subprocess timeout.
 - Limits — The probe read enforced limits. No live out-of-memory kill was induced.
+
+## VL-002b · 2026-12-19
+- Change — Recorded the local Linux image ID and measured results in the [Kani runbook](../engineering/kani.md).
+- Test — Built the three-file context with `docker build --platform linux/amd64`, ran the inventory and three fixture invocations with `docker run --rm`, then ran validate_inventory, check_export, validate and `sh scripts/check.sh`.
+- Result — Kani 0.68.0, rustc 1.100.0-nightly (8925ea358) and CBMC 6.11.0 matched the lock, including all four binary hashes. Both positive harnesses passed and the intended negative control produced a counterexample.
+- Limits — Docker Desktop emulated linux/amd64. Local Python lacked Docker socket access, so the stages ran separately. CI lifecycle and artifact review remain outstanding.

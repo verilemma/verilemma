@@ -6,7 +6,7 @@
 
 - Pin Kani 0.68.0 toolchains, validate arithmetic reports in Rust and exercise six real macOS exports (VL-002b–d, VL-008a–b).
 
-- Add an experimental Linux Kani smoke workflow with sandbox probes and a negative control. Live validation is pending.
+- Add an experimental Linux Kani smoke workflow with sandbox probes and a negative control. Validated isolation, resource limits and arithmetic on Docker Desktop using linux/amd64 (VL-018a–b).
 
 - Inspect stored observations, bounds and assumptions with `report --format text` or `report --format json` (VL-013a).
 
