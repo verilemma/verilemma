@@ -25,3 +25,9 @@ Record the approving identities, reviewed revision, scope, date and review links
 The [clean installation](ci.md#clean-source-installation) and negative controls passed. Outstanding items include a supported platform policy, a confirmed security reporting channel, crate ownership, release-specific SBOM review, a trusted signing identity, signed distribution files and explicit maintainer approval. No alpha release is authorized.
 
 For a trusted read-only staging directory run `python3 scripts/release/verify.py DIRECTORY ALLOWED_SIGNERS IDENTITY ARTIFACT...`. Supply an independently reviewed OpenSSH allowed-signers file, signer identity and the complete expected filenames including version and platform. The verifier requires a detached SSH signature over SHA256SUMS with namespace verilemma-release and checks the sorted two-space SHA-256 list against those names. Only the named files are checked. The test uses a temporary fixture key with no release authority.
+
+## Alpha candidates
+
+The workspace version is 0.1.0-alpha.1. The candidate set is the dependency closure of verilemma and cargo-verilemma. Internal dependencies require the exact same prerelease. The experimental assistant and arithmetic example remain private. Package archives include the MIT license, a [registry README](../alpha/README.md), sources and the CLI template where applicable. Integration tests depend on checkout fixtures and run in the repository.
+
+The user confirmed email verification on 2026-12-20. Publication and crate ownership remain separate decisions. No release credentials are needed for rehearsals.

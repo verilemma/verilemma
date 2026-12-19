@@ -84,6 +84,8 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-024a | Blocked | Verify namespace, licensing, dependencies, SBOM and release ownership. |
 | VL-024b | Done | Reproduce installation and three examples from published instructions on a clean worker. |
 | VL-024c | Blocked | Review alpha criteria, record explicit approval and validate signed release checksums. |
+| VL-024d | Done | Prepare alpha package metadata and pin internal dependencies without enabling uploads. |
+| VL-024e | Open | Rehearse publication offline, verify packaged contents and exercise the packaged CLI. |
 
 ## Optional research and later releases
 

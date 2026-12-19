@@ -4,6 +4,8 @@
 
 ### Added
 
+- Prepare the library, CLI and their internal crates for a 0.1.0-alpha.1 packaging rehearsal (VL-024d).
+
 - Adopt the MIT License for Verilemma and declare it in Cargo metadata (VL-024a).
 
 - Reproduce an isolated source installation and run three native examples on Apple Silicon (VL-024b).

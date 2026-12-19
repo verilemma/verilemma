@@ -493,3 +493,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `sh scripts/check.sh` and `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"`.
 - Result — All 17 first-party packages resolved to MIT. The regenerated inventory recorded MIT for all 12 workspace members. The extraction matched the reviewed fixture and repository checks passed.
 - Limits — The project license is settled. VL-024a remains blocked on crate ownership and distribution review. Publishing stays disabled.
+
+## VL-024d · 2026-12-20
+- Change — Prepared 0.1.0-alpha.1 metadata, exact internal dependency versions, shared README and license files. Updated reviewed arithmetic manifest pins after inspecting the configuration changes.
+- Test — `cargo metadata --offline --format-version 1` and `sh scripts/check.sh`.
+- Result — The two public entry points resolve to ten candidates. All repository checks passed, including a new dependency graph regression test.
+- Limits — Publishing remains disabled in the checkout. Archive verification and registry rehearsal are tracked in VL-024e.

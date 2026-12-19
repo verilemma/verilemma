@@ -4,7 +4,12 @@ name = "verilemma"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
-description = "Plan Rust verification and review collected evidence"
+description = "Plan bounded Rust verification and review collected evidence"
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include = ["src/**", "LICENSE"]
 
 [lints]
 workspace = true
@@ -15,7 +20,7 @@ verilemma-core.workspace = true
 verilemma-config.workspace = true
 verilemma-backend.workspace = true
 verilemma-evidence.workspace = true
-verilemma-policy = { path = "../verilemma-policy" }
+verilemma-policy.workspace = true
 
 [dev-dependencies]
 tempfile.workspace = true

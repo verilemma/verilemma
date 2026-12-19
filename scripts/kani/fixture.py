@@ -6,8 +6,8 @@ from worker import ROOT
 
 # Re-review both manifests and the only permitted cfg(kani) module together.
 MANIFESTS = {
-    "Cargo.toml": "ff13c392a08095329ca64b28b8d668d1ede849bfe35302a24ca5c08245c1aafc",
-    "examples/minimal-arithmetic/Cargo.toml": "9a782bfb755403194b2ebc3ac74d941c8ce964f38ddf15557095626b5c14b536",
+    "Cargo.toml": "e494a1768d2f041fc8e2c9d89786622421e9536cd456f1b3170edef01d430d5f",
+    "examples/minimal-arithmetic/Cargo.toml": "c42f8b5900577c919535042010f29e86e68c2c08cb345787392e23b03faafbfa",
 }
 SOURCES = {
     "lib.rs": "41cd9254d04976d89247cddc226f8e3d0489804b7bcff4f2a2bd8642cbf130b5",
@@ -16,7 +16,7 @@ SOURCES = {
 MANIFEST = """[workspace]
 [package]
 name = "minimal-arithmetic"
-version = "0.1.0-dev"
+version = "0.1.0-alpha.1"
 edition = "2024"
 publish = false
 
