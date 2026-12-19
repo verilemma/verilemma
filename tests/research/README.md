@@ -27,3 +27,11 @@ Run `python3 -B tests/research/compare.py` with the pinned native Kani host and 
 ## Verus diagnostics
 
 Use [Verus 0.2026.12.13.c2ee748](https://github.com/verus-lang/verus/releases/download/release/0.2026.12.13.c2ee748/verus-0.2026.12.13.c2ee748-arm64-macos.zip) with Rust 1.100.1 under target/research on Apple Silicon. Archive SHA-256 is `cd4dadc450ecead8bc9b52a7e14f8da43d9d38d4fc57f157a23fc06a08afa6e3`. Run `python3 -B tests/research/verus_probe.py`. Only the pinned positive fixture with one verified function can pass. The wrong implementation fails its postcondition at line 5. Its external_body variant exits successfully with zero verified functions and is rejected.
+
+## Creusot and Why3 distribution review
+
+At v0.16.0 the [Creusot](https://github.com/creusot-rs/creusot/blob/v0.16.0/creusot/Cargo.toml) and [creusot-std](https://github.com/creusot-rs/creusot/blob/v0.16.0/creusot-std/Cargo.toml) manifests declare LGPL-2.1-or-later. The [cargo-creusot manifest](https://github.com/creusot-rs/creusot/blob/v0.16.0/cargo-creusot/Cargo.toml) disables publishing. Upstream describes the [Coma and Why3 pipeline](https://github.com/creusot-rs/creusot/blob/v0.16.0/README.md).
+
+Keep these tools external for this experiment. No Creusot crate, Why3 binary or solver is bundled. Before distributing any component, review its exact license, notices, source availability, modifications and linking arrangements with the release owner. Review prover terms separately.
+
+`why3.py` exercises synthetic normalized records only. Supply a separate expected goal inventory. Every goal requires exactly one current Valid result. Missing, stale, repeated, unknown or extra results prevent completion. No raw session parser or live proof is implied.

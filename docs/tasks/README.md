@@ -95,5 +95,5 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-021b | Done | Verify theorem identity and reject unapproved axioms and placeholders. |
 | VL-022a | Done | Compare one reviewed Lean claim with Kani over the shared domain. |
 | VL-025a | Done | Prototype Verus diagnostics and reject trusted-body bypass fixtures. |
-| VL-026a | Open | Review Creusot distribution constraints and test incomplete Why3 obligations. |
+| VL-026a | Done | Review Creusot distribution constraints and test incomplete Why3 obligations. |
 | VL-027a | Open | Pin Charon inventory schema and reject partial exports. |

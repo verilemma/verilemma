@@ -469,3 +469,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `RUSTUP_HOME="$PWD/target/research/rustup" python3 -B tests/research/verus_probe.py` and `sh scripts/check.sh`.
 - Result — One verified, one failed at line 5, and zero verified on the rejected bypass. Repository checks passed.
 - Limits — Experimental fixture-specific classifier.
+
+## VL-026a · 2026-12-19
+- Change — Reviewed Creusot v0.16.0 package manifests and added normalized obligation reconciliation.
+- Test — `python3 -B -m unittest discover -s tests/research` and `sh scripts/check.sh`.
+- Result — Complete synthetic set accepted. Partial, duplicate, unknown, stale and failed sets rejected. Repository checks passed.
+- Limits — No live solver integration, redistribution or legal determination.
