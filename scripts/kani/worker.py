@@ -8,6 +8,20 @@ import uuid
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "examples" / "minimal-arithmetic" / "src"
 
+INTERFACE_CHECK = r"""
+# Linux may expose dormant tunnel devices even in a network-none namespace.
+active = set()
+for _, interface in socket.if_nameindex():
+    info = Path("/sys/class/net") / interface
+    if int((info / "flags").read_text(), 16) & 1:  # IFF_UP
+        active.add(interface)
+    elif interface != "lo":
+        if (info / "operstate").read_text().strip() != "down":
+            raise SystemExit("unexpected device state")
+if active != {"lo"}:
+    raise SystemExit(f"unexpected active interfaces: {active}")
+"""
+
 # Read-only mount flags are checked independently of file ownership.
 ISOLATION_PROBE = r"""
 import errno, os, socket
@@ -17,7 +31,12 @@ def require(condition, message):
     if not condition:
         raise SystemExit(message)
 
-require(os.geteuid() != 0, "unexpected root user")
+require((os.geteuid(), os.getegid()) == (10001, 10001), "unexpected worker identity")
+status = dict(line.split(":", 1) for line in Path("/proc/self/status").read_text().splitlines()
+              if ":" in line)
+require(status["NoNewPrivs"].strip() == "1", "privilege escalation is not disabled")
+for key in ("CapEff", "CapPrm", "CapBnd"):
+    require(int(status[key], 16) == 0, "unexpected capabilities: " + key)
 require(Path("/input/lib.rs").is_file(), "missing fixture")
 for path in ("/", "/input"):
     require(os.statvfs(path).f_flag & os.ST_RDONLY, path + " is writable")
@@ -29,11 +48,20 @@ except OSError as error:
 else:
     raise SystemExit("input write succeeded")
 Path("/tmp/scratch").write_text("ok")
-require({name for _, name in socket.if_nameindex()} == {"lo"}, "unexpected network interface")
+""" + INTERFACE_CHECK + r"""
+for row in Path("/proc/net/route").read_text().splitlines()[1:]:
+    require(row.split()[0] == "lo", "non-loopback IPv4 route")
+ipv6 = Path("/proc/net/if_inet6")
+if ipv6.exists():
+    for row in ipv6.read_text().splitlines():
+        require(row.split()[-1] == "lo", "non-loopback IPv6 address")
+    with socket.socket(socket.AF_INET6, socket.SOCK_DGRAM) as sock:
+        require(sock.connect_ex(("2001:db8::1", 9)) in (errno.ENETUNREACH, errno.EHOSTUNREACH),
+                "outbound IPv6 route exists")
 with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
     require(sock.connect_ex(("192.0.2.1", 9)) in (errno.ENETUNREACH, errno.EHOSTUNREACH),
             "outbound route exists")
-print("non-root, read-only root and input, writable scratch, loopback only")
+print("uid=gid=10001, no new privileges, zero capabilities, read-only root and input, writable scratch, loopback only")
 """
 
 

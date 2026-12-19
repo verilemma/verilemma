@@ -1,3 +1,4 @@
+import socket
 import subprocess
 import tempfile
 import unittest
@@ -24,6 +25,19 @@ class WorkerTests(unittest.TestCase):
                          f"type=bind,src={worker.FIXTURE},dst=/input,readonly")
         self.assertEqual(args[-2:], [IMAGE, "true"])
         compile(worker.ISOLATION_PROBE, "isolation", "exec")
+
+    @patch("socket.if_nameindex", return_value=[(1, "lo"), (2, "tun0")])
+    def test_only_dormant_extra_interfaces_are_allowed(self, interfaces):
+        for flags, state, allowed in [("0x0", "down", True), ("0x1", "down", False),
+                                      ("0x0", "unknown", False)]:
+            with self.subTest(flags=flags, state=state), patch.object(
+                    Path, "read_text", side_effect=["0x9", flags, state]):
+                scope = {"Path": Path, "socket": socket}
+                if allowed:
+                    exec(worker.INTERFACE_CHECK, scope)
+                else:
+                    with self.assertRaises(SystemExit):
+                        exec(worker.INTERFACE_CHECK, scope)
 
     def test_no_mutable_tag(self):
         with self.assertRaises(ValueError):

@@ -223,3 +223,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh` and `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/native-checked`.
 - Result — 60 Rust and ten Python tests passed. Fresh runs matched both required positive obligations and the named negative control. The impossible cover with process exit 0 was classified as unreachable.
 - Limits — These bindings cover only the pinned arithmetic experiment. The runner controls the unwind flag because the export alone does not attest invocation options.
+
+## VL-018a · 2026-12-19
+- Change — Check identity, capability sets, no-new-privileges, active interfaces and routes. Allow dormant tunnel devices only when down.
+- Test — Ran ISOLATION_PROBE with the worker flags via `docker run --rm --platform linux/amd64` and `sh scripts/check.sh`.
+- Result — UID and GID were 10001, capability sets were empty, input writes failed, scratch writes succeeded and only loopback was up. IPv4 and IPv6 route checks passed. 60 Rust and 11 Python tests passed.
+- Limits — Docker Desktop on Apple Silicon ran the Linux image. This checks the trusted fixture only.
