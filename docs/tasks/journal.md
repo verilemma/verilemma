@@ -187,3 +187,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 workspace tests, nine Python tests and three OCIP tests passed. The differential matrix exercised 138,240 combinations.
 - Limits — Only the synthetic framing model is exercised. No transport integration or proof is claimed.
+
+## VL-015b · 2026-12-19
+- Change — Added a test-only session transition and widened arithmetic oracle.
+- Test — `sh scripts/check.sh`
+- Result — 48 workspace tests, nine Python checks and six OCIP tests passed. Session coverage includes 256 counter combinations.
+- Limits — Test-only single transition semantics. No production OCIP dependency or formal evidence.
