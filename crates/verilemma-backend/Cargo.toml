@@ -4,6 +4,12 @@ name = "verilemma-backend"
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
+description = "Backend and execution interfaces for Verilemma"
+repository.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+include = ["src/**", "LICENSE"]
 
 [lints]
 workspace = true

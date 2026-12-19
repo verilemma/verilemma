@@ -84,6 +84,11 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-024a | Blocked | Verify namespace, licensing, dependencies, SBOM and release ownership. |
 | VL-024b | Done | Reproduce installation and three examples from published instructions on a clean worker. |
 | VL-024c | Blocked | Review alpha criteria, record explicit approval and validate signed release checksums. |
+| VL-024d | Done | Prepare alpha package metadata and pin internal dependencies without enabling uploads. |
+| VL-024e | Done | Rehearse publication offline, verify packaged contents and exercise the packaged CLI. |
+| VL-024f | Done | Confirm a ten-package crates.io dry run on a clean hosted worker without uploading. |
+| VL-024g | Done | Draft the GitHub prerelease notes and validate the source walkthrough. |
+| VL-024h | Done | Prepare reviewable alpha artifacts from a clean revision and document first publication. |
 
 ## Optional research and later releases
 

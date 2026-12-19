@@ -493,3 +493,39 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `sh scripts/check.sh` and `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"`.
 - Result — All 17 first-party packages resolved to MIT. The regenerated inventory recorded MIT for all 12 workspace members. The extraction matched the reviewed fixture and repository checks passed.
 - Limits — The project license is settled. VL-024a remains blocked on crate ownership and distribution review. Publishing stays disabled.
+
+## VL-024d · 2026-12-20
+- Change — Prepared 0.1.0-alpha.1 metadata, exact internal dependency versions, shared README and license files. Updated reviewed arithmetic manifest pins after inspecting the configuration changes.
+- Test — `cargo metadata --offline --format-version 1` and `sh scripts/check.sh`.
+- Result — The two public entry points resolve to ten candidates. All repository checks passed, including a new dependency graph regression test.
+- Limits — Publishing remains disabled in the checkout. Archive verification and registry rehearsal are tracked in VL-024e.
+
+## VL-024e · 2026-12-20
+- Change — Added disposable staging, package content checks, an independent archive rebuild and a read-only hosted rehearsal workflow.
+- Test — `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh`.
+- Result — All ten archives rebuilt from their packaged sources. The packaged CLI planned ADD-01 and ADD-02. Repository checks passed.
+- Limits — Local registry DNS failed. Cargo offline temporary registry verification failed on a missing hash, so the independent build uses a temporary workspace with local patches. VL-024f records the separate hosted dry run.
+
+## VL-024f · 2026-12-20
+- Change — Separated the hosted Cargo dry run from archive generation for the independent rebuild.
+- Test — `python3 -B scripts/release/rehearse.py` on job 155951098671, then `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh` locally.
+- Result — Cargo verified all ten candidates and skipped every upload. The subsequent archive lookup failed because publish did not leave the expected files. Explicit package generation and local checks passed after correction.
+- Limits — The full corrected hosted job still needs confirmation.
+
+## VL-024f · 2026-12-20
+- Change — Recorded the successful clean Linux rehearsal and the ten-package order in the release knowledge base.
+- Test — `python3 -B scripts/release/rehearse.py` on job 155951475671, `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json` and `sh scripts/check.sh`.
+- Result — Ten Cargo verifications and ten skipped uploads. The archive rebuild passed, and the packaged CLI planned both arithmetic properties. The inventory listed 74 components including 12 local packages. Repository checks passed.
+- Limits — No packages were published and no names were reserved. Real publication requires a separate review and approval.
+
+## VL-024g · 2026-12-20
+- Change — Drafted the first alpha release body with source installation, registry commands, tested scope and limitations.
+- Test — `cargo build --offline --locked -p cargo-verilemma`, `target/debug/cargo-verilemma --version`, `target/debug/cargo-verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock` and `sh scripts/check.sh`.
+- Result — The CLI reported 0.1.0-alpha.1 and planned ADD-01 and ADD-02. Repository checks passed.
+- Limits — Registry installation and tagged links require publication. No tag or public release was created.
+
+## VL-024h · 2026-12-20
+- Change — Added revision-bound source archive preparation, workspace inventory checks, independent package rehearsal and an unsigned checksum list. Documented first publication and partial upload handling.
+- Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Nine release tests passed including dirty checkout, revision mismatch and stale inventory rejection. Repository checks passed.
+- Limits — Generated files are for review. Signing, registry upload, owner changes, tagging and release approval remain separate.

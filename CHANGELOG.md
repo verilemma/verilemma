@@ -2,7 +2,11 @@
 
 ## Unreleased
 
+The [0.1.0-alpha.1 release notes](docs/releases/v0.1.0-alpha.1.md) are a draft pending publication.
+
 ### Added
+
+- Prepare the library, CLI and their internal crates for a 0.1.0-alpha.1 packaging rehearsal (VL-024d).
 
 - Adopt the MIT License for Verilemma and declare it in Cargo metadata (VL-024a).
 
