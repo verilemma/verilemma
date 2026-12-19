@@ -481,3 +481,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
 - Result — Fresh export yielded byte_claim::sum. Eight changed or incomplete cases rejected. Repository checks passed.
 - Limits — Pinned fixture and Charon version only.
+
+## VL-024c · 2026-12-19
+- Change — Updated milestones, tested platform scope and public reporting guidance.
+- Test — `curl -sS https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting` and `sh scripts/check.sh`.
+- Result — GitHub returned enabled=false. Repository checks passed.
+- Limits — No private contact was invented. Reporting setup, release artifacts and explicit approval remain outstanding.
