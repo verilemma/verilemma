@@ -4,6 +4,7 @@
 
 ```text
 crates/verilemma          library entry point for application developers
+crates/verilemma-assist  isolated scratch proposals outside the verification path
 crates/verilemma-evidence source identities and content-addressed records
 crates/verilemma-policy   obligation matching and review
 crates/verilemma-kani     pinned Kani export interpretation

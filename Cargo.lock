@@ -535,6 +535,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "verilemma-assist"
+version = "0.1.0-dev"
+dependencies = [
+ "tempfile",
+]
+
+[[package]]
 name = "verilemma-backend"
 version = "0.1.0-dev"
 dependencies = [

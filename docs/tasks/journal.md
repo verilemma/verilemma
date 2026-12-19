@@ -361,3 +361,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/fixtures/ocip/verify.py session::release::authorization`, `python3 -B tests/fixtures/ocip/verify.py session::transition` and `sh scripts/check.sh`.
 - Result — 69 authorization checks passed and three covers satisfied. Session and repository checks passed.
 - Limits — Single optional byte and synthetic boolean authorization.
+
+## VL-019a · 2026-12-19
+- Change — Created a separate optional workspace crate for exclusive, bounded scratch writes.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — Traversal, replacement, oversized input, cleanup and both link cases passed with repository checks.
+- Limits — Trusted private temp root. Files are inert and never executed.
