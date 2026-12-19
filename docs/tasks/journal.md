@@ -379,3 +379,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
 - Result — Six assistance tests and repository checks passed, including late success rejection.
 - Limits — Cooperative deadlines for trusted callbacks only.
+
+## VL-020b · 2026-12-19
+- Change — Reviewed widened byte tasks and added independent exhaustive reruns with mismatched negative controls.
+- Test — `cargo run --locked -p verilemma-assist --example local -- --local` and `sh scripts/check.sh`.
+- Result — Ten proposals rejected, five suggested, five negative controls detected and ten full-domain reruns passed. Repository checks passed.
+- Limits — Enumerative local provider, synthetic tasks, same host. No external model or release approval.
