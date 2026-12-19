@@ -175,3 +175,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust and nine Python tests passed. The staged native arithmetic test passed. The live smoke command stopped at Docker connection.
 - Limits — Blocked pending actual Kani runs. The synthetic parser tests establish no proof result.
+
+## VL-014b · 2026-12-19
+- Change — Defined fixture expectations, including positive acceptance, exact counters and boundary choices.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust and nine Python tests passed. The fixture remains independent of the production crates.
+- Limits — These choices are test conventions, not reviewed external protocol requirements.

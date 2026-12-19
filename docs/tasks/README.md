@@ -52,7 +52,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | ID | State | Deliverable and acceptance test |
 | --- | --- | --- |
 | VL-014a | Done | Document the test-only scope of the OCIP reference fixture. |
-| VL-014b | Open | Document fixture expectations, including valid transition acceptance, exact counters and pending cap. |
+| VL-014b | Done | Document fixture expectations, including valid transition acceptance, exact counters and pending cap. |
 | VL-015a | Open | Compare envelope parsing with an independent decoder at length and flag boundaries. |
 | VL-015b | Open | Test valid, rejected, terminal and overflowing session transitions. |
 | VL-016a | Open | Collect P01–P04 evidence including incomplete and maximum-length cases. |

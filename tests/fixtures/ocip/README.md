@@ -3,3 +3,20 @@
 This directory is reserved for synthetic protocol regression cases. OCIP is a test suite only. It is outside the shipped CLI, backend, policy and workspace libraries. No production decoder, network service or customer payload belongs here.
 
 The planned tests exercise framing boundaries, sequence and offset updates, pending byte limits and terminal transitions. Keep any reference implementation under this directory. Passing this suite cannot certify an external OCIP implementation. The first Kani and sandbox checks use the independent arithmetic fixture and do not depend on this suite.
+
+## Fixture expectations
+
+These choices define test data only. They are not normative OCIP requirements.
+
+| Property | Expected behavior |
+| --- | --- |
+| P01 | A complete frame consumes exactly five header bytes plus the declared payload within the cap. |
+| P02 | Short headers or valid headers with incomplete bodies require more input. |
+| P03 | Flag zero returns the original payload and trailing suffix. This fixture rejects compression and other flags. |
+| P04 | Read a four-byte unsigned big-endian length. Reject an over-limit value before requesting the body. |
+| P05 | An active session accepts only the next sequence number and byte offset. Overflow rejects the event. |
+| P06 | Ended, completed, aborted and failed phases reject input. Every rejection preserves state. |
+| P08 | Pending bytes may reach the configured cap exactly. A larger total or oversized chunk is rejected. |
+| P10–P13 | Valid chunks must succeed. Increase sequence by one and both offset and pending count by the chunk length. |
+
+Fixture counters start at zero. Zero-length chunks are allowed and consume one sequence number. The session model covers only a single input transition. HTTP/2, protobuf, decompression, production buffering and release authorization are outside this fixture. Native tests are not Kani proofs.
