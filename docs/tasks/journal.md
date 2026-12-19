@@ -325,3 +325,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Parsed the SVGs with Python ElementTree, checked PNG dimensions, rendered the preview with resvg and ran `sh scripts/check.sh`.
 - Result — All three SVGs parsed. The avatar and social preview matched their expected dimensions. The workspace passed 78 Rust and 22 Python tests.
 - Limits — GitHub profile and social preview settings are managed separately from Git.
+
+## VL-004b · 2026-12-19
+- Change — Recorded the successful Linux jobs and artifact inventory for dea6d18.
+- Test — Reviewed GitHub Actions jobs 155908611243 and 155908611117, including their logs and artifact metadata and `sh scripts/check.sh`.
+- Result — The workspace passed and the Linux sandbox ran both profiles, the positive harnesses and the negative control successfully.
+- Limits — GitHub supplied the archive digests. No protected release decision was made.

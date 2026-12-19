@@ -84,7 +84,7 @@ The [check and gate guide](docs/engineering/check.md) explains worker arguments,
 | [Bounded counter](examples/bounded-counter/) | Run `sh scripts/kani/test-project.sh` on macOS arm64 to see stale evidence rejection and a real counterexample. |
 | [Feature workspace](examples/feature-workspace/) | Select two packages with `ci` or one with `quick`. Follow the [native](docs/engineering/check.md#workspace-protocol-v2) or [Linux Docker](docs/engineering/check.md#linux-workspace-worker) walkthrough. |
 
-The [Kani runbook](docs/engineering/kani.md) covers provisioning and tool hashes. The native macOS arm64 worker runs without isolation. The Linux x86-64 worker uses Docker with read-only inputs, disabled networking, and resource limits. The image build requires network access. End-to-end validation of the hosted Linux workflow remains open.
+The [Kani runbook](docs/engineering/kani.md) covers provisioning and tool hashes. The native macOS arm64 worker runs without isolation. The Linux x86-64 worker uses Docker with read-only inputs, disabled networking, and resource limits. The image build requires network access. See the [hosted Linux results](docs/engineering/ci.md) for a completed run.
 
 To try the arithmetic smoke test, choose one command and a fresh output directory.
 

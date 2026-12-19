@@ -13,7 +13,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-001e | Done | Replace the standalone development plan with English README milestones and audit documentation and comments. |
 | VL-001f | Done | Publish the brand assets, theme-aware README logo and repository preview artwork. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
-| VL-004b | Blocked | Run the repository checks on Linux CI and retain the job result. |
+| VL-004b | Done | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Done | Set up task commits and verify that main and dev preserve the bootstrap history locally. |
 | VL-004d | Done | Publish main and dev and confirm both upstream branch tips. |
 | VL-002a | Done | Compare byte addition against a widened reference for every input pair. |

@@ -16,7 +16,7 @@ The container build sends only the Dockerfile, installer and lock, and uses a De
 
 Docker Desktop on Apple Silicon ran linux/amd64 image `sha256:d53b5524997b8e4875d50781dd3b070ffe17b19ae589f866194a52b6f8b1c6db`. All four installed binary digests matched the Linux lock. The worker passed the identity, capability, mount, network and resource probes. Both positive cases returned 0 with the required covers satisfied. The negative control returned 1 with the expected assertion failure. The Rust validator and textual checks agreed on all three cases.
 
-The local Python process could not open the Docker socket. The stages ran individually with `docker run --rm` using the worker options. The Python create/start/inspect lifecycle and the GitHub Actions artifact still need an end-to-end check on a runner with Docker access.
+The local Python process could not open the Docker socket. The stages ran individually with `docker run --rm` using the worker options. The [hosted Linux workflow](ci.md) subsequently completed the Docker lifecycle and artifact upload.
 
 ## Running the experiment
 
