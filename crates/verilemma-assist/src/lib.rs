@@ -4,6 +4,9 @@ use std::io::{self, Write};
 use std::path::PathBuf;
 use tempfile::TempDir;
 
+mod proposal;
+pub use proposal::Proposal;
+
 const FILE: &str = "helper.rs";
 
 /// A single proposal in a fresh directory owned by the trusted caller.
@@ -22,7 +25,7 @@ impl Scratch {
         self.0.path().join(FILE)
     }
 
-    /// Stage inert text once. Existing entries, including dangling links, are refused.
+    /// Stage a generated helper once. Existing entries, including dangling links, are refused.
     pub fn stage(&self, name: &str, source: &str) -> io::Result<()> {
         if name != FILE || source.is_empty() || source.len() > 4096 {
             return Err(io::Error::new(
@@ -30,6 +33,7 @@ impl Scratch {
                 "invalid scratch proposal",
             ));
         }
+        let source = Proposal::parse(source)?.source();
         let mut file = OpenOptions::new()
             .write(true)
             .create_new(true)
@@ -58,13 +62,16 @@ mod tests {
             "HELPER.RS",
             "helper.rs\0",
         ] {
-            assert!(scratch.stage(name, "x").is_err());
+            assert!(scratch.stage(name, "x + y").is_err());
         }
         assert!(scratch.stage(FILE, &"x".repeat(4097)).is_err());
         assert!(!path.exists());
-        scratch.stage(FILE, "original").unwrap();
-        assert!(scratch.stage(FILE, "edited").is_err());
-        assert_eq!(fs::read_to_string(&path).unwrap(), "original");
+        scratch.stage(FILE, "x + y").unwrap();
+        assert!(scratch.stage(FILE, "x * y").is_err());
+        assert_eq!(
+            fs::read_to_string(&path).unwrap(),
+            "fn hint(x: u8, y: u8) -> u16 { u16::from(x) + u16::from(y) }\n"
+        );
         drop(scratch);
         assert!(!path.exists());
     }
@@ -81,7 +88,7 @@ mod tests {
             let scratch = Scratch::new().unwrap();
             std::os::unix::fs::symlink(&target, scratch.helper()).unwrap();
             assert_eq!(
-                scratch.stage(FILE, "x").unwrap_err().kind(),
+                scratch.stage(FILE, "x + y").unwrap_err().kind(),
                 io::ErrorKind::AlreadyExists
             );
             assert_eq!(target.exists(), exists);

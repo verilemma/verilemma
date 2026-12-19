@@ -76,7 +76,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | ID | State | Deliverable and acceptance test |
 | --- | --- | --- |
 | VL-019a | Done | Restrict candidate writes to scratch helpers. Test traversal and symlink rejection. |
-| VL-019b | Open | Reject changed assumptions and indirect assertion weakening with adversarial fixtures. |
+| VL-019b | Done | Reject changed assumptions and indirect assertion weakening with adversarial fixtures. |
 | VL-020a | Open | Exercise a deterministic provider with retry, time and repeated-error limits. |
 | VL-020b | Open | Evaluate an opt-in local provider on five reviewed tasks with independent reruns. |
 | VL-023a | Open | Separate protected policy and artifact collection from untrusted PR execution. Test tampering. |

@@ -367,3 +367,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
 - Result — Traversal, replacement, oversized input, cleanup and both link cases passed with repository checks.
 - Limits — Trusted private temp root. Files are inert and never executed.
+
+## VL-019b · 2026-12-19
+- Change — Restricted proposals to five total byte operations and rendered fixed Rust from enum values.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — All 15 adversarial inputs rejected before writing. Existing path and repository tests passed.
+- Limits — No arbitrary Rust support. Semantic correctness still needs independent checks.
