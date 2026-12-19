@@ -82,7 +82,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-023a | Done | Separate protected policy and artifact collection from untrusted PR execution. Test tampering. |
 | VL-023b | Done | Recheck on a clean pinned Linux worker and record cold and warm time and memory. |
 | VL-024a | Blocked | Verify namespace, licensing, dependencies, SBOM and release ownership. |
-| VL-024b | Blocked | Reproduce installation and three examples from published instructions on a clean worker. |
+| VL-024b | Done | Reproduce installation and three examples from published instructions on a clean worker. |
 | VL-024c | Open | Review alpha criteria, record explicit approval and validate signed release checksums. |
 
 ## Optional research and later releases

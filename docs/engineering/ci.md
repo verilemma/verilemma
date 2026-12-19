@@ -29,3 +29,7 @@ docker run --rm --platform linux/amd64 --network none --read-only --cap-drop ALL
 | demo-limits | 2.325 | 166148 | 1.605 | 36544 |
 
 Both passes checked successful harness identity and a satisfied cover. Cold starts with an empty Cargo target for the workspace. Warm reuses build outputs inside that same container. The clock covers each cargo kani invocation including compilation. Linux wait4 reports peak RSS of the largest process in the reaped tree. This excludes container startup and does not measure aggregate concurrent memory. These are single sequential samples under emulation.
+
+## Clean source installation
+
+[GitHub job 155915800103](https://github.com/verilemma/verilemma/actions/runs/50530533475/job/155915800103) ran the README instructions on a fresh macOS 15 arm64 worker at `08b6748346b7d81c471d959bcd67eae490ac3740f6d5b9edf9419f5c10d1a793`. The log confirms installation of cargo-verilemma 0.1.0-dev, the expected arithmetic counterexample, rejection of stale counter evidence, the counter mutant and both workspace profiles through check and gate.

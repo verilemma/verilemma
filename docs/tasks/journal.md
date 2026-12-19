@@ -421,3 +421,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `rg -n 'approval|owner' docs/engineering/release.md` and `sh scripts/check.sh`.
 - Result — Reviewed ownership coverage and passed repository checks.
 - Limits — Named reviewers and maintainer approval are outstanding. No repository settings changed.
+
+## VL-024b · 2026-12-19
+- Change — Recorded the clean hosted result for the published instructions.
+- Test — `python3 -B scripts/kani/provision.py aarch64-apple-darwin target/kani-host`, `sh scripts/test-install.sh` and `sh scripts/check.sh`.
+- Result — Job 155915800103 passed all three examples including negative controls. Repository checks passed.
+- Limits — Source checkout installation on Apple Silicon only.
