@@ -6,7 +6,7 @@ from worker import ROOT
 
 # Re-review both manifests and the only permitted cfg(kani) module together.
 MANIFESTS = {
-    "Cargo.toml": "e494a1768d2f041fc8e2c9d89786622421e9536cd456f1b3170edef01d430d5f",
+    "Cargo.toml": "313a5f2cf5f76b599455f9cd70c38b0fe783b8c31778f159360f107258d55866",
     "examples/minimal-arithmetic/Cargo.toml": "c42f8b5900577c919535042010f29e86e68c2c08cb345787392e23b03faafbfa",
 }
 SOURCES = {

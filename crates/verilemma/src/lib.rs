@@ -21,11 +21,19 @@
 //! assert!(plan.next().is_none());
 //! assert!(project.plan("unknown").is_err());
 //! ```
-pub use verilemma_backend as backend;
-pub use verilemma_config::{Error as ManifestError, contracts, parse};
-pub use verilemma_core::{Backend, Property, Registry, settings};
-pub use verilemma_evidence as evidence;
-pub use verilemma_policy as policy;
+pub mod backend;
+pub mod config;
+pub mod core;
+pub mod evidence;
+#[cfg(feature = "execution")]
+pub mod executor;
+pub mod kani;
+pub mod policy;
+#[cfg(feature = "execution")]
+pub mod workspace;
+
+pub use config::{Error as ManifestError, contracts, parse};
+pub use core::{Backend, Property, Registry, settings};
 
 mod replay;
 pub use replay::{Replay, ReplayError};

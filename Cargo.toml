@@ -13,21 +13,14 @@ edition = "2024"
 publish = false
 
 [workspace.dependencies]
-verilemma-policy = { version = "=0.1.0-alpha.1", path = "crates/verilemma-policy" }
-verilemma-kani = { version = "=0.1.0-alpha.1", path = "crates/verilemma-kani" }
-verilemma-core = { version = "=0.1.0-alpha.1", path = "crates/verilemma-core" }
-verilemma-backend = { version = "=0.1.0-alpha.1", path = "crates/verilemma-backend" }
-verilemma-executor = { version = "=0.1.0-alpha.1", path = "crates/verilemma-executor" }
-verilemma-config = { version = "=0.1.0-alpha.1", path = "crates/verilemma-config" }
+verilemma = { version = "=0.1.0-alpha.1", path = "crates/verilemma" }
 clap = { version = "4.6", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 semver = "1"
-verilemma-workspace = { version = "=0.1.0-alpha.1", path = "crates/verilemma-workspace" }
 toml = "1.1"
 thiserror = "2"
 sha2 = "0.10"
-verilemma-evidence = { version = "=0.1.0-alpha.1", path = "crates/verilemma-evidence" }
 tempfile = "3"
 
 [workspace.lints.rust]

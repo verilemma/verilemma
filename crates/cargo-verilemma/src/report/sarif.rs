@@ -1,8 +1,8 @@
 //! Render stored diagnostics without making a gate decision.
 use serde_json::{Value, json};
-use verilemma_backend::{Outcome, ProcessStatus};
-use verilemma_evidence::{Hash, Record, Run, Store};
-use verilemma_kani::Export;
+use verilemma::backend::{Outcome, ProcessStatus};
+use verilemma::evidence::{Hash, Record, Run, Store};
+use verilemma::kani::Export;
 
 fn location(raw: &[u8], entry: &str) -> Result<Option<Value>, String> {
     // Synthetic and interrupted runs can have no structured backend export.

@@ -53,7 +53,7 @@ The helper validates the tool inventory before running only the known fixture. K
 
 ## Parsing frozen observations
 
-The [Rust decoder](../../crates/verilemma-kani/) accepts schema 1.0 single-harness exports from Kani 0.68.0. It checks tool identities, summary counts, harness references and the supported check categories before any interpretation. Failure and timeout observations can decode successfully. See the [six live captures](../../tests/fixtures/kani/) for regression inputs. Unsupported formats fail closed.
+The [Rust decoder](../../crates/verilemma/src/kani/) accepts schema 1.0 single-harness exports from Kani 0.68.0. It checks tool identities, summary counts, harness references and the supported check categories before any interpretation. Failure and timeout observations can decode successfully. See the [six live captures](../../tests/fixtures/kani/) for regression inputs. Unsupported formats fail closed.
 
 ## Configuration review
 
@@ -63,6 +63,6 @@ These pins assume trusted runner code. They cover this fixture only and do not c
 
 ## Project-specific export binding
 
-The Rust function `verilemma_kani::collect` consumes one execution, a planned property, its reviewed contract and a target triple. Each executable contract needs a `kani` table with positive assertion_line and cover_line values and the exact assertion_description emitted by Kani. See the [example lock](../../examples/minimal-arithmetic/contracts.lock). The harness path and cover description come from the existing contract. Review these values independently of the candidate run. Earlier locks remain valid for planning.
+The Rust function `verilemma::kani::collect` consumes one execution, a planned property, its reviewed contract and a target triple. Each executable contract needs a `kani` table with positive assertion_line and cover_line values and the exact assertion_description emitted by Kani. See the [example lock](../../examples/minimal-arithmetic/contracts.lock). The harness path and cover description come from the existing contract. Review these values independently of the candidate run. Earlier locks remain valid for planning.
 
 This adapter supports one required cover per property. It fingerprints both raw streams, ignores partial success output after interruption and requires the coordinator to enforce the actual invocation. An export cannot attest the build configuration or unwind flag.

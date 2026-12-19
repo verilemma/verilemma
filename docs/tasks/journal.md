@@ -529,3 +529,15 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
 - Result — Nine release tests passed including dirty checkout, revision mismatch and stale inventory rejection. Repository checks passed.
 - Limits — Generated files are for review. Signing, registry upload, owner changes, tagging and release approval remain separate.
+
+## VL-024i · 2026-12-20
+- Change — Moved eight components into library modules, pinned the CLI to the library with opt-in execution and moved the fixed Kani decoder to a checkout example. Reviewed the root dependency substitutions and refreshed the arithmetic manifest digest. Kept source and harness digests unchanged.
+- Test — `sh scripts/check.sh`, `CARGO_NET_OFFLINE=true sh scripts/test-install.sh`, `python3 -B scripts/release/rehearse.py --offline`.
+- Result — 87 Rust and 39 Python tests passed, including independent core compilation and the library build without execution. The installed CLI passed both arithmetic checks, detected the intended counterexample, rejected stale evidence and passed both workspace profiles. Two unpacked archives rebuilt and planned both arithmetic obligations.
+- Limits — Local Kani ran on Apple Silicon without Docker isolation. No registry uploads or changes to previously published components.
+
+## VL-024j · 2026-12-20
+- Change — Restricted staging to the two named candidates, validated archive targets and the exact CLI dependency, and added offline install and consumer checks. Updated the runbook to retire the previous batch.
+- Test — `sh scripts/check.sh`, `python3 -B scripts/release/rehearse.py --offline`, `CARGO_NET_OFFLINE=true python3.11 -B scripts/release/inventory.py > target/two-package-sbom.json`.
+- Result — 87 Rust and 40 Python tests passed. The installed CLI and the independent library consumer each planned two obligations from the packaged sources. Inventory validation accepted four workspace packages and 62 registry components.
+- Limits — The rehearsal uses unpacked sources and cached dependencies. Registry installation, signing and publishing remain separate steps.

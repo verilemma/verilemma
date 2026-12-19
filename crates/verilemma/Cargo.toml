@@ -14,13 +14,16 @@ include = ["src/**", "LICENSE"]
 [lints]
 workspace = true
 
-[dependencies]
-thiserror.workspace = true
-verilemma-core.workspace = true
-verilemma-config.workspace = true
-verilemma-backend.workspace = true
-verilemma-evidence.workspace = true
-verilemma-policy.workspace = true
+[features]
+execution = ["dep:nix"]
 
-[dev-dependencies]
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
 tempfile.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+nix = { version = "0.30", optional = true, features = ["fs", "signal"] }
