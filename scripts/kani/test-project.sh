@@ -6,7 +6,7 @@ export VERILEMMA_KANI_HOME="${VERILEMMA_KANI_HOME:-$PWD/target/kani-host}"
 cargo build --locked -p cargo-verilemma
 cli="$PWD/target/debug/cargo-verilemma"
 worker="$PWD/scripts/kani/project_worker.py"
-pin=cd70346556e369d7ecd51db87a4f20f118144dd8c98724aa87ee28b2eb1cf179
+pin=91277f2efea792e2e0007488fdd77512118255292985d2ccee350e74843b02ac
 work=$(mktemp -d "$PWD/target/counter.XXXXXXXX")
 echo "Evidence directory: $work/store"
 cp -R examples/bounded-counter "$work/project"

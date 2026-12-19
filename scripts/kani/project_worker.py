@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -31,7 +32,24 @@ def inventory(home):
             raise ValueError(f"unexpected tool digest: {name}")
 
 
-def main(snapshot, package, entry, unwind, target):
+def invocation(args):
+    flags = []
+    if len(args) == 7 and args[0] == "--workspace-v2":
+        features, args = args[1], args[2:]
+        if features == "*":
+            flags = ["--all-features"]
+        elif features:
+            if not all(re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]*", f) for f in features.split(",")):
+                raise ValueError("invalid feature selection")
+            flags = ["--features", features]
+    snapshot, package, entry, unwind, target = args
+    return snapshot, target, ["cargo", "kani", "--package", package, *flags,
+                              "--exact", "--harness", entry, "--default-unwind", unwind,
+                              "-Z", "unstable-options", "--export-json"]
+
+
+def main(args):
+    snapshot, target, command = invocation(args)
     if target != TARGET or sys.platform != "darwin" or os.uname().machine != "arm64":
         raise ValueError("expected a native macOS arm64 installation")
     root = Path(snapshot)
@@ -51,8 +69,7 @@ def main(snapshot, package, entry, unwind, target):
         }
         report = scratch / "result.json"
         result = subprocess.run(
-            ["cargo", "kani", "--package", package, "--exact", "--harness", entry,
-             "--default-unwind", unwind, "-Z", "unstable-options", "--export-json", str(report)],
+            [*command, str(report)],
             cwd=root, env=env, stdout=sys.stderr)
         if report.is_file():
             sys.stdout.buffer.write(report.read_bytes())
@@ -60,4 +77,4 @@ def main(snapshot, package, entry, unwind, target):
 
 
 if __name__ == "__main__":
-    sys.exit(main(*sys.argv[1:]))
+    sys.exit(main(sys.argv[1:]))

@@ -23,3 +23,14 @@ class ProjectWorkerTests(unittest.TestCase):
             (tools / "cbmc").write_bytes(b"replacement")
             with self.assertRaisesRegex(ValueError, "unexpected tool digest"):
                 project_worker.inventory(home)
+
+    def test_workspace_feature_selection(self):
+        args = ["/snapshot", "demo-counter", "proofs::monotone", "1", project_worker.TARGET]
+        for selection, flags in [("", []), ("*", ["--all-features"]),
+                                 ("proofs,a-b", ["--features", "proofs,a-b"])]:
+            root, target, cmd = project_worker.invocation(["--workspace-v2", selection, *args])
+            self.assertEqual((root, target), (args[0], args[-1]))
+            self.assertEqual(cmd[4:cmd.index("--exact")], flags)
+        for selection in ["--no-unwinding-checks", ",", "a,b,c,", "a/feature"]:
+            with self.assertRaises(ValueError):
+                project_worker.invocation(["--workspace-v2", selection, *args])

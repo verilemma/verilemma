@@ -4,7 +4,7 @@ use std::{
 };
 use verilemma_backend::{Execution, Outcome, ProcessStatus};
 use verilemma_config::contracts;
-use verilemma_core::{Backend, Property};
+use verilemma_core::{Backend, Property, settings::Workspace};
 use verilemma_evidence::{Hash, Inputs, Run, Snapshot, Store};
 use verilemma_policy::{Rejection, Review, reconcile};
 
@@ -57,20 +57,36 @@ impl Failure {
 }
 
 #[cfg(unix)]
-fn execute(options: &Options, path: &Path, p: &Property) -> Result<Execution, Failure> {
+fn execute(
+    options: &Options,
+    path: &Path,
+    p: &Property,
+    scope: Option<&Workspace>,
+) -> Result<Execution, Failure> {
     use verilemma_backend::{Executor, Invocation};
     use verilemma_executor::LocalExecutor;
     let Backend::Kani { unwind } = p.backend;
+    let mut args = Vec::new();
+    if let Some(scope) = scope {
+        // Shift the snapshot argument so a legacy worker cannot silently ignore features.
+        args.push("--workspace-v2".into());
+        args.push(if scope.all_features {
+            "*".into()
+        } else {
+            scope.features.join(",").into()
+        });
+    }
+    args.extend([
+        path.as_os_str().to_owned(),
+        p.package.clone().into(),
+        p.entry.clone().into(),
+        unwind.to_string().into(),
+        options.target.clone().into(),
+    ]);
     let result = LocalExecutor::new(std::time::Duration::from_secs(180), 16 * 1024 * 1024).execute(
         &Invocation {
             executable: options.worker.clone(),
-            args: vec![
-                path.into(),
-                p.package.clone().into(),
-                p.entry.clone().into(),
-                unwind.to_string().into(),
-                options.target.clone().into(),
-            ],
+            args,
         },
     );
     match result.status {
@@ -83,7 +99,12 @@ fn execute(options: &Options, path: &Path, p: &Property) -> Result<Execution, Fa
 }
 
 #[cfg(not(unix))]
-fn execute(_: &Options, _: &Path, _: &Property) -> Result<Execution, Failure> {
+fn execute(
+    _: &Options,
+    _: &Path,
+    _: &Property,
+    _: Option<&Workspace>,
+) -> Result<Execution, Failure> {
     Err(Failure::Inconclusive("worker requires Unix".into()))
 }
 
@@ -131,9 +152,15 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
     let tree = Snapshot::capture(root, manifest.as_bytes(), &opts.profile)?;
     let read = |file: &Path| fs::read(tree.path().join(file)).map_err(|e| e.to_string());
     let (registry, bindings) = contracts::check(&manifest, &lock, read).map_err(Invalid)?;
-    if registry.settings().workspace.is_some() || registry.settings().kani.is_some() {
+    let scope = registry.settings().workspace.as_ref();
+    if scope.is_some_and(|w| w.target != opts.target) {
+        return Err(Invalid(
+            "workspace target differs from worker target".into(),
+        ));
+    }
+    if registry.settings().kani.is_some() {
         return Err(Failure::Inconclusive(
-            "worker protocol v1 cannot enforce workspace or backend overrides".into(),
+            "worker cannot enforce backend overrides".into(),
         ));
     }
     let plan = registry
@@ -143,7 +170,8 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
     if plan.iter().any(|p| bindings[&p.id].kani.is_none()) {
         return Err(Invalid("missing reviewed Kani sites".into()));
     }
-    let role = format!("kani-worker-v1:{}", opts.target);
+    let version = if scope.is_some() { 2 } else { 1 };
+    let role = format!("kani-worker-v{version}:{}", opts.target);
     let tools = [(role.as_str(), opts.worker.as_path())];
     let review = Review::prepare(
         &opts.run_id,
@@ -162,7 +190,7 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
                 Inputs::capture(tree.digest(), manifest.as_bytes(), lock.as_bytes(), tools)?;
             let mut records = Vec::new();
             for p in plan {
-                let execution = execute(&opts, tree.path(), p)?;
+                let execution = execute(&opts, tree.path(), p, scope)?;
                 tree.verify(manifest.as_bytes(), &opts.profile)?;
                 if Hash::file(&opts.worker)? != opts.worker_sha256 {
                     return Err(Invalid("worker changed during execution".into()));

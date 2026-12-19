@@ -4,6 +4,8 @@
 
 ### Added
 
+- Run reviewed Cargo workspace members with named features or all features through check and gate (VL-006c).
+
 - Run the standalone bounded counter example with the native macOS worker and identify failed assertions in CLI diagnostics (VL-009f).
 
 - Execute and recheck reviewed obligations with `check` and `gate` using a pinned external worker (VL-009d).

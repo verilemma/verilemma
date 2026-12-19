@@ -32,6 +32,11 @@ impl Project {
         }
         fs::write(&worker,r#"#!/bin/sh
 set -eu
+if [ "$MODE" = workspace ]; then
+  test "$1" = --workspace-v2
+  test "$2" = proofs,extra
+  shift 2
+fi
 test -f "$1/src/verification.rs"
 test "$2" = minimal-arithmetic
 test "$4" = 1
@@ -178,4 +183,35 @@ fn both_commands_block_a_counterexample() {
         project.run(Some(id), "failed", "never").status.code(),
         Some(2)
     );
+}
+
+#[test]
+fn workspace_features_are_forwarded_and_target_drift_is_rejected() {
+    let project = Project::new();
+    let root = project.dir.path().join("project");
+    let manifest = fs::read_to_string(root.join("verilemma.toml")).unwrap();
+    let lock = fs::read_to_string(root.join("contracts.lock")).unwrap();
+    for (target, expected) in [("aarch64-apple-darwin", 0), ("x86_64-unknown-linux-gnu", 4)] {
+        let input = format!(
+            "{manifest}\n[workspace]\npackages = [\"minimal-arithmetic\"]\ntarget = \"{target}\"\nfeatures = [\"proofs\", \"extra\"]\n"
+        );
+        let reviewed = lock.replace(
+            &Hash::bytes(manifest.as_bytes()).to_string(),
+            &Hash::bytes(input.as_bytes()).to_string(),
+        );
+        fs::write(root.join("verilemma.toml"), input).unwrap();
+        fs::write(root.join("contracts.lock"), reviewed).unwrap();
+        let result = project.run(None, "workspace-test", "workspace");
+        assert_eq!(result.status.code(), Some(expected), "{result:?}");
+        if expected == 0 {
+            assert!(
+                project
+                    .run(Some(digest(result)), "workspace-test", "never")
+                    .status
+                    .success()
+            );
+        } else {
+            assert!(String::from_utf8_lossy(&result.stderr).contains("workspace target"));
+        }
+    }
 }

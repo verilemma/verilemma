@@ -289,3 +289,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/kani/test-project.sh`, `cargo fmt --manifest-path examples/bounded-counter/Cargo.toml -- --check` and `sh scripts/check.sh`.
 - Result — Kani 0.68.0 and CBMC 6.11.0 verified COUNT-01 with its cover. Check and gate returned 0. Switching the disposable copy to wrapping addition caused stale evidence rejection with 4, then a counterexample with 2 from both commands. The workspace passed 73 Rust and 15 Python tests.
 - Limits — The live run used a trusted local macOS arm64 project without isolation. Linux worker integration and protected CI remain separate work.
+
+## VL-006c · 2026-12-19
+- Change — Introduced a versioned workspace invocation, target comparison, feature selection and a two-package example with feature-gated proofs.
+- Test — `sh scripts/kani/test-workspace.sh`, `sh scripts/kani/test-project.sh`, `cargo fmt --manifest-path examples/feature-workspace/Cargo.toml --all -- --check` and `sh scripts/check.sh`.
+- Result — Native Kani checked two obligations for ci and one for quick. Gate accepted both fresh runs. Target mismatch failed, and the standalone mutation test retained its expected failures. 74 Rust and 16 Python tests passed.
+- Limits — Backend limit overrides remain unsupported. Native execution assumes a trusted project and local installation.

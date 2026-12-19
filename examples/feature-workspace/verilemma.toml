@@ -1,0 +1,30 @@
+schema_version = 1
+
+[workspace]
+packages = ["demo-counter", "demo-limits"]
+target = "aarch64-apple-darwin"
+features = ["proofs"]
+
+[profiles.ci]
+require = ["COUNT-01", "LIMIT-01"]
+
+[profiles.quick]
+require = ["LIMIT-01"]
+
+[[properties]]
+id = "COUNT-01"
+package = "demo-counter"
+item = "demo_counter::advance"
+claim = "Advancing a byte counter never decreases its value"
+backend = "kani"
+entry = "proofs::monotone"
+bounds = { unwind = 1 }
+
+[[properties]]
+id = "LIMIT-01"
+package = "demo-limits"
+item = "demo_limits::cap"
+claim = "The capped value never exceeds 100"
+backend = "kani"
+entry = "proofs::upper_bound"
+bounds = { unwind = 1 }

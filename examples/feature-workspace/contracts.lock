@@ -1,0 +1,18 @@
+schema_version = 1
+manifest_sha256 = "acdc56578ebd88b8054ae634c6db511f129965d08c518770be05b48c89a1debd"
+
+[contracts.COUNT-01]
+assertion = "assert!(advance(value) >= value)"
+domain = "All u8 values"
+covers = ["maximum input reachable"]
+source = "counter/src/proofs.rs"
+source_sha256 = "ff3da385befcee0bf2f5c4ad25404a100579210030fd8bc144d161231c07906a"
+kani = { assertion_line = 7, assertion_description = "assertion failed: advance(value) >= value", cover_line = 6 }
+
+[contracts.LIMIT-01]
+assertion = "assert!(cap(value) <= 100)"
+domain = "All u8 values"
+covers = ["above limit reachable"]
+source = "limits/src/proofs.rs"
+source_sha256 = "cde4436f206245daf58671ebf2525259c0a56e8121458480b9a99ae63825a780"
+kani = { assertion_line = 7, assertion_description = "assertion failed: cap(value) <= 100", cover_line = 6 }

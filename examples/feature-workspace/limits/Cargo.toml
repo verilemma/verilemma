@@ -1,0 +1,11 @@
+[package]
+name = "demo-limits"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[features]
+proofs = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
