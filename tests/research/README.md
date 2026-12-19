@@ -1,0 +1,15 @@
+# Optional backend experiments
+
+Run from the repository root with trusted local tools. No experiment contributes to a gate decision. Keep downloaded tools and generated outputs under target/research.
+
+## Byte addition extraction
+
+Install Rust nightly-2026-11-25 with Cargo and the normal Apple Silicon sysroot. Unpack the following archives into the indicated paths under target/research after checking SHA-256.
+
+| Tool | Destination | Archive digest |
+| --- | --- | --- |
+| [cargo-hax 0.5.1](https://github.com/pereq-dev/hax/releases/download/cargo-hax-v0.5.1/cargo-hax-aarch64-apple-darwin.tar.zst) | . | `fd7716eb410bcdf67b63e54da6857ba523f303c26c5f8fa9f8dcf0c06f91f9f1` |
+| [Charon](https://github.com/AeneasVerif/charon/releases/download/nightly-2026.12.03/charon-macos-aarch64.tar.gz) | charon | `ae8b099d091eb3bfc69ab6127eea24a8a43b896cc19b2ff98f297f8fb3be0fe1` |
+| [Aeneas](https://github.com/pereq-dev/aeneas/releases/download/build-cfd79c8/aeneas-macos-aarch64.tar.gz) | aeneas | `e149e8095ef28d9cf9b5be30d37673302ab11bbe69c772fd9f9d350b16440e40` |
+
+Run `sh tests/research/extract.sh`. The script uses local paths in a disposable copy of the pinned configuration and prints its directory. The default sysroot limits standard library MIR availability. The fixture only uses primitive casts and addition. The LLBC SHA-256 was `a9b416c10bca9079794060af106490eaf952505fa8b88f6cda97e338cf57c7aa`. The generated Funs.lean SHA-256 was `8ba5363a4126f54f1fd49bee8644c21d389558986bc9a993b4513952259a725f`. The generated project targets Lean 4.36.0. Extraction makes no claim about Lean elaboration.

@@ -433,3 +433,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
 - Result — Ephemeral signature accepted. Wrong signer, traversal, modified artifact and rewritten manifest rejected. All repository checks passed.
 - Limits — Blocked on explicit approval, release identity, real signed artifacts and remaining readiness decisions. No tag or publication.
+
+## VL-003a · 2026-12-19
+- Change — Pinned Hax, Charon and Aeneas and retained LLBC and generated Lean identities.
+- Test — `RUSTUP_HOME="$PWD/target/research/rustup" sh tests/research/extract.sh` and `sh scripts/check.sh`.
+- Result — Produced both artifacts with the recorded digests and passed repository checks.
+- Limits — Apple Silicon, default Rust sysroot, extraction only.
