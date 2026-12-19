@@ -1,0 +1,28 @@
+name: Alpha packaging rehearsal
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+    paths:
+      - .github/workflows/alpha.yml
+      - scripts/release/rehearse.py
+      - docs/alpha/**
+      - Cargo.toml
+      - Cargo.lock
+      - crates/**/Cargo.toml
+permissions:
+  contents: read
+jobs:
+  dry-run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+        env:
+          GIT_DEFAULT_HASH: sha256
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Dry-run crates.io publication and rebuild archives
+        run: python3 -B scripts/release/rehearse.py

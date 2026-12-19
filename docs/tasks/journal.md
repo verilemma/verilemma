@@ -499,3 +499,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo metadata --offline --format-version 1` and `sh scripts/check.sh`.
 - Result — The two public entry points resolve to ten candidates. All repository checks passed, including a new dependency graph regression test.
 - Limits — Publishing remains disabled in the checkout. Archive verification and registry rehearsal are tracked in VL-024e.
+
+## VL-024e · 2026-12-20
+- Change — Added disposable staging, package content checks, an independent archive rebuild and a read-only hosted rehearsal workflow.
+- Test — `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh`.
+- Result — All ten archives rebuilt from their packaged sources. The packaged CLI planned ADD-01 and ADD-02. Repository checks passed.
+- Limits — Local registry DNS failed. Cargo offline temporary registry verification failed on a missing hash, so the independent build uses a temporary workspace with local patches. VL-024f records the separate hosted dry run.

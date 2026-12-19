@@ -31,3 +31,9 @@ For a trusted read-only staging directory run `python3 scripts/release/verify.py
 The workspace version is 0.1.0-alpha.1. The candidate set is the dependency closure of verilemma and cargo-verilemma. Internal dependencies require the exact same prerelease. The experimental assistant and arithmetic example remain private. Package archives include the MIT license, a [registry README](../alpha/README.md), sources and the CLI template where applicable. Integration tests depend on checkout fixtures and run in the repository.
 
 The user confirmed email verification on 2026-12-20. Publication and crate ownership remain separate decisions. No release credentials are needed for rehearsals.
+
+## Rehearsal
+
+Run `python3 -B scripts/release/rehearse.py` from a trusted checkout with registry access. It uses a fresh directory, changes only the staged workspace publication setting and runs Cargo publish with --dry-run and the locked dependency graph. It never issues an upload command. No credentials are configured in the rehearsal workflow.
+
+With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`. This skips registry checks. Cargo 1.95.0 failed to read a checksum from its temporary offline registry during multi-package verification. The offline path therefore separates archive generation from verification. Both paths check the expected license, README and template, rebuild all ten unpacked packages together with local patches and the original lockfile, then run the packaged CLI against the arithmetic fixture. Review warnings about omitted checkout-only integration tests separately from the repository test suite.
