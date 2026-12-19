@@ -1,6 +1,6 @@
 # Kani feasibility and sandbox checks
 
-The Linux worker is an experimental test runner for the trusted arithmetic fixture. It is separate from the local CLI. It mounts only the source directory read-only and writes temporary files inside the container. The host collects output. The probe checks user identity, mount flags, an attempted input write, scratch writes, interfaces and route availability. See [Docker network isolation](https://docs.docker.com/engine/network/drivers/none/).
+The Linux worker is an experimental test runner for the trusted arithmetic fixture. The development CLI exposes it through kani-smoke. It mounts only the source directory read-only and writes temporary files inside the container. The host collects output. The probe checks user identity, mount flags, an attempted input write, scratch writes, interfaces and route availability. See [Docker network isolation](https://docs.docker.com/engine/network/drivers/none/).
 
 A unit test of Docker arguments is not evidence of isolation. Record a successful probe on the actual worker before relying on its restrictions. Docker Desktop and GitHub Actions are separate environments. Do not run untrusted code or supply credentials to this experiment.
 
@@ -23,8 +23,10 @@ The local Python process could not open the Docker socket. The stages ran indivi
 The **Kani sandbox smoke** GitHub Actions workflow runs on pushes to dev and main, or by manual dispatch. On Linux x86-64 with Docker and cgroup v2, run the same experiment with a fresh output directory.
 
 ```sh
-python3 -B scripts/kani/smoke.py --output "target/kani-$(date +%s)"
+cargo run --locked -p cargo-verilemma -- kani-smoke --output "target/kani-$(date +%s)"
 ```
+
+Run from the trusted checkout that built the CLI. The Unix launcher uses a 40-minute timeout and a 16 MiB combined output budget. It requires both a successful runner exit and the three expected summary entries. An existing destination, missing tool, runner failure or invalid summary returns 4. Docker failure never triggers a native fallback. Use --native-toolchain only for a trusted local macOS installation. The summary records smoke outcomes and carries no policy authority.
 
 The image build requires network access. Each runtime invocation starts a separate network-disabled container. The worker copies lib.rs and verification.rs from the read-only arithmetic fixture to scratch and generates a dependency-free Cargo manifest. This tests the fixture in isolation, not a build of the entire repository.
 

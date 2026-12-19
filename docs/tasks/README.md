@@ -43,6 +43,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-011b | Done | Reject stale evidence, weaker bounds, unapproved assumptions and inconclusive results. |
 | VL-012a | Done | Store immutable raw outputs and normalized evidence. Detect digest mismatch. |
 | VL-012b | Open | Replay a clean snapshot and compare the obligation set. |
+| VL-009e | Done | Expose the fixed Kani experiment through the CLI and propagate runner failures. |
 | VL-009d | Open | Wire check and gate to the trusted run. Test each documented exit code. |
 | VL-013a | Done | Export human and JSON reports with assumptions and bounded scope. Validate JSON. |
 | VL-013b | Open | Export SARIF and reject unsafe source locations. |

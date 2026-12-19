@@ -1,6 +1,7 @@
 mod doctor;
 mod init;
 mod report;
+mod smoke;
 
 use clap::{Parser, Subcommand};
 use std::{env, fs, path::PathBuf, process::ExitCode};
@@ -22,6 +23,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Run the fixed arithmetic Kani experiment in Docker from a trusted checkout.
+    KaniSmoke {
+        /// Fresh directory for the raw reports and diagnostics.
+        #[arg(long)]
+        output: PathBuf,
+        /// Opt into unsandboxed macOS arm64 execution with a provisioned toolchain.
+        #[arg(long)]
+        native_toolchain: Option<PathBuf>,
+    },
     /// Inspect recorded observations without making a verification decision.
     Report {
         #[arg(long)]
@@ -74,6 +84,12 @@ fn run(cli: Cli) -> Result<(), String> {
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
+        Command::KaniSmoke {
+            output,
+            native_toolchain,
+        } => {
+            return smoke::run(output, native_toolchain);
+        }
         Command::Report { store, run, format } => return report::show(&store, run, format),
         Command::Fingerprint { root, profile } => {
             let input = read_manifest()?;

@@ -1,6 +1,6 @@
 # Verilemma
 
-Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version but does **not** run proofs or make merge decisions.
+Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version and run the fixed arithmetic experiment. General project verification and merge decisions remain unavailable.
 
 ## Run the first example
 
@@ -87,4 +87,12 @@ The [native reproduction](docs/engineering/kani.md#native-macos-arm64-reproducti
 
 ## Kani sandbox experiment
 
-The [Linux smoke workflow](.github/workflows/kani-smoke.yml) exercises a Docker worker, two arithmetic harnesses and an intentionally false assertion. See the [runbook](docs/engineering/kani.md) for local execution and artifact review. This experiment runs separately from the CLI and does not authorize merges.
+The [Linux smoke workflow](.github/workflows/kani-smoke.yml) exercises a Docker worker, two arithmetic harnesses and an intentionally false assertion. See the [runbook](docs/engineering/kani.md) for local execution and artifact review. From the trusted source checkout used to build the CLI, select a fresh output directory for each run.
+
+```sh
+cargo verilemma kani-smoke --output target/kani-docker-first
+# Only on macOS arm64 with the pinned native tools installed, without isolation
+cargo verilemma kani-smoke --native-toolchain target/kani-host --output target/kani-native-first
+```
+
+The Docker image build needs network access. The command always runs the same fixture regardless of manifest settings. A successful experiment does not authorize merges.

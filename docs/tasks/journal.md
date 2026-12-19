@@ -253,3 +253,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/kani-006b` and `sh scripts/check.sh`.
 - Result — Both positive harnesses passed and the negative control failed as expected. Tests rejected conditional substitutions in both files, manifest edits, a build script and Cargo configuration.
 - Limits — Strict allowlist for the dependency-free arithmetic runner only. External build environments and general Cargo feature equivalence remain outside this check.
+
+## VL-009e · 2026-12-19
+- Change — Split the fixed experiment launcher from VL-009d. Added kani-smoke, a bounded Unix launcher with Docker by default, explicit native opt-in and a required three-case summary. Route the Linux smoke workflow through the CLI.
+- Test — `cargo run --locked -q -p cargo-verilemma -- kani-smoke --native-toolchain target/kani-host --output target/kani-cli-009e`, `target/debug/cargo-verilemma kani-smoke --output target/kani-docker-009e` and `sh scripts/check.sh`.
+- Result — Native Kani verified both positive harnesses and produced the expected counterexample. Docker socket denial returned 4. Separate linux/amd64 worker invocations passed the same textual and Rust checks. 61 Rust and 13 Python tests passed, including simulated runner failures and incomplete summaries.
+- Limits — Only the fixed trusted fixture is supported. The Docker lifecycle through the CLI still needs CI confirmation. No policy decision or general check command is enabled.

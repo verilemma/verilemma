@@ -4,6 +4,8 @@
 
 ### Added
 
+- Run the fixed Kani experiment with `cargo verilemma kani-smoke` through Docker or an explicitly selected native macOS toolchain (VL-009e).
+
 - Block unreviewed arithmetic source or Cargo configuration changes before Kani execution (VL-006b).
 
 - Pin Kani 0.68.0 toolchains, validate arithmetic reports in Rust and exercise six real macOS exports (VL-002b–d, VL-008a–b).

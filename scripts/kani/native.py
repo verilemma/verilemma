@@ -47,11 +47,14 @@ def main():
     validate_inventory(json.loads(versions), MAC)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "versions.json").write_bytes(versions)
+    summary = {}
     for case in CASES:
         code, report, log = capture(case, env, args.output)
         validate(case, code, log)
         check_export(MAC, case, code, args.output / f"{case}.stdout")
+        summary[case] = "expected failure" if case == "negative_control" else "successful"
         print(f"{case}: expected result observed (exit {code})")
+    (args.output / "summary.json").write_text(json.dumps(summary, indent=2))
 
 
 if __name__ == "__main__":
