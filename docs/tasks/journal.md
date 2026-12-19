@@ -157,3 +157,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust and three Python tests passed. Neither Docker context had a running daemon and Docker Desktop startup failed.
 - Limits — Blocked pending the live Linux isolation probe. Argument and cleanup tests alone cannot demonstrate sandbox enforcement.
+
+## VL-018b · 2026-12-19
+- Change — Added resource settings, an in-container cgroup v2 probe and explicit out-of-memory handling.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust and five Python tests passed, including simulated OOM, nonzero exit and timeout states.
+- Limits — Blocked until a Linux Docker host confirms the configured limits.

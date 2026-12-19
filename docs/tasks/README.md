@@ -34,7 +34,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-007a | Done | Separate process status, verification outcome and policy decision. Test a mock backend. |
 | VL-007b | Done | Bound output and terminate process trees on cancellation or timeout. |
 | VL-018a | Blocked | Mount inputs read-only and deny network access. Exercise both restrictions. |
-| VL-018b | Open | Enforce memory and CPU budgets. Distinguish resource failure from timeout. |
+| VL-018b | Blocked | Enforce memory and CPU budgets. Distinguish resource failure from timeout. |
 | VL-008a | Open | Decode pinned Kani reports. Reject truncated and unknown formats. |
 | VL-008b | Open | Match harness and assertion IDs. Require covers and complete unwind checks. |
 | VL-010a | Done | Fingerprint source, features and lockfiles. Test tracked and untracked edits. |

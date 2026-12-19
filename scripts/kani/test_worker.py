@@ -37,3 +37,20 @@ class WorkerTests(unittest.TestCase):
         cleanup = run.call_args.args[0]
         self.assertEqual(cleanup[:3], ["docker", "rm", "-f"])
         self.assertEqual(cleanup[-1], run.call_args_list[0].args[0][3])
+
+    def test_resource_options_and_probe(self):
+        args = worker.create_args(IMAGE, "test", ["true"])
+        for key, expected in [("--memory", "4g"), ("--memory-swap", "4g"),
+                              ("--cpus", "2"), ("--pids-limit", "256")]:
+            self.assertEqual(args[args.index(key) + 1], expected)
+        compile(worker.RESOURCE_PROBE, "resources", "exec")
+
+    def test_oom_is_distinct_from_timeout_and_normal_exit(self):
+        state = dict(Status="exited", Error="", OOMKilled=True, ExitCode=137)
+        with self.assertRaises(worker.ResourceFailure):
+            worker.exit_code("test", state)
+        state["OOMKilled"] = False
+        self.assertEqual(worker.exit_code("test", state), 137)
+        state["Status"] = "running"
+        with self.assertRaises(RuntimeError):
+            worker.exit_code("test", state)

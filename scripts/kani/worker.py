@@ -46,6 +46,7 @@ def create_args(image, name, command):
         "docker", "create", "--name", name, "--platform", "linux/amd64",
         "--pull=never", "--network", "none", "--read-only",
         "--user", "10001:10001", "--cap-drop", "ALL",
+        "--cpus", "2", "--memory", "4g", "--memory-swap", "4g", "--pids-limit", "256",
         "--security-opt", "no-new-privileges=true",
         "--mount", f"type=bind,src={FIXTURE},dst=/input,readonly",
         "--tmpfs", "/tmp:rw,nosuid,nodev,size=1024m,mode=1777",
@@ -53,6 +54,18 @@ def create_args(image, name, command):
         "--env", "CARGO_TARGET_DIR=/tmp/target", "--env", "CARGO_HOME=/tmp/cargo",
         image, *command,
     ]
+
+
+class ResourceFailure(RuntimeError):
+    """The worker exceeded a kernel-enforced resource limit."""
+
+
+def exit_code(label, state):
+    if state["OOMKilled"]:
+        raise ResourceFailure(f"{label}: memory limit exceeded")
+    if state["Status"] != "exited" or state["Error"]:
+        raise RuntimeError(f"{label}: invalid worker state {state}")
+    return state["ExitCode"]
 
 
 def execute(image, command, output, label, timeout=180):
@@ -69,9 +82,7 @@ def execute(image, command, output, label, timeout=180):
         state = json.loads(subprocess.check_output(
             ["docker", "inspect", "--format", "{{json .State}}", name], timeout=15))
         (output / (label + ".state.json")).write_text(json.dumps(state, indent=2))
-        if state["Status"] != "exited" or state["Error"] or state["OOMKilled"]:
-            raise RuntimeError(f"{label}: invalid worker state {state}")
-        return state["ExitCode"]
+        return exit_code(label, state)
     finally:
         subprocess.run(["docker", "rm", "-f", name], capture_output=True, timeout=20, check=False)
 
@@ -79,3 +90,26 @@ def execute(image, command, output, label, timeout=180):
 def isolation_check(image, output):
     if execute(image, ["python3", "-c", ISOLATION_PROBE], output, "isolation", 30) != 0:
         raise RuntimeError("isolation probe failed")
+
+
+RESOURCE_PROBE = r"""
+from pathlib import Path
+
+cg = Path("/sys/fs/cgroup")
+def limit(name):
+    return (cg / name).read_text().strip()
+
+quota, period = map(int, limit("cpu.max").split())
+if period <= 0 or quota != 2 * period:
+    raise SystemExit("CPU quota mismatch")
+if int(limit("memory.max")) != 4 * 1024**3:
+    raise SystemExit("memory limit mismatch")
+if int(limit("pids.max")) != 256:
+    raise SystemExit("process limit mismatch")
+print("cgroup v2: 2 CPUs, 4 GiB, 256 processes")
+"""
+
+
+def resource_check(image, output):
+    if execute(image, ["python3", "-c", RESOURCE_PROBE], output, "resources", 30) != 0:
+        raise RuntimeError("resource probe failed")
