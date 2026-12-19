@@ -1,5 +1,5 @@
 schema_version = 1
-manifest_sha256 = "37d3a5571e0592f204e1c3712a3d3ba496a90757f0a1fd822480b7e38d31a8fb"
+manifest_sha256 = "5d85e6ee99227c88d6b56dbe8c64b519baabe24965f49c0005d57e5b6d2f6531"
 
 [contracts.COUNT-01]
 assertion = "assert!(advance(value) >= value)"

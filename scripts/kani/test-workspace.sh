@@ -13,7 +13,7 @@ prefix=""
 case "$#" in
     0) work=$(mktemp -d "$PWD/target/workspace.XXXXXXXX") ;;
     1) worker="$PWD/scripts/kani/linux_worker.py"
-       pin=cbc280bc10501326ebd54e28f5d6b48e4671ad6a5bba2a5f84cc0e25fd336dce
+       pin=669e3d52b1c67571bd5ba240ca252eb2c0754c29c2635f32280faf7a7f90cf33
        target=x86_64-unknown-linux-gnu
        prefix=linux-
        image=$(cat "$1/image.txt")

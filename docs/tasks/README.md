@@ -34,6 +34,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-006b | Done | Compare production and verification configuration. Reject unapproved conditional substitutions. |
 | VL-006c | Done | Carry workspace package, target and feature selection through check and gate and verify two Cargo members. |
 | VL-018c | Done | Run project harnesses in a restricted Linux container with a pinned image and retained CI diagnostics. |
+| VL-018d | Done | Enforce reviewed Linux memory, deadline and concurrency limits and preserve deterministic record order. |
 | VL-007a | Done | Separate process status, verification outcome and policy decision. Test a mock backend. |
 | VL-007b | Done | Bound output and terminate process trees on cancellation or timeout. |
 | VL-018a | Done | Mount inputs read-only and deny network access. Exercise both restrictions. |

@@ -4,6 +4,8 @@
 
 ### Added
 
+- Enforce Linux Kani timeout, memory and job budgets with ordered evidence collection (VL-018d).
+
 - Export bounded findings and validated source locations with `report --format sarif` (VL-013b).
 
 - Bind Linux workspace checks to a Docker image digest and retain both profile runs in the smoke workflow (VL-018c).

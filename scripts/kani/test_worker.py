@@ -54,7 +54,7 @@ class WorkerTests(unittest.TestCase):
 
     def test_resource_options_and_probe(self):
         args = worker.create_args(IMAGE, "test", ["true"])
-        for key, expected in [("--memory", "4g"), ("--memory-swap", "4g"),
+        for key, expected in [("--memory", "4096m"), ("--memory-swap", "4096m"),
                               ("--cpus", "2"), ("--pids-limit", "256")]:
             self.assertEqual(args[args.index(key) + 1], expected)
         compile(worker.RESOURCE_PROBE, "resources", "exec")

@@ -47,3 +47,18 @@ class LinuxWorkerTests(unittest.TestCase):
         worker = Path(linux_worker.__file__)
         pin = hashlib.sha256(worker.read_bytes()).hexdigest()
         self.assertIn(f"pin={pin}", worker.with_name("test-workspace.sh").read_text())
+
+    def test_budget_applies_to_timeout_memory_swap_and_kernel_probe(self):
+        args = linux_worker.docker_args(
+            [*self.args[:2], "--limits", "90", "2048", *self.args[2:]], self.root)
+        for key in ("--memory", "--memory-swap"):
+            self.assertEqual(args[args.index(key) + 1], "2048m")
+        self.assertEqual(args[args.index("timeout") + 3], "90s")
+        self.assertEqual(args[args.index(linux_worker.RUN) + 1], "2048")
+
+    def test_invalid_budgets_never_launch(self):
+        for timeout, memory in [("0", "512"), ("-1", "128"), ("1", "0"),
+                                ("1", "4097"), ("4294967296", "100"), ("1s", "256")]:
+            with self.subTest(timeout=timeout, memory=memory), self.assertRaises(ValueError):
+                linux_worker.docker_args(
+                    [*self.args[:2], "--limits", timeout, memory, *self.args[2:]], self.root)

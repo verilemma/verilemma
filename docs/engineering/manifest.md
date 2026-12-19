@@ -44,11 +44,13 @@ all_features = false
 
 [backends.kani]
 timeout_secs = 180
-max_memory_mib = 8192
+max_memory_mib = 2048
 jobs = 2
 ```
 
 Packages must be distinct and include every property package. The target requires at least three hyphen-separated components. Only syntax is checked. Features default to an empty list and all_features defaults to false. Explicit features must be unique and cannot be combined with all_features enabled. Names use ASCII letters, digits, underscores and hyphens without a leading hyphen. All three Kani limits are required together and accept positive 32-bit unsigned integers.
+
+See [Linux resource limits](check.md#linux-resource-limits) for execution ranges and concurrency.
 
 ## Cargo target discovery
 

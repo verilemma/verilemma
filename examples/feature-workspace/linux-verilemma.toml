@@ -5,6 +5,11 @@ packages = ["demo-counter", "demo-limits"]
 target = "x86_64-unknown-linux-gnu"
 features = ["proofs"]
 
+[backends.kani]
+timeout_secs = 90
+max_memory_mib = 2048
+jobs = 2
+
 [profiles.ci]
 require = ["COUNT-01", "LIMIT-01"]
 

@@ -65,7 +65,10 @@ print("uid=gid=10001, no new privileges, zero capabilities, read-only root and i
 """
 
 
-def create_args(image, name, command, source=FIXTURE):
+def create_args(image, name, command, source=FIXTURE, memory_mib=4096):
+    if type(memory_mib) is not int or not 6 <= memory_mib <= 4096:
+        raise ValueError("invalid worker memory budget")
+    memory = f"{memory_mib}m"
     if not re.fullmatch(r"sha256:[0-9a-f]{64}", image):
         raise ValueError("expected an immutable local image ID")
     if source.resolve(strict=True) != source or not source.is_dir() or any(c in str(source) for c in ',"\r\n'):
@@ -74,7 +77,7 @@ def create_args(image, name, command, source=FIXTURE):
         "docker", "create", "--name", name, "--platform", "linux/amd64",
         "--pull=never", "--network", "none", "--read-only",
         "--user", "10001:10001", "--cap-drop", "ALL",
-        "--cpus", "2", "--memory", "4g", "--memory-swap", "4g", "--pids-limit", "256",
+        "--cpus", "2", "--memory", memory, "--memory-swap", memory, "--pids-limit", "256",
         "--security-opt", "no-new-privileges=true",
         "--mount", f"type=bind,src={source},dst=/input,readonly",
         "--tmpfs", "/tmp:rw,nosuid,nodev,size=1024m,mode=1777",

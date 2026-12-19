@@ -23,7 +23,7 @@ Check copies the input tree, verifies the reviewed harness files and runs each s
 
 ## Worker protocol v1
 
-The executable receives five positional arguments in order. They are the absolute snapshot directory, Cargo package name, exact harness entry, decimal unwind bound and target triple. Run the named harness once and write only its Kani 0.68.0 JSON export to stdout. Write diagnostics to stderr. Return the actual Kani exit status. The Unix coordinator imposes a 180-second per-process deadline and a 16 MiB combined output budget. Version 1 rejects explicit workspace and backend settings because it cannot enforce these overrides.
+The executable receives five positional arguments in order. They are the absolute snapshot directory, Cargo package name, exact harness entry, decimal unwind bound and target triple. Run the named harness once and write only its Kani 0.68.0 JSON export to stdout. Write diagnostics to stderr. Return the actual Kani exit status. The Unix coordinator imposes a 180-second per-process deadline and a 16 MiB combined output budget. An explicit workspace table selects protocol v2. Resource settings require the Linux image worker.
 
 The worker must enforce the compiler and solver inventory, invocation, build settings and isolation. A file digest identifies only the executable. Protect its dependencies, environment and configuration separately. Snapshot comparisons detect persistent edits. They do not confine processes. Use this local interface only with trusted projects and workers. Production merge authorization requires independent protected collection.
 
@@ -41,13 +41,13 @@ The [reference worker](../../scripts/kani/project_worker.py) checks selected exe
 
 ## Workspace protocol v2
 
-A reviewed workspace table selects protocol v2. The coordinator checks that the requested worker target matches the workspace target and selects one package per required property. It prepends two arguments to the v1 invocation. The first is `--workspace-v2`. The second is a comma-separated feature list, an empty argument for Cargo defaults, or a literal `*` for all features. The worker passes named features as a single argument to Kani. The version and target are bound to the tool role in evidence. Both versions reject backend resource overrides.
+A reviewed workspace table selects protocol v2. The coordinator checks that the requested worker target matches the workspace target and selects one package per required property. It prepends two arguments to the v1 invocation. The first is `--workspace-v2`. The second is a comma-separated feature list, an empty argument for Cargo defaults, or a literal `*` for all features. The worker passes named features as a single argument to Kani. The version and target are bound to the tool role in evidence. Both versions support the Linux limits described below.
 
 The [two-member example](../../examples/feature-workspace/) keeps its harnesses behind the proofs feature. Reviewed source locations are relative to the workspace root. Run `sh scripts/kani/test-workspace.sh` with the provisioned macOS tools. The ci profile requires both packages and quick selects only demo-limits. Each invocation uses its own scratch build directory. The package name and feature list are enforced by the worker and Cargo. Use the plan command with Cargo metadata for preflight checks.
 
 ## Linux workspace worker
 
-The [Linux launcher](../../scripts/kani/linux_worker.py) accepts `--image sha256:…` before either protocol. Supply the independently trusted local image ID to both CLI commands using `--worker-image`. The coordinator includes it in the tool role and rejects non-Linux targets. The launcher checks the hashes of its two Python helpers, stages a separate readable copy under a private parent and mounts only that copy read-only. It uses network-none, a read-only root, UID and GID 10001, dropped capabilities and the [smoke limits](kani.md). The container has its own 145-second deadline and a five-second termination grace period. A forced kill cannot establish an OOM diagnosis.
+The [Linux launcher](../../scripts/kani/linux_worker.py) accepts `--image sha256:…` before either protocol. Supply the independently trusted local image ID to both CLI commands using `--worker-image`. The coordinator includes it in the tool role and rejects non-Linux targets. The launcher checks the hashes of its two Python helpers, stages a separate readable copy under a private parent and mounts only that copy read-only. It uses network-none, a read-only root, UID and GID 10001, dropped capabilities and the [smoke limits](kani.md). By default the container has its own 145-second deadline and a five-second termination grace period. A forced kill cannot establish an OOM diagnosis.
 
 For a development run with Docker access, use a new output directory and the image just built and probed by the smoke command.
 
@@ -60,3 +60,12 @@ sh scripts/kani/test-workspace.sh "$out"
 The workflow runs ci and quick, saving their run IDs, digest lines and content-addressed store under the smoke artifact. Check the artifact independently before relying on the results. This is a trusted development workflow. It has no protected approval authority.
 
 On 2026-12-19 both feature-gated workspace harnesses passed in separate linux/amd64 Docker runs. The limits harness passed with all features and failed to match with proofs disabled. The local Python process lacked socket access, so the CLI regression used the captured exports. A complete CI invocation still requires confirmation.
+
+
+## Linux resource limits
+
+The optional [Kani settings](manifest.md#optional-workspace-and-resource-settings) apply to each selected harness. When present, the CLI sends `--limits SECONDS MIB` immediately after the image arguments. The worker applies the solver deadline, grants five seconds for forced termination and sets equal Docker memory and memory-swap values. It verifies the actual cgroup v2 memory ceiling and zero swap before running Kani. The host deadline includes an additional 35 seconds for startup and cleanup.
+
+The worker accepts 6 through 4096 MiB per container, preserving the existing sandbox ceiling. Small allocations may prevent startup. A request beyond this range or explicit limits without the Linux image returns 3. A timeout or forced kill is inconclusive.
+
+The coordinator runs at most jobs harnesses in a batch, capped by available host parallelism. It waits for the batch and writes evidence in plan order. Budget for up to jobs times max_memory_mib across containers plus host overhead. Without explicit settings it runs one harness at a time with the original 4 GiB container limit. The [Linux example](../../examples/feature-workspace/linux-verilemma.toml) uses two jobs, 2048 MiB each and a 90-second deadline.

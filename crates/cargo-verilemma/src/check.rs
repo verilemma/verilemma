@@ -4,7 +4,7 @@ use std::{
 };
 use verilemma_backend::{Execution, Outcome, ProcessStatus};
 use verilemma_config::contracts;
-use verilemma_core::{Backend, Property, settings::Workspace};
+use verilemma_core::{Backend, Property, settings::Settings};
 use verilemma_evidence::{Hash, Inputs, Run, Snapshot, Store};
 use verilemma_policy::{Rejection, Review, reconcile};
 
@@ -44,6 +44,8 @@ pub enum Failure {
     Invalid(String),
     #[error("input or evidence error: {0}")]
     Io(#[from] io::Error),
+    #[error("worker thread failed")]
+    Thread,
     #[error("worker infrastructure failure: {0:?}")]
     Internal(ProcessStatus),
 }
@@ -54,7 +56,7 @@ impl Failure {
             Self::Blocked(_) => 2,
             Self::Inconclusive(_) => 3,
             Self::Invalid(_) | Self::Io(_) => 4,
-            Self::Internal(_) => 5,
+            Self::Internal(_) | Self::Thread => 5,
         }
     }
 }
@@ -64,7 +66,7 @@ fn execute(
     options: &Options,
     path: &Path,
     p: &Property,
-    scope: Option<&Workspace>,
+    settings: &Settings,
 ) -> Result<Execution, Failure> {
     use verilemma_backend::{Executor, Invocation};
     use verilemma_executor::LocalExecutor;
@@ -74,7 +76,15 @@ fn execute(
         args.push("--image".into());
         args.push(format!("sha256:{image}").into());
     }
-    if let Some(scope) = scope {
+    let mut deadline = 180;
+    if let Some(limits) = &settings.kani {
+        args.push("--limits".into());
+        args.push(limits.timeout_secs.to_string().into());
+        args.push(limits.max_memory_mib.to_string().into());
+        // Allow Docker startup, forced termination and cleanup outside the solver budget.
+        deadline = u64::from(limits.timeout_secs.get()) + 35;
+    }
+    if let Some(scope) = &settings.workspace {
         // Shift the snapshot argument so a legacy worker cannot silently ignore features.
         args.push("--workspace-v2".into());
         args.push(if scope.all_features {
@@ -90,12 +100,11 @@ fn execute(
         unwind.to_string().into(),
         options.target.clone().into(),
     ]);
-    let result = LocalExecutor::new(std::time::Duration::from_secs(180), 16 * 1024 * 1024).execute(
-        &Invocation {
+    let result = LocalExecutor::new(std::time::Duration::from_secs(deadline), 16 * 1024 * 1024)
+        .execute(&Invocation {
             executable: options.worker.clone(),
             args,
-        },
-    );
+        });
     match result.status {
         // The Linux worker wraps Kani in GNU timeout. A forced kill alone
         // cannot distinguish a timeout from a resource failure.
@@ -129,12 +138,7 @@ fn execute(
 }
 
 #[cfg(not(unix))]
-fn execute(
-    _: &Options,
-    _: &Path,
-    _: &Property,
-    _: Option<&Workspace>,
-) -> Result<Execution, Failure> {
+fn execute(_: &Options, _: &Path, _: &Property, _: &Settings) -> Result<Execution, Failure> {
     Err(Failure::Inconclusive("worker requires Unix".into()))
 }
 
@@ -188,11 +192,23 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
             "workspace target differs from worker target".into(),
         ));
     }
-    if registry.settings().kani.is_some() {
-        return Err(Failure::Inconclusive(
-            "worker cannot enforce backend overrides".into(),
-        ));
-    }
+    let settings = registry.settings();
+    let jobs = if let Some(limits) = &settings.kani {
+        if opts.worker_image.is_none() {
+            return Err(Failure::Inconclusive(
+                "Kani limits require the Linux image worker".into(),
+            ));
+        }
+        if !(6..=4096).contains(&limits.max_memory_mib.get()) {
+            return Err(Failure::Inconclusive(
+                "Linux worker supports 6 to 4096 MiB per harness".into(),
+            ));
+        }
+        let capacity = std::thread::available_parallelism().map_or(1, |n| n.get());
+        capacity.min(limits.jobs.get() as usize)
+    } else {
+        1
+    };
     let plan = registry
         .plan(&opts.profile)
         .map_err(Invalid)?
@@ -227,18 +243,33 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
             let inputs =
                 Inputs::capture(tree.digest(), manifest.as_bytes(), lock.as_bytes(), tools)?;
             let mut records = Vec::new();
-            for p in plan {
-                let execution = execute(&opts, tree.path(), p, scope)?;
+            for batch in plan.chunks(jobs) {
+                let executions = std::thread::scope(|group| {
+                    let handles = batch
+                        .iter()
+                        .map(|p| {
+                            std::thread::Builder::new()
+                                .spawn_scoped(group, || execute(&opts, tree.path(), p, settings))
+                        })
+                        .collect::<io::Result<Vec<_>>>()?;
+                    handles
+                        .into_iter()
+                        .map(|h| h.join().map_err(|_| Failure::Thread)?)
+                        .collect::<Result<Vec<_>, Failure>>()
+                })?;
                 tree.verify(manifest.as_bytes(), &opts.profile)?;
                 if Hash::file(&opts.worker)? != opts.worker_sha256 {
                     return Err(Invalid("worker changed during execution".into()));
                 }
-                store.put(&execution.stdout)?;
-                store.put(&execution.stderr)?;
-                records.push(
-                    verilemma_kani::collect(p, &bindings[&p.id], &opts.target, &execution)
-                        .map_err(Invalid)?,
-                );
+                // Commit streams serially in plan order, including identical stderr objects.
+                for (p, execution) in batch.iter().zip(executions) {
+                    store.put(&execution.stdout)?;
+                    store.put(&execution.stderr)?;
+                    records.push(
+                        verilemma_kani::collect(p, &bindings[&p.id], &opts.target, &execution)
+                            .map_err(Invalid)?,
+                    );
+                }
             }
             let id = store.save(&Run {
                 run_id: opts.run_id.clone(),

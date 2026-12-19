@@ -230,11 +230,28 @@ fn linux_workspace_replay_binds_the_image_to_both_obligations() {
 set -eu
 test "$1" = --image
 test "$2" = "$IMAGE"
+test "$3" = --limits
+test "$4" = 90
+test "$5" = 2048
+shift 3
 test "$3" = --workspace-v2
 test "$4" = proofs
 test -f "$5/Cargo.lock"
 test "$8" = 1
 test "$9" = x86_64-unknown-linux-gnu
+if [ -e "$SYNC/timeout" ]; then exit 124; fi
+if [ "$PARALLEL" = yes ]; then
+  if [ "$6" = demo-limits ]; then
+    touch "$SYNC/ready"
+  else
+    attempts=0
+    until [ -e "$SYNC/ready" ]; do
+      attempts=$((attempts + 1))
+      if [ "$attempts" -gt 100 ]; then exit 8; fi
+      sleep 0.05
+    done
+  fi
+fi
 case "$6:$7" in
   demo-counter:proofs::monotone) cat "$CORPUS/counter.json" ;;
   demo-limits:proofs::upper_bound) cat "$CORPUS/limits.json" ;;
@@ -247,6 +264,9 @@ esac
     let image = "sha256:d53b5524997b8e4875d50781dd3b070ffe17b19ae589f866194a52b6f8b1c6db";
     let run = |gate: Option<Hash>, selected: &str| {
         let mut cmd = Command::new(env!("CARGO_BIN_EXE_cargo-verilemma"));
+        let parallel = std::thread::available_parallelism().is_ok_and(|n| n.get() > 1);
+        cmd.env("SYNC", tmp.path())
+            .env("PARALLEL", if parallel { "yes" } else { "no" });
         cmd.current_dir(&root).env("IMAGE", image).env(
             "CORPUS",
             root.join("tests/fixtures/kani/0.68.0/linux-workspace"),
@@ -278,10 +298,38 @@ esac
         .unwrap()
     };
     let id = digest(run(None, image));
+    let records = Store::existing(&tmp.path().join("store"))
+        .unwrap()
+        .load(id)
+        .unwrap()
+        .records;
+    assert_eq!(records[0].finding.property_id, "COUNT-01");
+    assert_eq!(records[1].finding.property_id, "LIMIT-01");
+    fs::write(tmp.path().join("timeout"), "").unwrap();
+    assert_eq!(run(None, image).status.code(), Some(3));
     let gate = run(Some(id), image);
     assert!(gate.status.success(), "{gate:?}");
     assert!(String::from_utf8_lossy(&gate.stdout).contains("2 bounded obligations"));
     let mismatch = run(Some(id), &"a".repeat(64));
     assert_eq!(mismatch.status.code(), Some(4));
     assert!(String::from_utf8_lossy(&mismatch.stderr).contains("tool inventory mismatch"));
+}
+
+#[test]
+fn a_worker_without_an_image_cannot_ignore_memory_limits() {
+    let project = Project::new();
+    let root = project.dir.path().join("project");
+    let old = fs::read_to_string(root.join("verilemma.toml")).unwrap();
+    let input = format!("{old}\n[backends.kani]\ntimeout_secs=30\nmax_memory_mib=2048\njobs=2\n");
+    let lock = fs::read_to_string(root.join("contracts.lock"))
+        .unwrap()
+        .replace(
+            &Hash::bytes(old.as_bytes()).to_string(),
+            &Hash::bytes(input.as_bytes()).to_string(),
+        );
+    fs::write(root.join("verilemma.toml"), input).unwrap();
+    fs::write(root.join("contracts.lock"), lock).unwrap();
+    let result = project.run(None, "budget", "never");
+    assert_eq!(result.status.code(), Some(3), "{result:?}");
+    assert!(String::from_utf8_lossy(&result.stderr).contains("require the Linux image worker"));
 }
