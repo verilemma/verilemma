@@ -391,3 +391,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/fuzz-ocip.sh 600`, `sh scripts/fuzz-ocip.sh 1` and `sh scripts/check.sh`.
 - Result — 3,027,500,000 frames compared in 600.014420042 seconds without a mismatch. Replay and repository checks passed.
 - Limits — Biased pseudo-random sampling through 69 bytes without coverage feedback. The ten-minute run used the same native parser before adding separate bounded harnesses.
+
+## VL-023a · 2026-12-19
+- Change — Added a separate read-only metadata collector with identity checks and diagnostic-only classification.
+- Test — `python3 -B -m unittest discover -s scripts/ci` and `sh scripts/check.sh`.
+- Result — Valid receipt accepted and 14 tamper cases rejected. Repository checks passed.
+- Limits — Requires default branch adoption for live PR runs. No archive inspection, branch protection changes or merge authority.

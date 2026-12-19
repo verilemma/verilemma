@@ -79,7 +79,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-019b | Done | Reject changed assumptions and indirect assertion weakening with adversarial fixtures. |
 | VL-020a | Done | Exercise a deterministic provider with retry, time and repeated-error limits. |
 | VL-020b | Done | Evaluate an opt-in local provider on five reviewed tasks with independent reruns. |
-| VL-023a | Open | Separate protected policy and artifact collection from untrusted PR execution. Test tampering. |
+| VL-023a | Done | Separate protected policy and artifact collection from untrusted PR execution. Test tampering. |
 | VL-023b | Open | Recheck on a clean pinned Linux worker and record cold and warm time and memory. |
 | VL-024a | Open | Verify namespace, licensing, dependencies, SBOM and release ownership. |
 | VL-024b | Open | Reproduce installation and three examples from published instructions on a clean worker. |

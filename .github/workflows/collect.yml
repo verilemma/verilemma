@@ -1,0 +1,30 @@
+name: Collect PR diagnostic identity
+on:
+  workflow_run:
+    workflows: ["Workspace checks"]
+    types: [completed]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  receipt:
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+        env:
+          GIT_DEFAULT_HASH: sha256
+      - name: Collect metadata from GitHub on the default branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I scripts/ci/collect.py > "$RUNNER_TEMP/receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diagnostic-receipt
+          path: ${{ runner.temp }}/receipt.json
+          if-no-files-found: error
+          retention-days: 14
