@@ -1,6 +1,7 @@
 [workspace]
 
 [package]
+license = "MIT"
 name = "ocip-fixture"
 version = "0.0.0"
 edition = "2024"

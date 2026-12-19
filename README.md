@@ -128,7 +128,7 @@ The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, w
 | --- | --- |
 | **Protected CI** | [Linux rechecks and measurements](docs/engineering/ci.md) are recorded. A separate collector identifies PR diagnostics. Default-branch rollout and enforced review remain open. |
 | **Verification test suite** | The [OCIP fixtures](tests/fixtures/ocip/) cover framing, session transitions, split inputs and release rules. The suite detected 13 seeded defects and completed a ten-minute differential fuzz run. These fixtures ship no protocol implementation. |
-| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. License, ownership, security reporting, signed artifacts and approval remain open. |
+| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Crate ownership, security reporting, signed artifacts and approval remain open. |
 | **Optional proof assistance** | [Five local search tasks](docs/adr/003-assistance.md) passed independent reruns. This experiment accepts five expressions and has no authority over verification policy. |
 | **Hax and Lean beta** | [Research fixtures](tests/research/) separate extraction from theorem checking. Lean and Kani agree on byte addition. Proving the generated Lean translation remains open. |
 
@@ -136,7 +136,7 @@ The research directory also contains Verus diagnostics, Charon inventory checks 
 
 ## Contributing
 
-See [tested platforms and security reporting](SECURITY.md). This preview is available for feedback. The repository does not yet include a project license.
+See [tested platforms and security reporting](SECURITY.md). This preview is available for feedback. Verilemma is licensed under the [MIT License](LICENSE).
 
 Feedback on the manifest, Rust API, and verification diagnostics is welcome. For a reproducible issue, include the target triple, tool versions, command, and a minimal example with sensitive data removed.
 

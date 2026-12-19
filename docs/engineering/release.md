@@ -1,12 +1,14 @@
 # Release readiness
 
-The workspace is unpublished. Keep publish disabled until maintainers confirm project licensing, crate ownership, signing identities and release approval. Repository access alone cannot establish those decisions.
+Verilemma uses the [MIT License](../../LICENSE). The workspace is unpublished. Keep publish disabled until maintainers confirm crate ownership, signing identities and release approval. Repository access alone cannot establish those decisions.
 
 ## Dependency inventory
 
 Run `python3.11 scripts/release/inventory.py > target/sbom.json` after creating target. Use Python 3.11 or newer. The CycloneDX 1.5 JSON includes the workspace dependency graph with all features, development packages, registry checksums from Cargo.lock and declared license strings. It excludes external verifier installations, container packages and standalone workspaces. Regenerate per release and review the distribution separately.
 
 On 2026-12-19 the inventory contained 62 registry packages with declared licenses and 12 workspace packages without one. No project LICENSE was present. The crates.io API returned HTTP 404 for both verilemma and cargo-verilemma. This observation reserves neither name. Confirm all crate owners and review dependency licensing before publication. No signing or publication occurred.
+
+On 2026-12-20 the project adopted MIT. All workspace packages inherit the license and standalone examples and fixtures declare it directly. Third-party dependencies retain their own licenses.
 
 ## Proposed ownership rules pending maintainer approval
 
@@ -20,6 +22,6 @@ Record the approving identities, reviewed revision, scope, date and review links
 
 ## Alpha review on 2026-12-19
 
-The [clean installation](ci.md#clean-source-installation) and negative controls passed. Outstanding items include a supported platform policy, a confirmed security reporting channel, the license and ownership decisions above, release-specific SBOM review, a trusted signing identity, signed distribution files and explicit maintainer approval. No alpha release is authorized.
+The [clean installation](ci.md#clean-source-installation) and negative controls passed. Outstanding items include a supported platform policy, a confirmed security reporting channel, crate ownership, release-specific SBOM review, a trusted signing identity, signed distribution files and explicit maintainer approval. No alpha release is authorized.
 
 For a trusted read-only staging directory run `python3 scripts/release/verify.py DIRECTORY ALLOWED_SIGNERS IDENTITY ARTIFACT...`. Supply an independently reviewed OpenSSH allowed-signers file, signer identity and the complete expected filenames including version and platform. The verifier requires a detached SSH signature over SHA256SUMS with namespace verilemma-release and checks the sorted two-space SHA-256 list against those names. Only the named files are checked. The test uses a temporary fixture key with no release authority.

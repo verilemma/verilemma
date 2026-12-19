@@ -487,3 +487,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `curl -sS https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting` and `sh scripts/check.sh`.
 - Result — GitHub returned enabled=false. Repository checks passed.
 - Limits — No private contact was invented. Reporting setup, release artifacts and explicit approval remain outstanding.
+
+## VL-024a · 2026-12-20
+- Change — Adopted MIT at the project owner's request. Added LICENSE, Cargo declarations, a metadata regression test and updated release documentation. Reviewed the two license-only manifest diffs and refreshed the Kani fixture pins.
+- Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `sh scripts/check.sh` and `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"`.
+- Result — All 17 first-party packages resolved to MIT. The regenerated inventory recorded MIT for all 12 workspace members. The extraction matched the reviewed fixture and repository checks passed.
+- Limits — The project license is settled. VL-024a remains blocked on crate ownership and distribution review. Publishing stays disabled.

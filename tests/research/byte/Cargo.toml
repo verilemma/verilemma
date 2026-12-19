@@ -1,5 +1,6 @@
 [workspace]
 [package]
+license = "MIT"
 name = "byte-claim"
 version = "0.0.0"
 edition = "2021"
