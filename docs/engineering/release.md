@@ -37,3 +37,9 @@ The user confirmed email verification on 2026-12-20. Publication and crate owner
 Run `python3 -B scripts/release/rehearse.py` from a trusted checkout with registry access. It uses a fresh directory, changes only the staged workspace publication setting and runs Cargo publish with --dry-run and the locked dependency graph. It never issues an upload command. No credentials are configured in the rehearsal workflow.
 
 With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`. This skips registry checks. Cargo 1.95.0 failed to read a checksum from its temporary offline registry during multi-package verification. The offline path therefore separates archive generation from verification. Both paths check the expected license, README and template, rebuild all ten unpacked packages together with local patches and the original lockfile, then run the packaged CLI against the arithmetic fixture. Review warnings about omitted checkout-only integration tests separately from the repository test suite.
+
+### Hosted result on 2026-12-20
+
+[Linux rehearsal 155951475671](https://github.com/verilemma/verilemma/actions/runs/50541913253/job/155951475671) at `83e86d5c369d214202c8dd3479a7a54c6a36fb7b1bdc46b2637e09c06ac93998` verified ten 0.1.0-alpha.1 candidates. Cargo skipped every upload. The independent rebuild and both planned properties passed.
+
+One valid dependency order is verilemma-core, verilemma-backend, verilemma-config, verilemma-evidence, verilemma-executor, verilemma-kani, verilemma-policy, verilemma-workspace, cargo-verilemma and verilemma. Separate crates.io API lookups returned HTTP 404 for all ten names. A dry run neither reserves names nor establishes ownership, registry authorization or acceptance.
