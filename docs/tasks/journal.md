@@ -319,3 +319,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Ran `sh scripts/check.sh`, `cargo build --locked -p cargo-verilemma`, the README planning and report commands, and `cargo run --offline` in a temporary consumer package. Scanned tracked files and resolved local Markdown links and anchors.
 - Result — The quick start matched its documented output. The Rust example printed both harnesses. Text, JSON and SARIF rendered successfully. All 68 local links resolved. The workspace passed 78 Rust and 22 Python tests.
 - Limits — The audit covers the current tracked tree. Historical commits are preserved. Licensing and public release approval remain separate decisions.
+
+## VL-001f · 2026-12-19
+- Change — Added the supplied Verilemma artwork, theme-aware README wordmark and a 1280 × 640 GitHub social preview.
+- Test — Parsed the SVGs with Python ElementTree, checked PNG dimensions, rendered the preview with resvg and ran `sh scripts/check.sh`.
+- Result — All three SVGs parsed. The avatar and social preview matched their expected dimensions. The workspace passed 78 Rust and 22 Python tests.
+- Limits — GitHub profile and social preview settings are managed separately from Git.

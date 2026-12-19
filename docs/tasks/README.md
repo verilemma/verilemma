@@ -11,6 +11,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-001d | Done | Provide a Rust library entry point and demonstrate project-independent planning without the CLI. |
 | VL-001e | Done | Replace the standalone development plan with English README milestones and audit documentation and comments. |
+| VL-001f | Done | Publish the brand assets, theme-aware README logo and repository preview artwork. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
 | VL-004b | Blocked | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Done | Set up task commits and verify that main and dev preserve the bootstrap history locally. |

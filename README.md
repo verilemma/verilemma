@@ -1,4 +1,9 @@
-# Verilemma
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/verilemma-logo-dark.svg">
+    <img src="assets/brand/verilemma-logo.svg" alt="Verilemma" width="430">
+  </picture>
+</h1>
 
 Verilemma is a Rust library and Cargo subcommand for **planning bounded verification, running Kani, and reviewing the evidence**. Give each property a stable ID, choose the properties a profile requires, and check that the recorded results cover the same source, harnesses, and bounds.
 

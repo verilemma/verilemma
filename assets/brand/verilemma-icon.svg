@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Verilemma icon</title>
+  <desc id="desc">A teal V enclosing a branching mathematical proof tree.</desc>
+  <g fill="#10A58E">
+    <path d="M120 288H284L495 684L756 252H906L504 870H423Z"/>
+    <path d="M410 208H614L580 310H540V330L614 390H656L583 524H555L518 390H574L520 346V310H502V346L444 390H498L454 524H419L354 390H405L482 330V310H445Z"/>
+  </g>
+</svg>
