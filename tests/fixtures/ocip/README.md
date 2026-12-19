@@ -38,3 +38,7 @@ Run `python3 -B scripts/mutate-ocip.py` for a clean baseline followed by 13 sepa
 P07 compares a byte-wise decoder with one-shot parsing after each of two feeds, including empty feeds. Run `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits` for all splits of arbitrary inputs up to nine bytes. The decoder has space for four body and suffix bytes combined.
 
 P09 models one buffered byte. Only completed, authorized output can be taken, once. Abort and failure discard it. Other denials preserve it. Run `python3 -B tests/fixtures/ocip/verify.py session::release::authorization`. The authorization input is a boolean supplied by the test.
+
+## Differential fuzz smoke
+
+Run `sh scripts/fuzz-ocip.sh 600` for ten minutes of deterministic pseudo-random generation (initial state 0xd1b54a32d192ed03). Frames contain zero through 69 bytes with biased lengths and caps. This compares the one-shot parser to the independent decoder without coverage feedback. On a mismatch, save the decimal cap and bytes as a space-separated line in regressions.txt. The normal suite replays the eight seeded cases.
