@@ -9,8 +9,12 @@ description = "Plan Rust verification and review collected evidence"
 workspace = true
 
 [dependencies]
+thiserror.workspace = true
 verilemma-core.workspace = true
 verilemma-config.workspace = true
 verilemma-backend.workspace = true
 verilemma-evidence.workspace = true
 verilemma-policy = { path = "../verilemma-policy" }
+
+[dev-dependencies]
+tempfile.workspace = true

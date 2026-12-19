@@ -265,3 +265,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --offline -p verilemma --doc` and `sh scripts/check.sh`.
 - Result — The bounded queue example selected its own property and rejected an unknown profile without invoking a backend.
 - Limits — Unpublished development API. The example only exercises planning.
+
+## VL-012b · 2026-12-19
+- Change — Added disposable source snapshots and a Rust replay API that reviews stored baseline and candidate observations against the same profile, contracts, tools and source.
+- Test — `cargo test --offline -p verilemma` and `sh scripts/check.sh`.
+- Result — Five replay tests passed. Reordering was accepted. Stale IDs, missing obligations, collector errors, source edits, tool changes and reserved outputs were rejected. The full suite passed 67 Rust and 13 Python tests.
+- Limits — Synthetic collector results exercise the replay protocol. The caller supplies trusted execution, unique IDs, stable input and worker isolation.

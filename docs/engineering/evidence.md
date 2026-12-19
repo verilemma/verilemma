@@ -31,3 +31,11 @@ The review tests use mock observations. They do not establish a Kani result. No 
 The report reader takes an existing directory and a 64-digit hex run digest, optionally prefixed with `sha256:`. It checks the envelope and all referenced streams before writing output. Text reports escape untrusted labels. JSON schema version 1 includes the evidence digest, the normalized run and `policy_evaluated: false`. Raw streams remain in the store. A missing domain is displayed as unspecified and blocks policy review. The reported domain must exactly match the reviewed contract.
 
 For a runnable, deliberately synthetic failure see the [report walkthrough](../../README.md#inspect-an-example-report).
+
+## Replaying a reviewed run in Rust
+
+Use `verilemma::Replay::run` with an independently trusted baseline digest, an external evidence store and a fresh coordinator-issued ID. Supply the reviewed manifest, contract lock, profile and tool paths. The root is the manifest directory. Keep the source stable while it is copied and keep the system temporary directory outside it.
+
+The library copies the same entries it fingerprints and checks the copy. It reviews the stored baseline before calling the collector. The collector receives the temporary path and fresh ID and returns a new stored run digest. Mount the copy read-only and send build products to separate scratch space. The library checks the tree again, rejects newly created reserved entries, rechecks tool identities and evaluates the new run against the same obligations. Record order may differ.
+
+The collector controls actual execution. Before-and-after checks cannot detect transient edits or authenticate a collector. The [integration tests](../../crates/verilemma/tests/replay.rs) use synthetic observations. A successful replay alone cannot authorize a merge.

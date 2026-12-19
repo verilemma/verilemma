@@ -22,7 +22,10 @@
 //! assert!(project.plan("unknown").is_err());
 //! ```
 pub use verilemma_backend as backend;
-pub use verilemma_config::{contracts, parse};
+pub use verilemma_config::{Error as ManifestError, contracts, parse};
 pub use verilemma_core::{Backend, Property, Registry, settings};
 pub use verilemma_evidence as evidence;
 pub use verilemma_policy as policy;
+
+mod replay;
+pub use replay::{Replay, ReplayError};

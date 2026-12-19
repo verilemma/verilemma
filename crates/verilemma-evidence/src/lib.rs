@@ -2,7 +2,7 @@
 mod inputs;
 mod source;
 pub use inputs::Inputs;
-pub use source::fingerprint;
+pub use source::{Snapshot, fingerprint};
 
 use sha2::{Digest, Sha256};
 use std::{fmt, fs::File, io, path::Path};
