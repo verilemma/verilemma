@@ -23,3 +23,7 @@ Run `python3 -B tests/research/extraction.py "$(sh tests/research/extract.sh)"` 
 Run `python3 -B tests/research/theorem.py` for a fresh build of the reviewed theorem. The source digest fixes the type, body, imports and axiom query. The checker rejects any additional diagnostic or change to the exact dependency report. It assumes the trusted Lean distribution above.
 
 Run `python3 -B tests/research/compare.py` with the pinned native Kani host and Lean installation. Both claims quantify over all 65,536 ordered byte pairs without assumptions. Lean compares the 16-bit modular result with natural addition. Kani checks the Rust u16 result against u32 addition and reaches (255, 255). The largest reference sum is 510, so the reference cannot wrap. Agreement relies on this manual domain mapping.
+
+## Verus diagnostics
+
+Use [Verus 0.2026.12.13.c2ee748](https://github.com/verus-lang/verus/releases/download/release/0.2026.12.13.c2ee748/verus-0.2026.12.13.c2ee748-arm64-macos.zip) with Rust 1.100.1 under target/research on Apple Silicon. Archive SHA-256 is `cd4dadc450ecead8bc9b52a7e14f8da43d9d38d4fc57f157a23fc06a08afa6e3`. Run `python3 -B tests/research/verus_probe.py`. Only the pinned positive fixture with one verified function can pass. The wrong implementation fails its postcondition at line 5. Its external_body variant exits successfully with zero verified functions and is rejected.

@@ -463,3 +463,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/research/compare.py` and `sh scripts/check.sh`.
 - Result — Lean audit passed and all four Kani checks including the cover succeeded. Repository checks passed.
 - Limits — Independent representations with a reviewed manual mapping, no machine-checked refinement.
+
+## VL-025a · 2026-12-19
+- Change — Ran Verus on correct, incorrect and external-body fixtures with pinned positive identity.
+- Test — `RUSTUP_HOME="$PWD/target/research/rustup" python3 -B tests/research/verus_probe.py` and `sh scripts/check.sh`.
+- Result — One verified, one failed at line 5, and zero verified on the rejected bypass. Repository checks passed.
+- Limits — Experimental fixture-specific classifier.
