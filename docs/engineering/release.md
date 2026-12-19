@@ -43,3 +43,7 @@ With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`.
 [Linux rehearsal 155951475671](https://github.com/verilemma/verilemma/actions/runs/50541913253/job/155951475671) at `83e86d5c369d214202c8dd3479a7a54c6a36fb7b1bdc46b2637e09c06ac93998` verified ten 0.1.0-alpha.1 candidates. Cargo skipped every upload. The independent rebuild and both planned properties passed.
 
 One valid dependency order is verilemma-core, verilemma-backend, verilemma-config, verilemma-evidence, verilemma-executor, verilemma-kani, verilemma-policy, verilemma-workspace, cargo-verilemma and verilemma. Separate crates.io API lookups returned HTTP 404 for all ten names. A dry run neither reserves names nor establishes ownership, registry authorization or acceptance.
+
+## GitHub prerelease draft
+
+Use [v0.1.0-alpha.1](../releases/v0.1.0-alpha.1.md) as the release body. The source links refer to the future tag. Target the reviewed main revision, select prerelease and leave the latest stable release unchanged. Keep the draft unpublished until registry installation and release checks are confirmed.

@@ -517,3 +517,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/release/rehearse.py` on job 155951475671, `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json` and `sh scripts/check.sh`.
 - Result — Ten Cargo verifications and ten skipped uploads. The archive rebuild passed, and the packaged CLI planned both arithmetic properties. The inventory listed 74 components including 12 local packages. Repository checks passed.
 - Limits — No packages were published and no names were reserved. Real publication requires a separate review and approval.
+
+## VL-024g · 2026-12-20
+- Change — Drafted the first alpha release body with source installation, registry commands, tested scope and limitations.
+- Test — `cargo build --offline --locked -p cargo-verilemma`, `target/debug/cargo-verilemma --version`, `target/debug/cargo-verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml --contracts examples/minimal-arithmetic/contracts.lock` and `sh scripts/check.sh`.
+- Result — The CLI reported 0.1.0-alpha.1 and planned ADD-01 and ADD-02. Repository checks passed.
+- Limits — Registry installation and tagged links require publication. No tag or public release was created.
