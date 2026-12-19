@@ -9,7 +9,7 @@ import sys
 import tarfile
 import tempfile
 
-from rehearse import ROOT, VERSION
+from rehearse import PRIVATE, PUBLIC, ROOT, VERSION
 from verify import manifest
 
 PREFIX = f"verilemma-{VERSION}"
@@ -21,8 +21,8 @@ def git(*args):
 
 def check_inventory(data, version):
     local = [item for item in data["components"] if item["bom-ref"].startswith("workspace:")]
-    if (len(local) != 4 or any(item["version"] != version for item in local)
-            or not {"cargo-verilemma", "verilemma"} <= {item["name"] for item in local}):
+    if (len(local) != len(PUBLIC | PRIVATE) or any(item["version"] != version for item in local)
+            or (PUBLIC | PRIVATE) != {item["name"] for item in local}):
         raise ValueError("unexpected workspace inventory")
 
 

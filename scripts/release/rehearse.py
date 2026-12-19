@@ -10,6 +10,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 VERSION = "0.1.0-alpha.1"
+PUBLIC = {"verilemma", "cargo-verilemma"}
 PRIVATE = {"minimal-arithmetic", "verilemma-assist"}
 
 
@@ -50,6 +51,22 @@ def unpack(archive, dest, name):
             raise ValueError(f"missing package files: {name}")
 
 
+def check_packages(packages):
+    if {p["name"] for p in packages} != PUBLIC or len(packages) != len(PUBLIC):
+        raise ValueError("unexpected packaged workspace")
+    for package in packages:
+        name = package["name"]
+        kind = "lib" if name == "verilemma" else "bin"
+        targets = [(t["name"], t["kind"]) for t in package["targets"]]
+        if package["version"] != VERSION or targets != [(name, [kind])]:
+            raise ValueError(f"unexpected packaged target for {name}")
+        internal = [(d["name"], d["req"], d["features"]) for d in package["dependencies"]
+                    if d["name"].startswith("verilemma") or d["name"] == "cargo-verilemma"]
+        expected = [] if kind == "lib" else [("verilemma", "=" + VERSION, ["execution"])]
+        if internal != expected:
+            raise ValueError(f"unexpected packaged dependencies for {name}")
+
+
 def rehearse(work, offline):
     stage(work)
     env = os.environ.copy()
@@ -58,10 +75,10 @@ def rehearse(work, offline):
         "cargo", "metadata", "--no-deps", "--locked", "--format-version", "1"
     ], cwd=work, env=env))
     candidates = {p["name"] for p in meta["packages"] if p["publish"] == ["crates-io"]}
-    if candidates != {"verilemma", "cargo-verilemma"}:
+    private = {p["name"] for p in meta["packages"] if p["publish"] == []}
+    if candidates != PUBLIC or private != PRIVATE or len(meta["packages"]) != len(PUBLIC | PRIVATE):
         raise ValueError("unexpected candidate set")
-    selection = ["--workspace", "--locked", "--exclude", "minimal-arithmetic",
-                 "--exclude", "verilemma-assist"]
+    selection = ["--locked", "-p", "verilemma", "-p", "cargo-verilemma"]
     if not offline:
         subprocess.run(["cargo", "publish", "--dry-run", "--registry", "crates-io", *selection],
                        cwd=work, env=env, check=True)
@@ -80,14 +97,30 @@ def rehearse(work, offline):
     shutil.copyfile(work / "Cargo.lock", dest / "Cargo.lock")
     subprocess.run(["cargo", "build", "--offline", "--locked", "--workspace"],
                    cwd=dest, env=env, check=True)
-    cli = work / "target/debug/cargo-verilemma"
+    metadata = subprocess.check_output([
+        "cargo", "metadata", "--offline", "--locked", "--no-deps", "--format-version", "1"
+    ], cwd=dest, env=env)
+    check_packages(json.loads(metadata)["packages"])
+    subprocess.run(["cargo", "install", "--offline", "--locked", "--debug", "--path",
+                    "cargo-verilemma", "--root", work / "installed"], cwd=dest, env=env, check=True)
+    cli = work / "installed/bin/cargo-verilemma"
     project = work / "examples/minimal-arithmetic"
     result = subprocess.check_output([cli, "verilemma", "plan", "--profile", "ci",
                                       "--manifest-path", project / "verilemma.toml",
                                       "--contracts", project / "contracts.lock"], text=True, cwd=dest)
     if not all(key in result for key in ("ADD-01", "ADD-02", "plan only")):
         raise ValueError("unexpected packaged CLI output")
-    print("Verified two alpha archives and both planned properties. No uploads.")
+    consumer = work / "consumer"
+    (consumer / "src").mkdir(parents=True)
+    (consumer / "Cargo.toml").write_text(
+        '[workspace]\n[package]\nname = "consumer"\nversion = "0.0.0"\nedition = "2024"\n'
+        '[dependencies]\nverilemma = { path = "../unpacked/verilemma" }\n')
+    shutil.copyfile(project / "verilemma.toml", consumer / "verilemma.toml")
+    (consumer / "src/main.rs").write_text(
+        'fn main() { let registry = verilemma::parse(include_str!("../verilemma.toml")).unwrap();'
+        ' assert_eq!(registry.plan("ci").unwrap().count(), 2); }\n')
+    subprocess.run(["cargo", "run", "--offline", "--quiet"], cwd=consumer, env=env, check=True)
+    print("Verified both archives, installed CLI and standalone library consumer. No uploads.")
 
 
 if __name__ == "__main__":
