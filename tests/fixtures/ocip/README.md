@@ -20,3 +20,5 @@ These choices define test data only. They are not normative OCIP requirements.
 | P10–P13 | Valid chunks must succeed. Increase sequence by one and both offset and pending count by the chunk length. |
 
 Fixture counters start at zero. Zero-length chunks are allowed and consume one sequence number. The session model covers only a single input transition. HTTP/2, protobuf, decompression, production buffering and release authorization are outside this fixture. Native tests are not Kani proofs.
+
+Run `sh scripts/test-ocip.sh` from the repository root. The script checks formatting, compiles a standalone Rust test binary and runs the cases. The framing comparison covers all 256 flag values, ten declared lengths, six caps and nine input prefixes, for 138,240 combinations.

@@ -181,3 +181,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust and nine Python tests passed. The fixture remains independent of the production crates.
 - Limits — These choices are test conventions, not reviewed external protocol requirements.
+
+## VL-015a · 2026-12-19
+- Change — Added a test-only parser, independent reference decoder and standalone Rust test script.
+- Test — `sh scripts/check.sh`
+- Result — 48 workspace tests, nine Python tests and three OCIP tests passed. The differential matrix exercised 138,240 combinations.
+- Limits — Only the synthetic framing model is exercised. No transport integration or proof is claimed.

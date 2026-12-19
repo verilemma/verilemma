@@ -6,3 +6,4 @@ cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 python3 scripts/check_tasks.py
 python3 -B -m unittest discover -s scripts/kani
+sh scripts/test-ocip.sh
