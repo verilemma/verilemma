@@ -1,0 +1,16 @@
+[package]
+name = "verilemma"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Plan Rust verification and review collected evidence"
+
+[lints]
+workspace = true
+
+[dependencies]
+verilemma-core.workspace = true
+verilemma-config.workspace = true
+verilemma-backend.workspace = true
+verilemma-evidence.workspace = true
+verilemma-policy = { path = "../verilemma-policy" }

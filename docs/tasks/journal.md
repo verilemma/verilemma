@@ -259,3 +259,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo run --locked -q -p cargo-verilemma -- kani-smoke --native-toolchain target/kani-host --output target/kani-cli-009e`, `target/debug/cargo-verilemma kani-smoke --output target/kani-docker-009e` and `sh scripts/check.sh`.
 - Result — Native Kani verified both positive harnesses and produced the expected counterexample. Docker socket denial returned 4. Separate linux/amd64 worker invocations passed the same textual and Rust checks. 61 Rust and 13 Python tests passed, including simulated runner failures and incomplete summaries.
 - Limits — Only the fixed trusted fixture is supported. The Docker lifecycle through the CLI still needs CI confirmation. No policy decision or general check command is enabled.
+
+## VL-001d · 2026-12-19
+- Change — Introduced the verilemma crate as a reusable entry point for Rust callers and documented a local dependency.
+- Test — `cargo test --offline -p verilemma --doc` and `sh scripts/check.sh`.
+- Result — The bounded queue example selected its own property and rejected an unknown profile without invoking a backend.
+- Limits — Unpublished development API. The example only exercises planning.

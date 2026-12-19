@@ -9,6 +9,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-001a | Done | Establish English knowledge base and validate task records locally. |
 | VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
 | VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
+| VL-001d | Done | Provide a Rust library entry point and demonstrate project-independent planning without the CLI. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
 | VL-004b | Blocked | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Done | Set up task commits and verify that main and dev preserve the bootstrap history locally. |

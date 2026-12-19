@@ -4,6 +4,8 @@
 
 ### Added
 
+- Embed planning, evidence and policy APIs through the local `verilemma` Rust crate (VL-001d).
+
 - Run the fixed Kani experiment with `cargo verilemma kani-smoke` through Docker or an explicitly selected native macOS toolchain (VL-009e).
 
 - Block unreviewed arithmetic source or Cargo configuration changes before Kani execution (VL-006b).

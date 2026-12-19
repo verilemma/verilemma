@@ -3,6 +3,12 @@
 ## Current code
 
 ```text
+crates/verilemma          library entry point for application developers
+crates/verilemma-evidence source identities and content-addressed records
+crates/verilemma-policy   obligation matching and review
+crates/verilemma-kani     pinned Kani export interpretation
+crates/verilemma-executor bounded Unix process handling
+crates/verilemma-workspace Cargo metadata resolution
 crates/cargo-verilemma    arguments, file reads, rendering, process exit
     ├── verilemma-config  strict TOML decoding and conversion
     │   └── verilemma-core
@@ -20,7 +26,7 @@ The CLI reads a manifest and optionally compares it with a contract lock and har
 
 The backend crate separates invocation planning, process execution and output decoding. The assessment retains the raw execution, any decoded finding and a decision. Interrupted runs skip decoding even if a partial output looks successful. Normal nonzero exits can carry counterexamples. A zero exit with a matching positive report makes an obligation eligible for further review. Eligibility cannot authorize a merge.
 
-These interfaces are tested with mocks. The CLI has no execution command yet. A real adapter must still validate the complete check set, unwind checks and required covers before reporting a positive outcome.
+These interfaces are tested with mocks. The CLI separately exposes the fixed arithmetic experiment through kani-smoke. A real adapter must still validate the complete check set, unwind checks and required covers before reporting a positive outcome.
 
 ## Planned execution
 

@@ -1,6 +1,24 @@
 # Verilemma
 
-Verilemma is a Cargo tool for planning Rust verification work. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version and run the fixed arithmetic experiment. General project verification and merge decisions remain unavailable.
+Verilemma is a Rust library and Cargo CLI for planning verification and reviewing evidence. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version and run the fixed arithmetic experiment. General project verification and merge decisions remain unavailable.
+
+## Embed the Rust library
+
+Use a local path dependency while the library is in development. Adjust the relative path to your checkout.
+
+```toml
+[dependencies]
+verilemma = { path = "../verilemma/crates/verilemma" }
+```
+
+```rust
+let registry = verilemma::parse(include_str!("../verilemma.toml")).unwrap();
+for property in registry.plan("ci").unwrap() {
+    println!("{} -> {}", property.id, property.entry);
+}
+```
+
+See the [tested queue example](crates/verilemma/src/lib.rs). The library works without a Cargo subprocess or a Kani installation for planning. OCIP is confined to the test suite. The current manifest supports Kani declarations and the live runner covers only the arithmetic example.
 
 ## Run the first example
 
