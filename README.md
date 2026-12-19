@@ -53,6 +53,7 @@ The first command creates `verilemma.toml` and refuses to overwrite an existing 
 | [verilemma-evidence](crates/verilemma-evidence/) | Source fingerprints, input identities and content-addressed run storage |
 | [verilemma-policy](crates/verilemma-policy/) | Expected property and harness reconciliation |
 | [minimal-arithmetic](examples/minimal-arithmetic/) | Runnable planning example and draft Kani harnesses |
+| [OCIP test fixtures](tests/fixtures/ocip/) | Test-only protocol reference cases, outside production crates |
 | [docs](docs/engineering/) | Architecture, task history and manifest reference |
 | [scripts](scripts/) | Workspace checks and task validation |
 

@@ -145,3 +145,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — All 48 tests passed, including JSON round-trip validation, raw stream corruption and domain substitution. Both example reports preserved the counterexample.
 - Limits — This command reports observations without evaluating policy or authenticating collectors.
+
+## VL-014a · 2026-12-19
+- Change — Reserved tests/fixtures/ocip and separated protocol expectations from the arithmetic backend baseline.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust tests passed. The fixture directory is outside workspace crate membership.
+- Limits — Protocol cases and reference functions remain separate test tasks.

@@ -14,7 +14,7 @@
 | Planning CLI | Strict declarations and deterministic profiles on the arithmetic fixture |
 | Backend feasibility | Reproduce pass, failure and inconclusive diagnostics with pinned Kani |
 | Trusted verification | Match every expected obligation to fresh evidence in an isolated run |
-| OCIP demonstration | Detect seeded parser and state errors including rejection of all valid input |
+| OCIP test suite | Detect seeded parser and state errors including rejection of all valid input |
 | Optional AI assistance | Independently recheck reviewed suggestions without widening authority |
 | Public alpha | Clean Linux replay, documented limits and maintainer approval |
 | Beta | Compare a reviewed Lean theorem with a bounded claim over their shared domain |
