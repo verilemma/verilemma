@@ -451,3 +451,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/extraction.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
 - Result — Fresh extraction matched 13 files. Missing, partial and linked outputs were rejected. Repository checks passed.
 - Limits — Fixture-specific extraction status only.
+
+## VL-021b · 2026-12-19
+- Change — Pinned the standalone theorem source, built in a fresh directory and checked the exact dependency report.
+- Test — `python3 -B tests/research/theorem.py` and `sh scripts/check.sh`.
+- Result — Verilemma.exactSum compiled and all changed identity, placeholder and additional dependency cases were rejected. Repository checks passed.
+- Limits — One reviewed theorem with trusted local Lean binaries.

@@ -92,7 +92,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-003a | Done | Pin a compatible Hax stack and capture LLBC extraction or a reproducible blocker. |
 | VL-003b | Done | Build one Lean theorem and record its dependencies or compatibility blocker. |
 | VL-021a | Done | Distinguish extraction from theorem success. Reject partial extraction. |
-| VL-021b | Open | Verify theorem identity and reject unapproved axioms and placeholders. |
+| VL-021b | Done | Verify theorem identity and reject unapproved axioms and placeholders. |
 | VL-022a | Open | Compare one reviewed Lean claim with Kani over the shared domain. |
 | VL-025a | Open | Prototype Verus diagnostics and reject trusted-body bypass fixtures. |
 | VL-026a | Open | Review Creusot distribution constraints and test incomplete Why3 obligations. |
