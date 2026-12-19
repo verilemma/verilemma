@@ -21,8 +21,18 @@ pub struct Contract {
     pub assertion: String,
     pub domain: String,
     pub covers: Vec<String>,
-    source: String,
+    pub kani: Option<KaniSites>,
+    pub source: String,
     source_sha256: String,
+}
+
+/// Reviewed locations for the single-cover Kani adapter.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct KaniSites {
+    pub assertion_line: u32,
+    pub assertion_description: String,
+    pub cover_line: u32,
 }
 
 fn valid_label(s: &str) -> bool {
@@ -77,6 +87,14 @@ pub fn check(
             || !path.components().all(|c| matches!(c, Component::Normal(_)))
         {
             return Err(format!("{id}: invalid harness path"));
+        }
+        if let Some(sites) = &contract.kani
+            && (sites.assertion_line == 0
+                || sites.cover_line == 0
+                || !valid_label(&sites.assertion_description)
+                || contract.covers.len() != 1)
+        {
+            return Err(format!("{id}: invalid Kani sites"));
         }
         let hash = match sources.entry(path) {
             std::collections::btree_map::Entry::Occupied(e) => e.into_mut(),

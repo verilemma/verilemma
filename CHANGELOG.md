@@ -4,6 +4,8 @@
 
 ### Added
 
+- Bind project-specific Kani reports to reviewed assertion and cover sites (VL-008c).
+
 - Replay a stored baseline through a caller-supplied collector on a fresh source snapshot with `verilemma::Replay` (VL-012b).
 
 - Embed planning, evidence and policy APIs through the local `verilemma` Rust crate (VL-001d).

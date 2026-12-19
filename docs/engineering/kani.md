@@ -60,3 +60,9 @@ The [Rust decoder](../../crates/verilemma-kani/) accepts schema 1.0 single-harne
 The [fixture policy](../../scripts/kani/fixture.py) pins both Cargo manifests and both source files for this dependency-free example. The scratch manifest resolves the inherited package version, edition, publish setting and lints. Its standalone workspace excludes other members. The only reviewed Kani conditional loads the verification module. Any source edit requires re-review, including changes under cfg(kani). The worker checks the bytes it will write before appending any test control. Local Cargo configuration files and an implicit build script are rejected.
 
 These pins assume trusted runner code. They cover this fixture only and do not compare arbitrary Cargo dependency graphs, external Cargo configuration or compiler flags. Never refresh the hashes automatically.
+
+## Project-specific export binding
+
+The Rust function `verilemma_kani::collect` consumes one execution, a planned property, its reviewed contract and a target triple. Each executable contract needs a `kani` table with positive assertion_line and cover_line values and the exact assertion_description emitted by Kani. See the [example lock](../../examples/minimal-arithmetic/contracts.lock). The harness path and cover description come from the existing contract. Review these values independently of the candidate run. Earlier locks remain valid for planning.
+
+This adapter supports one required cover per property. It fingerprints both raw streams, ignores partial success output after interruption and requires the coordinator to enforce the actual invocation. An export cannot attest the build configuration or unwind flag.

@@ -2,6 +2,7 @@ schema_version = 1
 manifest_sha256 = "868f70403a47d4dafba1edff63440e9286b3ff2b11bceb2a4edd93e3858b40e2"
 
 [contracts.ADD-01]
+kani = { assertion_line = 9, assertion_description = "assertion failed: add(a, b).map(u16::from) == Some(sum)", cover_line = 8 }
 assertion = "assert_eq!(add(a, b).map(u16::from), Some(sum))"
 domain = "a and b are u8, widened sum <= 255"
 covers = ["maximum representable sum"]
@@ -9,6 +10,7 @@ source = "src/verification.rs"
 source_sha256 = "572f11e6e2dc448c7eb2cd6a3097a9fbac0a08aa30bd0c5471bab1a2ddf54374"
 
 [contracts.ADD-02]
+kani = { assertion_line = 18, assertion_description = "assertion failed: add(a, b) == None", cover_line = 17 }
 assertion = "assert_eq!(add(a, b), None)"
 domain = "a and b are u8, widened sum > 255"
 covers = ["overflow reachable"]

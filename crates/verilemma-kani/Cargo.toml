@@ -10,3 +10,7 @@ workspace = true
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
+verilemma-core.workspace = true
+verilemma-backend.workspace = true
+verilemma-config.workspace = true
+verilemma-evidence.workspace = true

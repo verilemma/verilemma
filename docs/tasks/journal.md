@@ -271,3 +271,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --offline -p verilemma` and `sh scripts/check.sh`.
 - Result — Five replay tests passed. Reordering was accepted. Stale IDs, missing obligations, collector errors, source edits, tool changes and reserved outputs were rejected. The full suite passed 67 Rust and 13 Python tests.
 - Limits — Synthetic collector results exercise the replay protocol. The caller supplies trusted execution, unique IDs, stable input and worker isolation.
+
+## VL-008c · 2026-12-19
+- Change — Added optional reviewed Kani locations to contract locks and a Rust adapter that maps one execution into a normalized record with raw stream digests.
+- Test — `cargo test --offline -p verilemma-kani` and `sh scripts/check.sh`.
+- Result — The captured exact_sum export matched. Invalid locations, absent bindings and target substitution failed. A timed-out invocation could not reuse successful output.
+- Limits — One reviewed cover per property. The coordinator remains responsible for enforcing the invocation and retaining the streams.
