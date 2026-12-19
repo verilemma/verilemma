@@ -409,3 +409,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `CARGO_NET_OFFLINE=true sh scripts/test-install.sh` and `sh scripts/check.sh`.
 - Result — Local installation, arithmetic, counter, workspace and repository checks passed. Online installation could not resolve the index locally.
 - Limits — Clean hosted result pending. Local run reused cached dependencies and pinned tools.
+
+## VL-024a · 2026-12-19
+- Change — Added CycloneDX inventory generation and documented registry and licensing observations.
+- Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `python3.11 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Two identical inventories with 74 components, 62 registry checksums and 12 missing workspace licenses. Registry lookups for both entry points returned 404. Repository checks passed.
+- Limits — Blocked on a maintainer license decision, ownership and distribution review. No namespace reserved.
