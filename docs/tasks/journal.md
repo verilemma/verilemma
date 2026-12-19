@@ -373,3 +373,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
 - Result — All 15 adversarial inputs rejected before writing. Existing path and repository tests passed.
 - Limits — No arbitrary Rust support. Semantic correctness still needs independent checks.
+
+## VL-020a · 2026-12-19
+- Change — Added attempt, elapsed time and cumulative per-error limits with a scripted provider and controllable clock.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — Six assistance tests and repository checks passed, including late success rejection.
+- Limits — Cooperative deadlines for trusted callbacks only.

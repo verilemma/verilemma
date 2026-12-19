@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use tempfile::TempDir;
 
 mod proposal;
+pub mod search;
 pub use proposal::Proposal;
 
 const FILE: &str = "helper.rs";
