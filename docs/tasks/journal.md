@@ -457,3 +457,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/research/theorem.py` and `sh scripts/check.sh`.
 - Result — Verilemma.exactSum compiled and all changed identity, placeholder and additional dependency cases were rejected. Repository checks passed.
 - Limits — One reviewed theorem with trusted local Lean binaries.
+
+## VL-022a · 2026-12-19
+- Change — Checked separate Lean and Rust claims with matching byte domains and a maximum-pair cover.
+- Test — `python3 -B tests/research/compare.py` and `sh scripts/check.sh`.
+- Result — Lean audit passed and all four Kani checks including the cover succeeded. Repository checks passed.
+- Limits — Independent representations with a reviewed manual mapping, no machine-checked refinement.

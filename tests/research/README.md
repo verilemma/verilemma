@@ -21,3 +21,5 @@ Unpack [Lean 4.37.1](https://github.com/leanprover/lean4/releases/download/v4.37
 Run `python3 -B tests/research/extraction.py "$(sh tests/research/extract.sh)"` to check the reviewed source and complete generated output inventory. The only positive status is extracted-only. Changes to the extractor require independent review of the generated files before updating the pins.
 
 Run `python3 -B tests/research/theorem.py` for a fresh build of the reviewed theorem. The source digest fixes the type, body, imports and axiom query. The checker rejects any additional diagnostic or change to the exact dependency report. It assumes the trusted Lean distribution above.
+
+Run `python3 -B tests/research/compare.py` with the pinned native Kani host and Lean installation. Both claims quantify over all 65,536 ordered byte pairs without assumptions. Lean compares the 16-bit modular result with natural addition. Kani checks the Rust u16 result against u32 addition and reaches (255, 255). The largest reference sum is 510, so the reference cannot wrap. Agreement relies on this manual domain mapping.
