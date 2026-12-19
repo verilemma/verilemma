@@ -1,6 +1,6 @@
 # Development ledger
 
-Each row is one deliverable. IDs retain the parent number from RFC §11. Work within each milestone in dependency order. Independent work may move ahead. **Done** requires a dated entry in [the journal](journal.md) with implementation notes, a test command, observed results and remaining limitations. **Blocked** requires a reason in the journal. Other states are **Open** and **Active**.
+Each row is one deliverable. Task IDs are stable across [milestones](../../README.md#milestones). Work within each milestone in dependency order. Independent work may move ahead. **Done** requires a dated entry in [the journal](journal.md) with implementation notes, a test command, observed results and remaining limitations. **Blocked** requires a reason in the journal. Other states are **Open** and **Active**.
 
 ## Foundation and first backend
 
@@ -10,6 +10,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
 | VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-001d | Done | Provide a Rust library entry point and demonstrate project-independent planning without the CLI. |
+| VL-001e | Done | Replace the standalone development plan with English README milestones and audit documentation and comments. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
 | VL-004b | Blocked | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Done | Set up task commits and verify that main and dev preserve the bootstrap history locally. |

@@ -1,126 +1,133 @@
 # Verilemma
 
-Verilemma is a Rust library and Cargo CLI for planning verification and reviewing evidence. The current build creates starter manifests, validates declarations, lists claims and resolves profiles. It can probe Kani’s version and run the fixed arithmetic experiment. Use [check and gate](docs/engineering/check.md) with a trusted project and a separately pinned worker. Protected merge automation remains unavailable.
+Verilemma is a Rust library and Cargo subcommand for **planning bounded verification, running Kani, and reviewing the evidence**. Give each property a stable ID, choose the properties a profile requires, and check that the recorded results cover the same source, harnesses, and bounds.
 
-## Embed the Rust library
+**Development preview** · [Quick start](#quick-start) · [Rust API](#rust-api) · [Examples](#examples) · [Milestones](#milestones) · [Contributing](#contributing)
 
-Use a local path dependency while the library is in development. Adjust the relative path to your checkout.
+Consider a byte counter that should never decrease. A saturating increment satisfies that property. A wrapping increment takes 255 back to 0. In the [counter walkthrough](docs/engineering/check.md#live-standalone-counter-example), changing that one operation invalidates the previous run. A fresh Kani run then finds a counterexample.
+
+> Use trusted projects and workers. A successful check applies to the declared domain and bounds. Protected CI and automatic merge approval are still under development.
+
+## Quick start
+
+Use rustup and a POSIX shell. Active development happens on `dev`. The [workspace toolchain](rust-toolchain.toml) pins Rust 1.95.0. Planning needs no solver. Run from the repository root.
+
+```sh
+cargo build --locked -p cargo-verilemma
+export PATH="$PWD/target/debug:$PATH"
+cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml
+```
+
+```text
+Profile ci (plan only, no verification performed)
+ADD-01  minimal-arithmetic  minimal_arithmetic::add -> verification::exact_sum  kani unwind=1
+ADD-02  minimal-arithmetic  minimal_arithmetic::add -> verification::overflow  kani unwind=1
+```
+
+Try `--profile smoke` to select just `ADD-01`. The [manifest](examples/minimal-arithmetic/verilemma.toml) lists the required IDs in reverse order so you can see the planner sort them.
+
+To compare the declarations with a reviewed lock and resolve the package against Cargo metadata, run
+
+```sh
+cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml \
+  --contracts examples/minimal-arithmetic/contracts.lock --cargo-manifest-path Cargo.toml
+```
+
+In your own project, `cargo verilemma init` creates a starter manifest without overwriting an existing file. Edit the package, item, claim, harness, and bounds, then run `cargo verilemma list` and `cargo verilemma plan`. See the [manifest reference](docs/engineering/manifest.md) for the supported fields.
+
+## Rust API
+
+The crates are available as local path dependencies during development. For a project next to this checkout, add the following entry to `Cargo.toml`.
 
 ```toml
 [dependencies]
 verilemma = { path = "../verilemma/crates/verilemma" }
 ```
 
+With `verilemma.toml` at the root of your package, this `src/main.rs` prints the selected harnesses without starting Cargo or Kani.
+
 ```rust
-let registry = verilemma::parse(include_str!("../verilemma.toml")).unwrap();
-for property in registry.plan("ci").unwrap() {
-    println!("{} -> {}", property.id, property.entry);
+fn main() -> Result<(), String> {
+    let manifest = include_str!("../verilemma.toml");
+    let registry = verilemma::parse(manifest).map_err(|err| err.to_string())?;
+    for property in registry.plan("ci")? {
+        println!("{} -> {}", property.id, property.entry);
+    }
+    Ok(())
 }
 ```
 
-See the [tested queue example](crates/verilemma/src/lib.rs). The library works without a Cargo subprocess or a Kani installation for planning. OCIP is confined to the test suite. The current manifest supports Kani declarations and the built-in smoke command covers only the arithmetic example.
+The [library entry point](crates/verilemma/src/lib.rs) also exposes contracts, backend interfaces, evidence storage, and policy review. [Replay](docs/engineering/evidence.md#replaying-a-reviewed-run-in-rust) accepts a caller-supplied collector and compares fresh observations with a reviewed baseline.
 
-## Run the first example
+## From a plan to a decision
 
-Use rustup and Python 3.9 or newer. Run from the repository root in a POSIX shell. The workspace pins the Rust toolchain.
-
-```sh
-sh scripts/check.sh
-cargo build --locked -p cargo-verilemma
-export PATH="$PWD/target/debug:$PATH"
-cargo verilemma list --properties --manifest-path examples/minimal-arithmetic/verilemma.toml
-cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml
-```
-
-Expect ADD-01 and ADD-02 in that order. Select the smoke profile for ADD-01 alone. Configuration errors exit with code 4. A successful plan only means the declarations were resolved.
-
-## Inspect local tooling
-
-From a trusted Unix workspace, check whether Cargo can find Kani and resolve a plan against real Cargo metadata.
-
-```sh
-cargo verilemma doctor
-cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml \
-  --contracts examples/minimal-arithmetic/contracts.lock --cargo-manifest-path Cargo.toml
-```
-
-Use `doctor --expect-kani VERSION` to require an exact semantic version. The probe exits with code 4 if it cannot confirm the requested version. The planning example works even if Kani is absent.
-
-## Start a new plan
-
-After building the CLI and adding it to your PATH, run these commands from a Rust project directory.
-
-```sh
-cargo verilemma init
-cargo verilemma list
-cargo verilemma plan
-```
-
-The first command creates `verilemma.toml` and refuses to overwrite an existing file. Use `--manifest-path` to choose a different destination. Replace the sample claim, package, function, harness and unwind limit with your own values. The planner does not check whether the named Rust functions exist.
-
-## Repository layout
-
-| Directory | Responsibility |
+| Command | What it does |
 | --- | --- |
-| [cargo-verilemma](crates/cargo-verilemma/) | Cargo subcommand, starter template and CLI tests |
-| [verilemma-config](crates/verilemma-config/) | Strict TOML decoding |
-| [verilemma-core](crates/verilemma-core/) | Property registry and deterministic planning |
-| [verilemma-backend](crates/verilemma-backend/) | Adapter and executor interfaces with mock-based assessment tests |
-| [verilemma-executor](crates/verilemma-executor/) | Unix process groups, cancellation and bounded output |
-| [verilemma-workspace](crates/verilemma-workspace/) | Cargo workspace member, feature and target discovery |
-| [verilemma-evidence](crates/verilemma-evidence/) | Source fingerprints, input identities and content-addressed run storage |
-| [verilemma-policy](crates/verilemma-policy/) | Expected property and harness reconciliation |
-| [minimal-arithmetic](examples/minimal-arithmetic/) | Planning example and two Kani arithmetic harnesses |
-| [OCIP test fixtures](tests/fixtures/ocip/) | Test-only protocol reference cases, outside production crates |
-| [docs](docs/engineering/) | Architecture, task history and manifest reference |
-| [scripts](scripts/) | Workspace checks and task validation |
+| `doctor` | Checks the local Kani version. Use `--expect-kani 0.68.0` for an exact match. |
+| `fingerprint` | Hashes source files, including untracked inputs, together with the manifest and profile. |
+| `check` | Runs each selected harness through a pinned worker and stores raw output and normalized records. |
+| `gate` | Rechecks a trusted run digest against current inputs, raw exports, required covers, and bounds without rerunning Kani. |
+| `report` | Renders recorded observations as text, JSON, or SARIF 2.1.0 without evaluating policy. |
 
-## Engineering
+The [check and gate guide](docs/engineering/check.md) explains worker arguments, exit codes, and resource limits. Supply the approved contract lock, worker digest, fresh run ID, and expected evidence digest through trusted channels. A stored digest alone cannot authenticate the worker.
 
-Start with the [knowledge base](docs/engineering/README.md), [task ledger](docs/tasks/README.md) and [development journal](docs/tasks/journal.md).
+## Examples
 
-## Fingerprint a local checkout
+| Example | What to try |
+| --- | --- |
+| [Minimal arithmetic](examples/minimal-arithmetic/) | Compare exact addition with overflow handling, then run a deliberately false assertion as a negative control. |
+| [Bounded counter](examples/bounded-counter/) | Run `sh scripts/kani/test-project.sh` on macOS arm64 to see stale evidence rejection and a real counterexample. |
+| [Feature workspace](examples/feature-workspace/) | Select two packages with `ci` or one with `quick`. Follow the [native](docs/engineering/check.md#workspace-protocol-v2) or [Linux Docker](docs/engineering/check.md#linux-workspace-worker) walkthrough. |
+
+The [Kani runbook](docs/engineering/kani.md) covers provisioning and tool hashes. The native macOS arm64 worker runs without isolation. The Linux x86-64 worker uses Docker with read-only inputs, disabled networking, and resource limits. The image build requires network access. End-to-end validation of the hosted Linux workflow remains open.
+
+To try the arithmetic smoke test, choose one command and a fresh output directory.
 
 ```sh
-cargo verilemma fingerprint --root . --manifest-path examples/minimal-arithmetic/verilemma.toml --profile ci
-```
+# Linux Docker worker
+cargo verilemma kani-smoke --output target/kani-docker-first
 
-The digest covers the selected tree, including untracked files and lockfiles, the exact manifest and the profile name. See [evidence and policy](docs/engineering/evidence.md) for exclusions and trust limits.
+# macOS arm64 after provisioning the native tools
+cargo verilemma kani-smoke --native-toolchain target/kani-host --output target/kani-native-first
+```
 
 ## Inspect an example report
 
-See [SARIF diagnostics](docs/engineering/evidence.md#sarif-diagnostics) for editor and CI integration.
-
-This creates an explicitly synthetic counterexample for the report reader. No verifier is involved.
+This walkthrough creates a synthetic counterexample so you can explore the report formats without running a verifier.
 
 ```sh
 RUN=$(cargo run --quiet --locked -p verilemma-evidence --example report_fixture)
 cargo verilemma report --store target/report-demo --run "$RUN"
 cargo verilemma report --store target/report-demo --run "$RUN" --format json
+cargo verilemma report --store target/report-demo --run "$RUN" --format sarif
 ```
 
-A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.
+A successful report command means the stored objects passed integrity checks and could be rendered. The reported property can still have failed. See [evidence and policy](docs/engineering/evidence.md) for storage guarantees, fingerprint exclusions, and source location checks.
 
-## Verify multiple workspace members
+## Milestones
 
-The [workspace example](docs/engineering/check.md#workspace-protocol-v2) selects feature-gated harnesses from two packages. Run it with the native macOS worker or the [Linux Docker worker](docs/engineering/check.md#linux-workspace-worker). Only trusted development projects are supported.
+The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, workspace profiles, evidence replay, and reporting. The following milestones describe planned work. Release dates and scope remain open.
 
-## Verify a standalone package
+| Milestone | Completion criteria |
+| --- | --- |
+| **Protected CI** | Isolate reviewed policy and evidence collection from pull request code. Reject tampered artifacts, reproduce a clean Linux run, and publish cold and warm timings and peak memory. |
+| **Verification test suite** | Collect bounded evidence for parser and session properties, test split inputs, detect at least ten seeded defects, and replay fuzz regressions. The [OCIP fixtures](tests/fixtures/ocip/) are test inputs only. |
+| **Public alpha** | Reproduce installation and all three examples on a clean machine. Document supported platforms, the trust model, and security reporting. Review licensing, crate ownership, dependencies, and the software bill of materials. Validate signed checksums and obtain maintainer approval. |
+| **Optional proof assistance** | Restrict proposed changes to scratch helpers, cap retries, and protect assertions and assumptions. Evaluate five reviewed tasks with independent reruns and publish failures as well as successes. |
+| **Hax and Lean beta** | Pin a compatible toolchain, distinguish successful extraction from a checked theorem, audit dependencies and axioms, and compare a Lean theorem with a Kani claim over the same domain. |
 
-The [bounded counter walkthrough](docs/engineering/check.md#live-standalone-counter-example) runs check and gate on macOS arm64 with a pinned native worker. It also demonstrates how changing the implementation invalidates stored evidence and produces a counterexample. Use only trusted source code.
+Longer-term research includes Verus and Creusot/Why3 adapters, Charon and Aeneas integration, and identifying which properties a change affects. Signed evidence, remote workers, and reusable policy templates are also under consideration. Kani is the only supported verification backend today.
 
-## Kani experiment
+## Contributing
 
-The [native reproduction](docs/engineering/kani.md#native-macos-arm64-reproduction) runs real Kani 0.68.0 and CBMC 6.11.0 on macOS arm64 for the trusted arithmetic fixture. Two bounded checks passed and an intentional overflow assertion failed. The [Rust decoder](crates/verilemma-kani/) also checks six captured reports, including a timeout and an impossible cover.
+This preview is available for feedback. The repository does not yet include a project license.
 
-## Kani sandbox experiment
+Feedback on the manifest, Rust API, and verification diagnostics is welcome. For a reproducible issue, include the target triple, tool versions, command, and a minimal example with sensitive data removed.
 
-The [Linux smoke workflow](.github/workflows/kani-smoke.yml) exercises a Docker worker, two arithmetic harnesses and an intentionally false assertion. See the [runbook](docs/engineering/kani.md) for local execution and artifact review. From the trusted source checkout used to build the CLI, select a fresh output directory for each run.
+Run the local checks with Python 3.9 or newer and the pinned Rust toolchain.
 
 ```sh
-cargo verilemma kani-smoke --output target/kani-docker-first
-# Only on macOS arm64 with the pinned native tools installed, without isolation
-cargo verilemma kani-smoke --native-toolchain target/kani-host --output target/kani-native-first
+sh scripts/check.sh
 ```
 
-The Docker image build needs network access. The command always runs the same fixture regardless of manifest settings. A successful experiment does not authorize merges.
+The suite checks formatting, Clippy, Rust and Python tests, task records, and test-only protocol fixtures. Live Kani runs are separate. See the [engineering guide](docs/engineering/README.md), [crate layout](docs/engineering/architecture.md), [task ledger](docs/tasks/README.md), [development journal](docs/tasks/journal.md), and [changelog](CHANGELOG.md).

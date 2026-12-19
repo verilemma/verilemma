@@ -13,7 +13,7 @@ Use the [complete example](../../examples/minimal-arithmetic/verilemma.toml). By
 | backend | kani |
 | bounds.unwind | Positive u32, a requested limit only |
 
-All fields are required. Unknown fields fail decoding. The CLI validates even unselected profiles. The plan defaults to ci. A plan cannot establish that a symbol exists, that the harness proves the claim or that an unwind limit suffices. The broader RFC schema remains under development.
+All fields are required. Unknown fields fail decoding. The CLI validates even unselected profiles. The plan defaults to ci. A plan cannot establish that a symbol exists, that the harness proves the claim or that an unwind limit suffices. See the [milestones](../../README.md#milestones) for planned work.
 
 ## Starting a project
 

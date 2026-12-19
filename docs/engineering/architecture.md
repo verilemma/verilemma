@@ -26,9 +26,9 @@ The CLI reads a manifest and optionally compares it with a contract lock and har
 
 The backend crate separates invocation planning, process execution and output decoding. The assessment retains the raw execution, any decoded finding and a decision. Interrupted runs skip decoding even if a partial output looks successful. Normal nonzero exits can carry counterexamples. A zero exit with a matching positive report makes an obligation eligible for further review. Eligibility cannot authorize a merge.
 
-These interfaces are tested with mocks. The CLI separately exposes the fixed arithmetic experiment through kani-smoke. A real adapter must still validate the complete check set, unwind checks and required covers before reporting a positive outcome.
+The backend interfaces have mock-based tests. The [Kani adapter](../../crates/verilemma-kani/) also checks captured exports against expected assertion sites, reachability and unwind checks. The CLI uses this adapter in [check and gate](check.md). The separate `kani-smoke` command runs the fixed arithmetic experiment.
 
-## Planned execution
+## Protected execution goals
 
 A coordinator loads independently approved contracts and policy. A contract identifies the target, assertion, domain, allowed assumptions, required covers and assurance. The coordinator resolves a source snapshot and supplies an immutable invocation to an isolated worker. A trusted collector records process status separately from backend outcomes. The policy engine compares fresh evidence with the expected obligations. Only this last step can authorize a passing verification decision.
 

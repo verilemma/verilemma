@@ -7,19 +7,9 @@
 3. Select an actionable [task](../tasks/README.md) and record outcomes in the [journal](../tasks/journal.md).
 4. Follow the [contribution rules](../../AGENTS.md). Use [ADR 001](../adr/001-workspace.md) as a decision record example.
 
-## Roadmap
+## Milestones and delivery
 
-| Milestone | Exit condition |
-| --- | --- |
-| Planning CLI | Strict declarations and deterministic profiles on the arithmetic fixture |
-| Backend feasibility | Reproduce pass, failure and inconclusive diagnostics with pinned Kani |
-| Trusted verification | Match every expected obligation to fresh evidence in an isolated run |
-| OCIP test suite | Detect seeded parser and state errors including rejection of all valid input |
-| Optional AI assistance | Independently recheck reviewed suggestions without widening authority |
-| Public alpha | Clean Linux replay, documented limits and maintainer approval |
-| Beta | Compare a reviewed Lean theorem with a bounded claim over their shared domain |
-
-The [original Turkish RFC](../VERILEMMA_DEVELOPMENT_PLAN.md) is historical design context. The English ledger tracks delivery. Proposed commands, version pins and protocol assumptions in the RFC do not describe shipped functionality.
+The [README milestones](../../README.md#milestones) describe planned work and completion criteria. The [task ledger](../tasks/README.md) tracks each deliverable. The [journal](../tasks/journal.md) records observed test results and limitations.
 
 See [evidence and policy](evidence.md) for input fingerprints, stored run integrity, reconciliation and reporting.
 

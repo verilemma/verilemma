@@ -48,6 +48,10 @@
 - Validate the experimental TOML planning schema and reject missing or duplicate requirements (VL-005a, VL-005b).
 - Explore checked byte addition with the minimal arithmetic example (VL-002a).
 
+### Changed
+
+- Consolidate the project milestones and example walkthroughs in the [README](README.md#milestones) (VL-001e).
+
 ### Current limitations
 
-The CLI only plans verification. The example harnesses have not been run with Kani. No verification gate is available.
+Kani is the only supported backend. Native runs require trusted code. The local gate depends on independently trusted inputs and collection. Protected CI and public releases remain under development.
