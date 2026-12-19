@@ -561,6 +561,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "verilemma-kani"
+version = "0.1.0-dev"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "verilemma-policy"
 version = "0.1.0-dev"
 dependencies = [

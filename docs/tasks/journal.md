@@ -211,3 +211,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `TMPDIR=/private/tmp python3 -B scripts/kani/capture.py --toolchain target/kani-host --output target/exports-068` and `sh scripts/check.sh`.
 - Result — Both positive cases returned 0, the negative control, timeout and insufficient unwind returned 1. The unreachable cover returned 0 with Unsatisfiable status. All six export hashes matched.
 - Limits — The captures are native macOS regression data, not Linux evidence.
+
+## VL-008a · 2026-12-19
+- Change — Added a Rust decoder for pinned single-harness Kani 0.68.0 schema 1.0 reports.
+- Test — `cargo test --offline -p verilemma-kani` and `sh scripts/check.sh`.
+- Result — All six live captures decoded. Truncation, wrong versions, duplicate IDs, mismatched totals and inconsistent harnesses were rejected. 56 Rust and ten Python tests passed.
+- Limits — Only the observed arithmetic check categories are supported. Decoding does not establish acceptance.

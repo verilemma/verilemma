@@ -42,3 +42,7 @@ python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/n
 ```
 
 The helper validates the tool inventory before running only the known fixture. Kani receives `--exact --harness verification::NAME --default-unwind 1 -Z unstable-options --export-json result.json`. The worker returns the JSON file unchanged on stdout and captures the human-readable output on stderr. The arithmetic fixture passed both checks on macOS arm64 with Kani 0.68.0 and CBMC 6.11.0. The negative control produced the expected counterexample. This is not an isolated Linux result.
+
+## Parsing frozen observations
+
+The [Rust decoder](../../crates/verilemma-kani/) accepts schema 1.0 single-harness exports from Kani 0.68.0. It checks tool identities, summary counts, harness references and the supported check categories before any interpretation. Failure and timeout observations can decode successfully. See the [six live captures](../../tests/fixtures/kani/) for regression inputs. Unsupported formats fail closed.
