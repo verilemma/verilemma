@@ -445,3 +445,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `target/research/lean-4.37.1-darwin_aarch64/bin/lean -o target/ByteSum.olean tests/research/ByteSum.lean` and `sh scripts/check.sh`.
 - Result — Lean built exactSum with propext, Classical.choice and Quot.sound. Repository checks passed.
 - Limits — Independent model, no Hax refinement proof.
+
+## VL-021a · 2026-12-19
+- Change — Bound source and generated outputs to the reviewed inventory.
+- Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/extraction.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
+- Result — Fresh extraction matched 13 files. Missing, partial and linked outputs were rejected. Repository checks passed.
+- Limits — Fixture-specific extraction status only.
