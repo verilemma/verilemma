@@ -12,4 +12,16 @@ jobs:
           GIT_DEFAULT_HASH: sha256
         with:
           persist-credentials: false
-      - run: sh scripts/check.sh
+      - name: Run workspace checks
+        shell: bash
+        run: |
+          set -o pipefail
+          sh scripts/check.sh 2>&1 | tee "$RUNNER_TEMP/workspace-checks.log"
+      - name: Retain workspace results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: workspace-checks-${{ github.sha }}
+          path: ${{ runner.temp }}/workspace-checks.log
+          if-no-files-found: error
+          retention-days: 14

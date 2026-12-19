@@ -241,3 +241,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Built the three-file context with `docker build --platform linux/amd64`, ran the inventory and three fixture invocations with `docker run --rm`, then ran validate_inventory, check_export, validate and `sh scripts/check.sh`.
 - Result — Kani 0.68.0, rustc 1.100.0-nightly (8925ea358) and CBMC 6.11.0 matched the lock, including all four binary hashes. Both positive harnesses passed and the intended negative control produced a counterexample.
 - Limits — Docker Desktop emulated linux/amd64. Local Python lacked Docker socket access, so the stages ran separately. CI lifecycle and artifact review remain outstanding.
+
+## VL-004b · 2026-12-19
+- Change — Retain the Linux workspace check log for 14 days under the commit ID and propagate pipeline failures.
+- Test — `gh run list --repo verilemma/verilemma --branch dev --limit 4`, `curl -sS 'https://api.github.com/repos/verilemma/verilemma/actions/runs?branch=dev'` and `sh scripts/check.sh`.
+- Result — The Actions API returned 404 for dev and the GitHub CLI lacked authentication. Local checks passed.
+- Limits — Blocked until the Linux job conclusion and artifacts can be inspected. Local checks cannot establish remote CI success.

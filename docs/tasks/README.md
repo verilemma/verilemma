@@ -10,7 +10,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
 | VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-004a | Done | Build the locked Rust workspace and pass formatting and strict lint checks. |
-| VL-004b | Open | Run the repository checks on Linux CI and retain the job result. |
+| VL-004b | Blocked | Run the repository checks on Linux CI and retain the job result. |
 | VL-004c | Done | Set up task commits and verify that main and dev preserve the bootstrap history locally. |
 | VL-004d | Done | Publish main and dev and confirm both upstream branch tips. |
 | VL-002a | Done | Compare byte addition against a widened reference for every input pair. |
