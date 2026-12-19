@@ -3,8 +3,8 @@
   "unwind": 10,
   "target": "aarch64-apple-darwin",
   "kani": "0.68.0",
-  "module_sha256": "33dafbcd63be162e93c62cb449a90bbcd300961c7968a77bbb61d69c2a6b2b41",
-  "raw_sha256": "036e80a9e75c44ce12caaccd14b531cc9f41384c33904fed1b23531639d8afc1",
+  "module_sha256": "c7826c376851cdf2a329b96be135f53b70b5b59e27227c5c9e227069e6e696e9",
+  "raw_sha256": "2fe6df1fd205ca355b25e5fb19de3649ae1ff46101136deea8cf2810097ae350",
   "assertion": "P01-P04 framing",
   "satisfied": [
     "P01 full bounded body",

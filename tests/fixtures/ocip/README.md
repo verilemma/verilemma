@@ -34,3 +34,5 @@ The runner writes raw JSON under target and prints a summary for review against 
 Run `python3 -B tests/fixtures/ocip/verify.py session::transition` to compare one arbitrary transition with u128 arithmetic across all five phases. Run `python3 -B tests/fixtures/ocip/reject_all.py` for the negative control. It requires the specific transition assertion to fail.
 
 Run `python3 -B scripts/mutate-ocip.py` for a clean baseline followed by 13 separately compiled defects. CASES maps each edit to a property and exact rejecting test. Compilation errors and missing tests do not count as detections.
+
+P07 compares a byte-wise decoder with one-shot parsing after each of two feeds, including empty feeds. Run `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits` for all splits of arbitrary inputs up to nine bytes. The decoder has space for four body and suffix bytes combined.

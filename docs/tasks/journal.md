@@ -349,3 +349,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/mutate-ocip.py` and `sh scripts/check.sh`.
 - Result — The baseline passed and all 13 mutants failed their assigned test. Repository checks passed.
 - Limits — Curated native mutations only.
+
+## VL-017c · 2026-12-19
+- Change — Added stateful byte decoding and compared both intermediate and final views.
+- Test — `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits`, `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
+- Result — 307 split checks passed, three internal checks unreachable, both covers satisfied. Framing and repository checks passed.
+- Limits — Two feeds totaling up to nine bytes.

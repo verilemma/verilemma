@@ -136,3 +136,7 @@ fn framing() {
     );
     assert!(result == expected, "P01-P04 framing");
 }
+
+#[cfg(any(test, kani))]
+#[path = "incremental.rs"]
+mod incremental;

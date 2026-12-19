@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 TARGET = "aarch64-apple-darwin"
 CLAIMS = {
+    "envelope::incremental::splits": ("P07 split equivalence", [
+        "partial header", "partial payload and suffix",
+    ]),
     "session::transition": ("exact session transition", [
         "exact capacity", "empty chunk", "closed input", "misordered", "offset overflow",
     ]),
@@ -57,7 +60,7 @@ def record(harness):
                 and check["category"] != "unwind")
         if not valid:
             raise ValueError(check)
-    module, name = harness.split("::")
+    module, name = harness.split("::")[-2:]
     raw = ROOT / "target" / (name + ".kani.json")
     raw.write_bytes(proc.stdout)
     summary = {
