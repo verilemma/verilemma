@@ -21,7 +21,7 @@ def git(*args):
 
 def check_inventory(data, version):
     local = [item for item in data["components"] if item["bom-ref"].startswith("workspace:")]
-    if (len(local) != 12 or any(item["version"] != version for item in local)
+    if (len(local) != 4 or any(item["version"] != version for item in local)
             or not {"cargo-verilemma", "verilemma"} <= {item["name"] for item in local}):
         raise ValueError("unexpected workspace inventory")
 

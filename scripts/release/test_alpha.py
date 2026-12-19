@@ -30,4 +30,7 @@ class Alpha(unittest.TestCase):
                 if dep.get("path"):
                     self.assertEqual(dep["req"], "=" + VERSION)
                     todo.append(dep["name"])
+        self.assertEqual(visited, {"verilemma", "cargo-verilemma"})
+        self.assertEqual([dep["name"] for dep in packages["cargo-verilemma"]["dependencies"]
+                          if dep.get("path")], ["verilemma"])
         self.assertEqual(set(packages) - visited, {"minimal-arithmetic", "verilemma-assist"})

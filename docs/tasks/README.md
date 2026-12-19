@@ -89,6 +89,8 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-024f | Done | Confirm a ten-package crates.io dry run on a clean hosted worker without uploading. |
 | VL-024g | Done | Draft the GitHub prerelease notes and validate the source walkthrough. |
 | VL-024h | Done | Prepare reviewable alpha artifacts from a clean revision and document first publication. |
+| VL-024i | Done | Consolidate eight components into library modules and migrate CLI, examples and tests. |
+| VL-024j | Open | Audit both packaged targets, rehearse installation and revise the publication runbook. |
 
 ## Optional research and later releases
 

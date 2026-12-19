@@ -15,17 +15,10 @@ include = ["src/**", "LICENSE", "templates/verilemma.toml"]
 workspace = true
 
 [dependencies]
-verilemma-policy.workspace = true
-verilemma-kani.workspace = true
+verilemma = { workspace = true, features = ["execution"] }
 thiserror.workspace = true
 clap.workspace = true
-verilemma-config.workspace = true
-verilemma-core.workspace = true
-verilemma-workspace.workspace = true
 semver.workspace = true
-verilemma-backend.workspace = true
-verilemma-executor.workspace = true
-verilemma-evidence.workspace = true
 serde.workspace = true
 serde_json.workspace = true
 

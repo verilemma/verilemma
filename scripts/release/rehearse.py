@@ -58,7 +58,7 @@ def rehearse(work, offline):
         "cargo", "metadata", "--no-deps", "--locked", "--format-version", "1"
     ], cwd=work, env=env))
     candidates = {p["name"] for p in meta["packages"] if p["publish"] == ["crates-io"]}
-    if len(candidates) != 10 or candidates & PRIVATE:
+    if candidates != {"verilemma", "cargo-verilemma"}:
         raise ValueError("unexpected candidate set")
     selection = ["--workspace", "--locked", "--exclude", "minimal-arithmetic",
                  "--exclude", "verilemma-assist"]
@@ -87,7 +87,7 @@ def rehearse(work, offline):
                                       "--contracts", project / "contracts.lock"], text=True, cwd=dest)
     if not all(key in result for key in ("ADD-01", "ADD-02", "plan only")):
         raise ValueError("unexpected packaged CLI output")
-    print("Verified ten alpha archives and both planned properties. No uploads.")
+    print("Verified two alpha archives and both planned properties. No uploads.")
 
 
 if __name__ == "__main__":

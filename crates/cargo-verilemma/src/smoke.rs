@@ -3,8 +3,8 @@ use std::path::PathBuf;
 #[cfg(unix)]
 pub fn run(output: PathBuf, native: Option<PathBuf>) -> Result<(), String> {
     use std::{fs, path::Path, time::Duration};
-    use verilemma_backend::{Executor, Invocation, ProcessStatus};
-    use verilemma_executor::LocalExecutor;
+    use verilemma::backend::{Executor, Invocation, ProcessStatus};
+    use verilemma::executor::LocalExecutor;
 
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
     if !root

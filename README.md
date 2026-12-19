@@ -112,7 +112,7 @@ This installs a locked debug build under a new directory in target, plans all th
 This walkthrough creates a synthetic counterexample so you can explore the report formats without running a verifier.
 
 ```sh
-RUN=$(cargo run --quiet --locked -p verilemma-evidence --example report_fixture)
+RUN=$(cargo run --quiet --locked -p verilemma --example report_fixture)
 cargo verilemma report --store target/report-demo --run "$RUN"
 cargo verilemma report --store target/report-demo --run "$RUN" --format json
 cargo verilemma report --store target/report-demo --run "$RUN" --format sarif

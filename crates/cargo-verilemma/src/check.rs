@@ -2,11 +2,11 @@ use std::{
     fs, io,
     path::{Path, PathBuf},
 };
-use verilemma_backend::{Execution, Outcome, ProcessStatus};
-use verilemma_config::contracts;
-use verilemma_core::{Backend, Property, settings::Settings};
-use verilemma_evidence::{Hash, Inputs, Run, Snapshot, Store};
-use verilemma_policy::{Rejection, Review, reconcile};
+use verilemma::backend::{Execution, Outcome, ProcessStatus};
+use verilemma::config::contracts;
+use verilemma::core::{Backend, Property, settings::Settings};
+use verilemma::evidence::{Hash, Inputs, Run, Snapshot, Store};
+use verilemma::policy::{Rejection, Review, reconcile};
 
 #[derive(clap::Args)]
 pub struct Options {
@@ -68,8 +68,8 @@ fn execute(
     p: &Property,
     settings: &Settings,
 ) -> Result<Execution, Failure> {
-    use verilemma_backend::{Executor, Invocation};
-    use verilemma_executor::LocalExecutor;
+    use verilemma::backend::{Executor, Invocation};
+    use verilemma::executor::LocalExecutor;
     let Backend::Kani { unwind } = p.backend;
     let mut args = Vec::new();
     if let Some(image) = options.worker_image {
@@ -266,7 +266,7 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
                     store.put(&execution.stdout)?;
                     store.put(&execution.stderr)?;
                     records.push(
-                        verilemma_kani::collect(p, &bindings[&p.id], &opts.target, &execution)
+                        verilemma::kani::collect(p, &bindings[&p.id], &opts.target, &execution)
                             .map_err(Invalid)?,
                     );
                 }
@@ -291,7 +291,7 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
             stdout: store.read(r.stdout)?,
             stderr: store.read(r.stderr)?,
         };
-        let decoded = verilemma_kani::collect(
+        let decoded = verilemma::kani::collect(
             pair.property,
             &bindings[&pair.property.id],
             &opts.target,

@@ -4,6 +4,10 @@
 
 The [0.1.0-alpha.1 release notes](docs/releases/v0.1.0-alpha.1.md) are a draft pending publication.
 
+### Changed
+
+- Consolidate eight support crates into modules of `verilemma`. The CLI enables the optional `execution` feature (VL-024i).
+
 ### Added
 
 - Prepare the library, CLI and their internal crates for a 0.1.0-alpha.1 packaging rehearsal (VL-024d).

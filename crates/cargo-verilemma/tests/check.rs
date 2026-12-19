@@ -5,8 +5,8 @@ use std::{
     path::{Path, PathBuf},
     process::{Command, Output},
 };
-use verilemma_backend::Outcome;
-use verilemma_evidence::{Hash, Store};
+use verilemma::backend::Outcome;
+use verilemma::evidence::{Hash, Store};
 
 struct Project {
     dir: tempfile::TempDir,
