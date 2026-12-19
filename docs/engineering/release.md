@@ -43,3 +43,39 @@ With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`.
 [Linux rehearsal 155951475671](https://github.com/verilemma/verilemma/actions/runs/50541913253/job/155951475671) at `83e86d5c369d214202c8dd3479a7a54c6a36fb7b1bdc46b2637e09c06ac93998` verified ten 0.1.0-alpha.1 candidates. Cargo skipped every upload. The independent rebuild and both planned properties passed.
 
 One valid dependency order is verilemma-core, verilemma-backend, verilemma-config, verilemma-evidence, verilemma-executor, verilemma-kani, verilemma-policy, verilemma-workspace, cargo-verilemma and verilemma. Separate crates.io API lookups returned HTTP 404 for all ten names. A dry run neither reserves names nor establishes ownership, registry authorization or acceptance.
+
+## GitHub prerelease draft
+
+Use [v0.1.0-alpha.1](../releases/v0.1.0-alpha.1.md) as the release body. The source links refer to the future tag. Target the reviewed main revision, select prerelease and leave the latest stable release unchanged. Keep the draft unpublished until registry installation and release checks are confirmed.
+
+## First publication checklist
+
+1. Review the main revision, all required CI jobs, the dependency inventory, expected initial owner, distribution terms, reporting channel and signing identity. The first publisher becomes the initial owner. Record explicit release approval separately from the rehearsal.
+2. In a clean trusted checkout with the locked dependencies cached and a patched Python 3.11 or newer, run the following commands. The output directory must be new. The script rebuilds the packages from the tracked source archive without registry access.
+
+```sh
+revision=$(git rev-parse HEAD)
+python3.11 -B scripts/release/prepare.py "$revision" "target/alpha/$revision"
+(cd "target/alpha/$revision" && shasum -a 256 -c SHA256SUMS)
+```
+
+3. Review the unsigned source archive, workspace SBOM, RELEASE.md and REVISION. Every revision needs a new bundle. The approved signer signs SHA256SUMS using the verilemma-release namespace. Independently verify the signature and the four filenames using verify.py before attaching any assets. A successful checksum comparison alone provides no proof of signer identity.
+4. Confirm all ten names immediately before publication. Use the approved publisher's local Cargo credential store. Keep tokens out of chat, Git, logs and shell arguments. Use only the permissions required for first publication and revoke the temporary token afterward.
+5. After approval, use the reviewed source archive in a fresh directory and the same staging function as the rehearsal. The following commands only stage the packages and run a final dry run. Run them from the extracted source root.
+
+```sh
+stage_dir=$(mktemp -d)
+python3.11 -B - "$stage_dir" <<'PY'
+from pathlib import Path
+import sys
+sys.path.insert(0, "scripts/release")
+from rehearse import stage
+stage(Path(sys.argv[1]))
+PY
+cd "$stage_dir"
+cargo publish --dry-run --registry crates-io --locked --workspace \
+  --exclude minimal-arithmetic --exclude verilemma-assist
+```
+
+6. Only after the final approval, the publisher can run that command without the dry-run flag. A multi-package upload can partially succeed. On interruption, inspect the registry versions and ownership for every package before retrying only missing packages in dependency order. Stop on any conflicting package identity.
+7. Confirm each owner, install the exact prerelease CLI and build a fresh consumer of the library using crates.io. Confirm the tag points to REVISION before publishing the GitHub prerelease. Do not mark the alpha as latest stable.
