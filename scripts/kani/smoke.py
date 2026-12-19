@@ -23,6 +23,7 @@ src.mkdir()
 for name in ("lib.rs", "verification.rs"):
     shutil.copyfile(Path("/input") / name, src / name)
 (root / "Cargo.toml").write_text("""
+[workspace]
 [package]
 name = "minimal-arithmetic"
 version = "0.0.0"
@@ -45,9 +46,14 @@ def command(case):
     if case not in CASES:
         raise ValueError("unknown fixture")
     return ["python3", "-c", STAGE + """
-import os
-os.execvp("cargo", ["cargo", "kani", "--default-unwind", "1",
-                     "--harness", "verification::" + sys.argv[1]])
+import subprocess
+args = ["cargo", "kani", "--default-unwind", "1", "--exact",
+        "--harness", "verification::" + sys.argv[1],
+        "-Z", "unstable-options", "--export-json", "result.json"]
+result = subprocess.run(args, stdout=sys.stderr)
+if Path("result.json").is_file():
+    sys.stdout.buffer.write(Path("result.json").read_bytes())
+sys.exit(result.returncode)
 """, case]
 
 
@@ -78,8 +84,8 @@ def main():
     for case in CASES:
         try:
             status = execute(image, command(case), output, case)
-            log = "\n".join((output / f"{case}.{stream}").read_text()
-                            for stream in ("stdout", "stderr"))
+            log = (output / f"{case}.stderr").read_text()
+            json.loads((output / f"{case}.stdout").read_bytes())
             print(log, flush=True)
             validate(case, status, log)
             summary[case] = "expected failure" if case == "negative_control" else "successful"

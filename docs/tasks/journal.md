@@ -199,3 +199,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/kani/provision.py TARGET DEST --cache target/archives` for both targets, native inventory comparison, `cargo verilemma doctor --expect-kani 0.68.0` and `sh scripts/check.sh`.
 - Result — Both installations matched the archive and binary digests. Native doctor and inventory passed, as did 54 Rust and nine Python tests.
 - Limits — Blocked on live Linux execution. Linux files were checked from macOS. Docker Desktop did not start.
+
+## VL-002c · 2026-12-19
+- Change — Added a separately invoked native arithmetic runner and enabled exact harness selection and Kani JSON exports in both runners.
+- Test — `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/native-first` and `sh scripts/check.sh`.
+- Result — Actual Kani 0.68.0 and CBMC 6.11.0 on macOS arm64 passed exact_sum (35 checks, one satisfied cover) and overflow (34 checks, one satisfied cover). The deliberate assertion failed with exit 1 and VL_EXPECTED_OVERFLOW_FAILURE.
+- Limits — Native results apply to this fixture with default unwind 1 on this platform. Linux sandbox validation is pending.
