@@ -47,6 +47,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-012b | Done | Replay a clean snapshot and compare the obligation set. |
 | VL-009e | Done | Expose the fixed Kani experiment through the CLI and propagate runner failures. |
 | VL-009d | Done | Wire check and gate to the trusted run. Test each documented exit code. |
+| VL-009f | Done | Exercise check and gate on a standalone Rust package with a real native Kani worker. |
 | VL-013a | Done | Export human and JSON reports with assumptions and bounded scope. Validate JSON. |
 | VL-013b | Open | Export SARIF and reject unsafe source locations. |
 

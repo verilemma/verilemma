@@ -1,0 +1,13 @@
+schema_version = 1
+
+[profiles.ci]
+require = ["COUNT-01"]
+
+[[properties]]
+id = "COUNT-01"
+package = "bounded-counter"
+item = "bounded_counter::advance"
+claim = "Advancing a byte counter never decreases its value"
+backend = "kani"
+entry = "proofs::monotone"
+bounds = { unwind = 1 }

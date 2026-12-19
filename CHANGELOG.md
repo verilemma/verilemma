@@ -4,6 +4,8 @@
 
 ### Added
 
+- Run the standalone bounded counter example with the native macOS worker and identify failed assertions in CLI diagnostics (VL-009f).
+
 - Execute and recheck reviewed obligations with `check` and `gate` using a pinned external worker (VL-009d).
 
 - Bind project-specific Kani reports to reviewed assertion and cover sites (VL-008c).

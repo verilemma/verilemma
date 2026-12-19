@@ -99,6 +99,10 @@ cargo verilemma report --store target/report-demo --run "$RUN" --format json
 
 A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.
 
+## Verify a standalone package
+
+The [bounded counter walkthrough](docs/engineering/check.md#live-standalone-counter-example) runs check and gate on macOS arm64 with a pinned native worker. It also demonstrates how changing the implementation invalidates stored evidence and produces a counterexample. Use only trusted source code.
+
 ## Kani experiment
 
 The [native reproduction](docs/engineering/kani.md#native-macos-arm64-reproduction) runs real Kani 0.68.0 and CBMC 6.11.0 on macOS arm64 for the trusted arithmetic fixture. Two bounded checks passed and an intentional overflow assertion failed. The [Rust decoder](crates/verilemma-kani/) also checks six captured reports, including a timeout and an impossible cover.

@@ -26,3 +26,15 @@ Check copies the input tree, verifies the reviewed harness files and runs each s
 The executable receives five positional arguments in order. They are the absolute snapshot directory, Cargo package name, exact harness entry, decimal unwind bound and target triple. Run the named harness once and write only its Kani 0.68.0 JSON export to stdout. Write diagnostics to stderr. Return the actual Kani exit status. The Unix coordinator imposes a 180-second per-process deadline and a 16 MiB combined output budget. Version 1 rejects explicit workspace and backend settings because it cannot enforce these overrides.
 
 The worker must enforce the compiler and solver inventory, invocation, build settings and isolation. A file digest identifies only the executable. Protect its dependencies, environment and configuration separately. Snapshot comparisons detect persistent edits. They do not confine processes. Use this local interface only with trusted projects and workers. Production merge authorization requires independent protected collection.
+
+## Live standalone counter example
+
+On macOS arm64, provision the [native tools](kani.md#native-macos-arm64-reproduction) under target/kani-host. From the repository root run the following command.
+
+```sh
+sh scripts/kani/test-project.sh
+```
+
+The [standalone package](../../examples/bounded-counter/) checks that advancing a byte counter never decreases it. Its cover requires the maximum input to be reachable. The script verifies the original package, changes saturating addition to wrapping addition in a temporary copy, rejects the stale digest and requires a new counterexample from both commands. Evidence stays under the printed target directory.
+
+The [reference worker](../../scripts/kani/project_worker.py) checks selected executable hashes and the tool inventory lock before running Cargo offline with a private build directory. It requires a trusted macOS arm64 installation, a standalone package with Cargo.lock and offline dependencies, and a trusted environment. It uses no sandbox. Cargo and Kani can execute project-controlled code. Never use this worker on untrusted submissions or for protected merge approval.

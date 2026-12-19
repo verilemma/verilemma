@@ -211,12 +211,17 @@ pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), F
     review.evaluate(&run).map_err(|reason| {
         // Kani exits 1 for both counterexamples and incomplete proofs.
         if let Rejection::Process(id, ProcessStatus::Exited(1)) = &reason
-            && run
-                .records
-                .iter()
-                .any(|r| r.finding.property_id == *id && r.finding.outcome == Outcome::Unknown)
+            && let Some(record) = run.records.iter().find(|r| r.finding.property_id == *id)
         {
-            return Failure::Inconclusive(id.clone());
+            return match record.finding.outcome {
+                Outcome::Counterexample => Failure::Blocked(format!(
+                    "{id}: counterexample in {} for {}",
+                    record.finding.entry,
+                    bindings[id].assertion.escape_default()
+                )),
+                Outcome::Unknown | Outcome::Unsupported => Failure::Inconclusive(id.clone()),
+                Outcome::Passed => Invalid(format!("{id}: inconsistent successful finding")),
+            };
         }
         classify(reason)
     })?;

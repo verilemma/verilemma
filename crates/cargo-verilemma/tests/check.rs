@@ -163,6 +163,10 @@ fn both_commands_block_a_counterexample() {
     .unwrap();
     let result = project.run(None, "failed", "counterexample");
     assert_eq!(result.status.code(), Some(2), "{result:?}");
+    assert!(
+        String::from_utf8_lossy(&result.stderr)
+            .contains("ADD-01: counterexample in verification::exact_sum")
+    );
     let id = String::from_utf8(result.stdout)
         .unwrap()
         .split_whitespace()

@@ -283,3 +283,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --locked -p cargo-verilemma --test check` and `sh scripts/check.sh`.
 - Result — 73 Rust and 13 Python tests passed. Simulated workers exercised success, counterexample, timeout, stale IDs, changed inputs, changed tools and altered records. Internal failure mapping was unit-tested.
 - Limits — Unix worker protocol v1 requires independently trusted execution and does not support workspace or backend overrides. Captured exports exercise the protocol without establishing fresh solver evidence.
+
+## VL-009f · 2026-12-19
+- Change — Added a standalone counter package, native macOS arm64 Kani worker, live mutation walkthrough and property-specific counterexample diagnostics.
+- Test — `sh scripts/kani/test-project.sh`, `cargo fmt --manifest-path examples/bounded-counter/Cargo.toml -- --check` and `sh scripts/check.sh`.
+- Result — Kani 0.68.0 and CBMC 6.11.0 verified COUNT-01 with its cover. Check and gate returned 0. Switching the disposable copy to wrapping addition caused stale evidence rejection with 4, then a counterexample with 2 from both commands. The workspace passed 73 Rust and 15 Python tests.
+- Limits — The live run used a trusted local macOS arm64 project without isolation. Linux worker integration and protected CI remain separate work.
