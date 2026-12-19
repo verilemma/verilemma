@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 TARGET = "aarch64-apple-darwin"
 CLAIMS = {
+    "session::transition": ("exact session transition", [
+        "exact capacity", "empty chunk", "closed input", "misordered", "offset overflow",
+    ]),
     "envelope::framing": ("P01-P04 framing", [
         "P01 full bounded body", "P02 short header", "P02 short body",
         "P03 payload and suffix", "P04 maximum length rejected",

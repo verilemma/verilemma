@@ -337,3 +337,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
 - Result — 207 passed, three unreachable library checks, six satisfied covers and zero failures. Repository checks passed.
 - Limits — Apple Silicon, unwind 10, at most nine bytes.
+
+## VL-016b · 2026-12-19
+- Change — Compared the reducer with a widened state oracle and added a negative control.
+- Test — `python3 -B tests/fixtures/ocip/verify.py session::transition`, `python3 -B tests/fixtures/ocip/reject_all.py` and `sh scripts/check.sh`.
+- Result — 96 checks passed and five covers were satisfied. The mutant failed the named assertion. Repository checks passed.
+- Limits — One transition from arbitrary state on Apple Silicon.

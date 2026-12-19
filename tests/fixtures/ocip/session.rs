@@ -138,3 +138,61 @@ fn independently_checks_every_counter_at_overflow_boundaries() {
         }
     }
 }
+
+#[cfg(kani)]
+#[kani::proof]
+#[kani::unwind(10)]
+fn transition() {
+    let phase = match kani::any::<u8>() {
+        0 => Phase::Active,
+        1 => Phase::InputEnded,
+        2 => Phase::Completed,
+        3 => Phase::Aborted,
+        _ => Phase::Failed,
+    };
+    let before = Session {
+        phase,
+        next_seq: kani::any(),
+        next_offset: kani::any(),
+        pending: kani::any(),
+    };
+    let (seq, offset, len, chunk_cap, pending_cap): (u64, u64, u64, u64, u64) = kani::any();
+    let next = u128::from(before.next_seq) + 1;
+    let end = u128::from(before.next_offset) + u128::from(len);
+    let total = u128::from(before.pending) + u128::from(len);
+    let max = u128::from(u64::MAX);
+    let ordered = seq == before.next_seq && offset == before.next_offset;
+    let valid = phase == Phase::Active
+        && ordered
+        && len <= chunk_cap
+        && next <= max
+        && end <= max
+        && total <= u128::from(pending_cap);
+    let mut after = before;
+    let accepted = after.accept(seq, offset, len, chunk_cap, pending_cap);
+    kani::cover!(
+        valid && len > 0 && total == u128::from(pending_cap),
+        "exact capacity"
+    );
+    kani::cover!(valid && len == 0, "empty chunk");
+    kani::cover!(ordered && phase != Phase::Active, "closed input");
+    kani::cover!(!ordered && phase == Phase::Active, "misordered");
+    kani::cover!(
+        ordered && phase == Phase::Active && end > max,
+        "offset overflow"
+    );
+    let expected = if valid {
+        Session {
+            phase,
+            next_seq: next as u64,
+            next_offset: end as u64,
+            pending: total as u64,
+        }
+    } else {
+        before
+    };
+    assert!(
+        accepted == valid && after == expected,
+        "exact session transition"
+    );
+}
