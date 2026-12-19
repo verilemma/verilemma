@@ -62,10 +62,13 @@ def rehearse(work, offline):
         raise ValueError("unexpected candidate set")
     selection = ["--workspace", "--locked", "--exclude", "minimal-arithmetic",
                  "--exclude", "verilemma-assist"]
-    # Verify offline archives together below to avoid Cargo's offline temporary index bug.
-    command = (["package", "--offline", "--no-verify"] if offline
-               else ["publish", "--dry-run", "--registry", "crates-io"])
-    subprocess.run(["cargo", *command, *selection], cwd=work, env=env, check=True)
+    if not offline:
+        subprocess.run(["cargo", "publish", "--dry-run", "--registry", "crates-io", *selection],
+                       cwd=work, env=env, check=True)
+    # Publish dry runs do not promise to retain archives. Always create our own
+    # offline package set for the separate content audit and rebuild below.
+    subprocess.run(["cargo", "package", "--offline", "--no-verify", *selection],
+                   cwd=work, env=env, check=True)
     packages = work / "target/package"
     dest = work / "unpacked"
     for name in sorted(candidates):

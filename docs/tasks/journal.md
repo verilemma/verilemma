@@ -505,3 +505,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh`.
 - Result — All ten archives rebuilt from their packaged sources. The packaged CLI planned ADD-01 and ADD-02. Repository checks passed.
 - Limits — Local registry DNS failed. Cargo offline temporary registry verification failed on a missing hash, so the independent build uses a temporary workspace with local patches. VL-024f records the separate hosted dry run.
+
+## VL-024f · 2026-12-20
+- Change — Separated the hosted Cargo dry run from archive generation for the independent rebuild.
+- Test — `python3 -B scripts/release/rehearse.py` on job 155951098671, then `python3 -B scripts/release/rehearse.py --offline` and `sh scripts/check.sh` locally.
+- Result — Cargo verified all ten candidates and skipped every upload. The subsequent archive lookup failed because publish did not leave the expected files. Explicit package generation and local checks passed after correction.
+- Limits — The full corrected hosted job still needs confirmation.
