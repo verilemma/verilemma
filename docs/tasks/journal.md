@@ -343,3 +343,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/fixtures/ocip/verify.py session::transition`, `python3 -B tests/fixtures/ocip/reject_all.py` and `sh scripts/check.sh`.
 - Result — 96 checks passed and five covers were satisfied. The mutant failed the named assertion. Repository checks passed.
 - Limits — One transition from arbitrary state on Apple Silicon.
+
+## VL-017a · 2026-12-19
+- Change — Added isolated mutation trials for framing, counters, limits, phase and positive progress.
+- Test — `python3 -B scripts/mutate-ocip.py` and `sh scripts/check.sh`.
+- Result — The baseline passed and all 13 mutants failed their assigned test. Repository checks passed.
+- Limits — Curated native mutations only.

@@ -32,3 +32,5 @@ Run `python3 -B tests/fixtures/ocip/verify.py envelope::framing` on Apple Silico
 The runner writes raw JSON under target and prints a summary for review against evidence/. Timestamps affect raw digests. Library-internal unreachable checks are counted separately. The named claim must succeed and each named cover must be satisfied. These local research runs do not enter the production gate.
 
 Run `python3 -B tests/fixtures/ocip/verify.py session::transition` to compare one arbitrary transition with u128 arithmetic across all five phases. Run `python3 -B tests/fixtures/ocip/reject_all.py` for the negative control. It requires the specific transition assertion to fail.
+
+Run `python3 -B scripts/mutate-ocip.py` for a clean baseline followed by 13 separately compiled defects. CASES maps each edit to a property and exact rejecting test. Compilation errors and missing tests do not count as detections.

@@ -66,7 +66,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-015b | Done | Test valid, rejected, terminal and overflowing session transitions. |
 | VL-016a | Done | Collect P01–P04 evidence including incomplete and maximum-length cases. |
 | VL-016b | Done | Collect P05, P06, P08 and positive transition evidence. Reject an always-failing reducer. |
-| VL-017a | Open | Detect at least ten seeded defects and identify the rejecting obligation for each. |
+| VL-017a | Done | Detect at least ten seeded defects and identify the rejecting obligation for each. |
 | VL-017b | Open | Run ten minutes of fuzz smoke tests and replay saved regressions. |
 | VL-017c | Open | Compare incremental and one-shot decoding for every bounded split position (P07). |
 | VL-017d | Open | Model strict release authorization and reject premature output (P09). |
