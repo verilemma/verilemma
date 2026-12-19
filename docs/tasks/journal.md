@@ -229,3 +229,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Ran ISOLATION_PROBE with the worker flags via `docker run --rm --platform linux/amd64` and `sh scripts/check.sh`.
 - Result — UID and GID were 10001, capability sets were empty, input writes failed, scratch writes succeeded and only loopback was up. IPv4 and IPv6 route checks passed. 60 Rust and 11 Python tests passed.
 - Limits — Docker Desktop on Apple Silicon ran the Linux image. This checks the trusted fixture only.
+
+## VL-018b · 2026-12-19
+- Change — Require zero additional swap and exactly 1 GiB of scratch alongside the CPU, memory and process limits.
+- Test — Ran RESOURCE_PROBE with the worker flags via `docker run --rm --platform linux/amd64` and `sh scripts/check.sh`.
+- Result — The live kernel reported two CPUs of quota, 4 GiB of memory, zero swap, 256 processes and 1 GiB scratch. The unit suite distinguished OOMKilled, exit 137 and subprocess timeout.
+- Limits — The probe read enforced limits. No live out-of-memory kill was induced.

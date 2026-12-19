@@ -121,6 +121,7 @@ def isolation_check(image, output):
 
 
 RESOURCE_PROBE = r"""
+import os
 from pathlib import Path
 
 cg = Path("/sys/fs/cgroup")
@@ -132,9 +133,14 @@ if period <= 0 or quota != 2 * period:
     raise SystemExit("CPU quota mismatch")
 if int(limit("memory.max")) != 4 * 1024**3:
     raise SystemExit("memory limit mismatch")
+if int(limit("memory.swap.max")) != 0:
+    raise SystemExit("swap limit mismatch")
+scratch = os.statvfs("/tmp")
+if scratch.f_blocks * scratch.f_frsize != 1024**3:
+    raise SystemExit("scratch capacity mismatch")
 if int(limit("pids.max")) != 256:
     raise SystemExit("process limit mismatch")
-print("cgroup v2: 2 CPUs, 4 GiB, 256 processes")
+print("cgroup v2: 2 CPUs, 4 GiB, no swap, 256 processes, 1 GiB scratch")
 """
 
 
