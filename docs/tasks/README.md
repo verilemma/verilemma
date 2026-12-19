@@ -8,7 +8,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | --- | --- | --- |
 | VL-001a | Done | Establish English knowledge base and validate task records locally. |
 | VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
-| VL-001c | Open | Record maintainer approval and ownership rules for policy and tool changes. |
+| VL-001c | Blocked | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-001d | Done | Provide a Rust library entry point and demonstrate project-independent planning without the CLI. |
 | VL-001e | Done | Replace the standalone development plan with English README milestones and audit documentation and comments. |
 | VL-001f | Done | Publish the brand assets, theme-aware README logo and repository preview artwork. |

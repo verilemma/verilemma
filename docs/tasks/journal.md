@@ -415,3 +415,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `python3.11 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
 - Result — Two identical inventories with 74 components, 62 registry checksums and 12 missing workspace licenses. Registry lookups for both entry points returned 404. Repository checks passed.
 - Limits — Blocked on a maintainer license decision, ownership and distribution review. No namespace reserved.
+
+## VL-001c · 2026-12-19
+- Change — Separated proposed verification, infrastructure and release responsibilities and review evidence.
+- Test — `rg -n 'approval|owner' docs/engineering/release.md` and `sh scripts/check.sh`.
+- Result — Reviewed ownership coverage and passed repository checks.
+- Limits — Named reviewers and maintainer approval are outstanding. No repository settings changed.
