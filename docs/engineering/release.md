@@ -17,3 +17,9 @@ On 2026-12-19 the inventory contained 62 registry packages with declared license
 | Crate publishing and release signing | Named release owner and independent reviewer | Approved revision, supported targets, SBOM, signed checksums and verification record |
 
 Record the approving identities, reviewed revision, scope, date and review links in the journal. Reopen review when a protected input changes. Neither a green job nor a generated suggestion establishes ownership. No reviewers have been assigned and these proposed rules are not enforced by repository settings.
+
+## Alpha review on 2026-12-19
+
+The [clean installation](ci.md#clean-source-installation) and negative controls passed. Outstanding items include a supported platform policy, a confirmed security reporting channel, the license and ownership decisions above, release-specific SBOM review, a trusted signing identity, signed distribution files and explicit maintainer approval. No alpha release is authorized.
+
+For a trusted read-only staging directory run `python3 scripts/release/verify.py DIRECTORY ALLOWED_SIGNERS IDENTITY ARTIFACT...`. Supply an independently reviewed OpenSSH allowed-signers file, signer identity and the complete expected filenames including version and platform. The verifier requires a detached SSH signature over SHA256SUMS with namespace verilemma-release and checks the sorted two-space SHA-256 list against those names. Only the named files are checked. The test uses a temporary fixture key with no release authority.

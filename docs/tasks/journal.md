@@ -427,3 +427,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B scripts/kani/provision.py aarch64-apple-darwin target/kani-host`, `sh scripts/test-install.sh` and `sh scripts/check.sh`.
 - Result — Job 155915800103 passed all three examples including negative controls. Repository checks passed.
 - Limits — Source checkout installation on Apple Silicon only.
+
+## VL-024c · 2026-12-19
+- Change — Added OpenSSH checksum validation and documented outstanding alpha criteria.
+- Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Ephemeral signature accepted. Wrong signer, traversal, modified artifact and rewritten manifest rejected. All repository checks passed.
+- Limits — Blocked on explicit approval, release identity, real signed artifacts and remaining readiness decisions. No tag or publication.
