@@ -439,3 +439,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `RUSTUP_HOME="$PWD/target/research/rustup" sh tests/research/extract.sh` and `sh scripts/check.sh`.
 - Result — Produced both artifacts with the recorded digests and passed repository checks.
 - Limits — Apple Silicon, default Rust sysroot, extraction only.
+
+## VL-003b · 2026-12-19
+- Change — Added the Fin 256 to Fin 65536 theorem and recorded Lean dependencies.
+- Test — `target/research/lean-4.37.1-darwin_aarch64/bin/lean -o target/ByteSum.olean tests/research/ByteSum.lean` and `sh scripts/check.sh`.
+- Result — Lean built exactSum with propext, Classical.choice and Quot.sound. Repository checks passed.
+- Limits — Independent model, no Hax refinement proof.

@@ -13,3 +13,7 @@ Install Rust nightly-2026-11-25 with Cargo and the normal Apple Silicon sysroot.
 | [Aeneas](https://github.com/pereq-dev/aeneas/releases/download/build-cfd79c8/aeneas-macos-aarch64.tar.gz) | aeneas | `e149e8095ef28d9cf9b5be30d37673302ab11bbe69c772fd9f9d350b16440e40` |
 
 Run `sh tests/research/extract.sh`. The script uses local paths in a disposable copy of the pinned configuration and prints its directory. The default sysroot limits standard library MIR availability. The fixture only uses primitive casts and addition. The LLBC SHA-256 was `a9b416c10bca9079794060af106490eaf952505fa8b88f6cda97e338cf57c7aa`. The generated Funs.lean SHA-256 was `8ba5363a4126f54f1fd49bee8644c21d389558986bc9a993b4513952259a725f`. The generated project targets Lean 4.36.0. Extraction makes no claim about Lean elaboration.
+
+## Standalone Lean model
+
+Unpack [Lean 4.37.1](https://github.com/leanprover/lean4/releases/download/v4.37.1/lean-4.37.1-darwin_aarch64.tar.zst) under target/research after checking SHA-256 `0df6123af7fc756bd9f5688afebf700f1bf6412d997e581b27e341afb45c8a75`. Run `target/research/lean-4.37.1-darwin_aarch64/bin/lean -o target/ByteSum.olean tests/research/ByteSum.lean`. The model imports Init and checks that addition modulo 65536 is exact for two values below 256. Lean reported propext, Classical.choice and Quot.sound. This independent theorem uses a different toolchain from the generated Hax project and does not establish correctness of the translation.
