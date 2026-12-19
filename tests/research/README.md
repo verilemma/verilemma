@@ -35,3 +35,7 @@ At v0.16.0 the [Creusot](https://github.com/creusot-rs/creusot/blob/v0.16.0/creu
 Keep these tools external for this experiment. No Creusot crate, Why3 binary or solver is bundled. Before distributing any component, review its exact license, notices, source availability, modifications and linking arrangements with the release owner. Review prover terms separately.
 
 `why3.py` exercises synthetic normalized records only. Supply a separate expected goal inventory. Every goal requires exactly one current Valid result. Missing, stale, repeated, unknown or extra results prevent completion. No raw session parser or live proof is implied.
+
+## Charon inventory
+
+Run `python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"`. The reviewed export uses Charon 0.1.333 (49d0b6ba812f1186843ac7a53be5ee30bf7d2d5d) and the Aeneas preset. The reader verifies the complete output digest inventory, then checks the sparse function table for the single error-free local function byte_claim::sum with a structured body at index 20. This fixture-specific index is not stable across crates or extractor versions.

@@ -475,3 +475,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B -m unittest discover -s tests/research` and `sh scripts/check.sh`.
 - Result — Complete synthetic set accepted. Partial, duplicate, unknown, stale and failed sets rejected. Repository checks passed.
 - Limits — No live solver integration, redistribution or legal determination.
+
+## VL-027a · 2026-12-19
+- Change — Checked the complete output digests and validated the local structured function entry.
+- Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
+- Result — Fresh export yielded byte_claim::sum. Eight changed or incomplete cases rejected. Repository checks passed.
+- Limits — Pinned fixture and Charon version only.
