@@ -4,6 +4,8 @@
 
 ### Added
 
+- Export bounded findings and validated source locations with `report --format sarif` (VL-013b).
+
 - Bind Linux workspace checks to a Docker image digest and retain both profile runs in the smoke workflow (VL-018c).
 
 - Run reviewed Cargo workspace members with named features or all features through check and gate (VL-006c).

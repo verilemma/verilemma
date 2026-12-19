@@ -1,3 +1,4 @@
+mod sarif;
 use std::path::Path;
 use verilemma_evidence::{Hash, Run, Store};
 
@@ -5,6 +6,7 @@ use verilemma_evidence::{Hash, Run, Store};
 pub enum Format {
     Text,
     Json,
+    Sarif,
 }
 
 #[derive(serde::Serialize)]
@@ -16,10 +18,12 @@ struct Report<'a> {
 }
 
 pub fn show(root: &Path, id: Hash, format: Format) -> Result<(), String> {
-    let run = Store::existing(root)
-        .and_then(|store| store.load(id))
+    let store = Store::existing(root).map_err(|e| e.to_string())?;
+    let run = store
+        .load(id)
         .map_err(|e| format!("cannot read evidence {id}: {e}"))?;
     match format {
+        Format::Sarif => println!("{}", sarif::render(&store, id, &run)?),
         Format::Json => {
             let report = Report {
                 schema_version: 1,

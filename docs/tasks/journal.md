@@ -301,3 +301,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Ran the commands from `linux_worker.docker_args` with `docker run --rm --platform linux/amd64` for both members, repeated demo-limits with all features and no features, then ran `sh scripts/kani/test-workspace.sh target/kani-docker-local` and `sh scripts/check.sh`.
 - Result — Both members passed and satisfied their covers with proofs enabled. All features passed and missing proofs exited 1. Replaying the exports accepted both obligations and rejected an altered image ID. 75 Rust and 20 Python tests passed.
 - Limits — Docker Desktop ran individual commands. The CLI launch returned 4 on Python socket denial. The full Linux workflow and stored CI artifact await independent confirmation under VL-004b.
+
+## VL-013b · 2026-12-19
+- Change — Added SARIF 2.1.0 export, bounded scope metadata and validated Kani locations with no source file reads.
+- Test — `sh scripts/check.sh` and `target/debug/cargo-verilemma report --format sarif --store target/counter.z3RwO8at/store --run "$(awk '/^run /{print $2}' target/counter.z3RwO8at/fail)"`. Validated the pass and fail exports against the SchemaStore SARIF 2.1.0 schema with Ajv 6.12.6.
+- Result — Both reports validated. The counterexample pointed to src/proofs.rs line 7. Unsafe locations failed without partial output. 77 Rust and 20 Python tests passed.
+- Limits — Location extraction supports pinned Kani exports and portable relative Rust paths. Rendering does not evaluate policy.

@@ -89,6 +89,8 @@ The digest covers the selected tree, including untracked files and lockfiles, th
 
 ## Inspect an example report
 
+See [SARIF diagnostics](docs/engineering/evidence.md#sarif-diagnostics) for editor and CI integration.
+
 This creates an explicitly synthetic counterexample for the report reader. No verifier is involved.
 
 ```sh

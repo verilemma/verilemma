@@ -39,3 +39,9 @@ Use `verilemma::Replay::run` with an independently trusted baseline digest, an e
 The library copies the same entries it fingerprints and checks the copy. It reviews the stored baseline before calling the collector. The collector receives the temporary path and fresh ID and returns a new stored run digest. Mount the copy read-only and send build products to separate scratch space. The library checks the tree again, rejects newly created reserved entries, rechecks tool identities and evaluates the new run against the same obligations. Record order may differ.
 
 The collector controls actual execution. Before-and-after checks cannot detect transient edits or authenticate a collector. The [integration tests](../../crates/verilemma/tests/replay.rs) use synthetic observations. A successful replay alone cannot authorize a merge.
+
+## SARIF diagnostics
+
+Use `cargo verilemma report --store "$STORE" --run "$RUN_DIGEST" --format sarif > results.sarif`. The output follows [SARIF 2.1.0](https://json.schemastore.org/sarif-2.1.0.json). The run contains the evidence digest, ID, profile and policyEvaluated=false. Each observation includes the recorded domain, unwind bound, coverage and assumptions. Counterexamples are errors. Interrupted or incomplete checks require review. Clean bounded successes have kind pass and level none.
+
+For supported Kani exports the renderer points to a failed harness assertion or the harness declaration. It accepts only relative .rs paths with ASCII letters, digits, underscores, dots and hyphens in nonempty segments. Trailing dots, traversal and URI escapes are rejected. It never opens a source path from a report. Interrupted runs and unstructured logs omit locations. Malformed structured reports or unsafe locations abort the entire export before any output.

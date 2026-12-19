@@ -51,7 +51,7 @@ Each row is one deliverable. IDs retain the parent number from RFC §11. Work wi
 | VL-009d | Done | Wire check and gate to the trusted run. Test each documented exit code. |
 | VL-009f | Done | Exercise check and gate on a standalone Rust package with a real native Kani worker. |
 | VL-013a | Done | Export human and JSON reports with assumptions and bounded scope. Validate JSON. |
-| VL-013b | Open | Export SARIF and reject unsafe source locations. |
+| VL-013b | Done | Export SARIF and reject unsafe source locations. |
 
 ## OCIP test suite only
 

@@ -323,3 +323,32 @@ impl Export {
 
 mod collect;
 pub use collect::collect;
+
+impl Export {
+    /// Return a diagnostic location without opening any paths from the export.
+    /// Prefer a failed harness assertion over the harness declaration.
+    pub fn diagnostic_site(&self, entry: &str) -> Result<(&str, u32), String> {
+        let h = &self.harness_metadata[0];
+        if h.pretty_name != entry {
+            return Err("diagnostic harness mismatch".into());
+        }
+        let source = &h.source;
+        for check in &self.verification_results.results[0].checks {
+            if check.function == entry && check.category == "assertion" && check.status == "Failure"
+            {
+                let line = check
+                    .location
+                    .line
+                    .parse::<u32>()
+                    .map_err(|e| e.to_string())?;
+                if check.location.file != source.file
+                    || !(source.start_line..=source.end_line).contains(&line)
+                {
+                    return Err("failed assertion outside harness".into());
+                }
+                return Ok((&source.file, line));
+            }
+        }
+        Ok((&source.file, source.start_line))
+    }
+}

@@ -95,3 +95,78 @@ fn rejects_corrupt_or_missing_objects_without_partial_output() {
         assert!(out.stdout.is_empty());
     }
 }
+
+#[test]
+fn sarif_preserves_scope_and_excludes_raw_logs() {
+    let root = tempfile::tempdir().unwrap();
+    let (id, mut run) = fixture(root.path());
+    let out = show(root.path(), &id.to_string(), "sarif");
+    assert!(out.status.success());
+    assert!(!String::from_utf8_lossy(&out.stdout).contains("private raw output"));
+    let doc: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(doc["version"], "2.1.0");
+    let report = &doc["runs"][0];
+    assert_eq!(report["properties"]["policyEvaluated"], false);
+    assert_eq!(report["properties"]["evidenceSha256"], id.to_string());
+    let result = &report["results"][0];
+    assert_eq!(result["level"], "error");
+    assert_eq!(result["properties"]["assumptions"][0], "nonempty");
+    assert!(result.get("locations").is_none());
+
+    let store = Store::existing(root.path()).unwrap();
+    run.records[0].status = ProcessStatus::TimedOut;
+    run.records[0].stdout = store.put(b"{truncated").unwrap();
+    let out = show(root.path(), &store.save(&run).unwrap().to_string(), "sarif");
+    let doc: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(doc["runs"][0]["results"][0]["kind"], "review");
+}
+
+#[test]
+fn sarif_checks_each_export_before_printing_anything() {
+    let root = tempfile::tempdir().unwrap();
+    let (_, mut run) = fixture(root.path());
+    let store = Store::existing(root.path()).unwrap();
+    let mut export: serde_json::Value = serde_json::from_slice(include_bytes!(
+        "../../../tests/fixtures/kani/0.68.0/negative_control.stdout"
+    ))
+    .unwrap();
+    let mut r = run.records[0].clone();
+    r.finding.entry = "verification::negative_control".into();
+    r.finding.property_id = "P2".into();
+    r.stdout = store.put(&serde_json::to_vec(&export).unwrap()).unwrap();
+    run.records.push(r);
+    let render = |run: &Run| show(root.path(), &store.save(run).unwrap().to_string(), "sarif");
+    let out = render(&run);
+    assert!(out.status.success(), "{out:?}");
+    let doc: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    let location = &doc["runs"][0]["results"][1]["locations"][0]["physicalLocation"];
+    assert_eq!(location["region"]["startLine"], 24);
+    assert_eq!(location["artifactLocation"]["uri"], "src/verification.rs");
+    for bad in [
+        "../x.rs",
+        "/tmp/x.rs",
+        "file:///tmp/x.rs",
+        "a//b.rs",
+        "a/./b.rs",
+        "a/%2e%2e/b.rs",
+        "C:\\x.rs",
+        "a?b.rs",
+        "a#b.rs",
+        "a\nb.rs",
+    ] {
+        export["harness_metadata"][0]["source"]["file"] = bad.into();
+        for c in export["verification_results"]["results"][0]["checks"]
+            .as_array_mut()
+            .unwrap()
+        {
+            if c["status"] == "Failure" {
+                c["location"]["file"] = bad.into();
+            }
+        }
+        run.records[1].stdout = store.put(&serde_json::to_vec(&export).unwrap()).unwrap();
+        let out = render(&run);
+        assert_eq!(out.status.code(), Some(4), "{bad}");
+        assert!(out.stdout.is_empty());
+        assert!(String::from_utf8_lossy(&out.stderr).contains("unsafe SARIF"));
+    }
+}
