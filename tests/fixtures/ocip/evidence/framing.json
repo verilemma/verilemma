@@ -1,0 +1,29 @@
+{
+  "harness": "envelope::framing",
+  "unwind": 10,
+  "target": "aarch64-apple-darwin",
+  "kani": "0.68.0",
+  "module_sha256": "33dafbcd63be162e93c62cb449a90bbcd300961c7968a77bbb61d69c2a6b2b41",
+  "raw_sha256": "036e80a9e75c44ce12caaccd14b531cc9f41384c33904fed1b23531639d8afc1",
+  "assertion": "P01-P04 framing",
+  "satisfied": [
+    "P01 full bounded body",
+    "P02 short body",
+    "P02 short header",
+    "P03 payload and suffix",
+    "P04 maximum length incomplete",
+    "P04 maximum length rejected"
+  ],
+  "counts": {
+    "total_properties": 216,
+    "passed": 207,
+    "failed": 0,
+    "unreachable": 3,
+    "undetermined": 0,
+    "solver_error": 0,
+    "satisfied": 6,
+    "unsatisfiable": 0,
+    "covered": 0,
+    "uncovered": 0
+  }
+}

@@ -64,7 +64,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-014b | Done | Document fixture expectations, including valid transition acceptance, exact counters and pending cap. |
 | VL-015a | Done | Compare envelope parsing with an independent decoder at length and flag boundaries. |
 | VL-015b | Done | Test valid, rejected, terminal and overflowing session transitions. |
-| VL-016a | Open | Collect P01–P04 evidence including incomplete and maximum-length cases. |
+| VL-016a | Done | Collect P01–P04 evidence including incomplete and maximum-length cases. |
 | VL-016b | Open | Collect P05, P06, P08 and positive transition evidence. Reject an always-failing reducer. |
 | VL-017a | Open | Detect at least ten seeded defects and identify the rejecting obligation for each. |
 | VL-017b | Open | Run ten minutes of fuzz smoke tests and replay saved regressions. |

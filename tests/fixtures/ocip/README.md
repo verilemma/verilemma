@@ -24,3 +24,9 @@ Fixture counters start at zero. Zero-length chunks are allowed and consume one s
 Run `sh scripts/test-ocip.sh` from the repository root. The script checks formatting, compiles a standalone Rust test binary and runs the cases. The framing comparison covers all 256 flag values, ten declared lengths, six caps and nine input prefixes, for 138,240 combinations.
 
 Session tests check progression across an empty chunk, duplicates and gaps, each terminal phase and both limits. A separate widened arithmetic calculation checks acceptance and state preservation for 256 counter and length combinations near zero and the u64 maximum.
+
+## Bounded observations
+
+Run `python3 -B tests/fixtures/ocip/verify.py envelope::framing` on Apple Silicon with the pinned host tools in `target/kani-host`. Inputs range from zero through nine bytes with arbitrary flags, lengths and u32 caps. The reference uses widened arithmetic. The maximum length cases check header decisions without allocating a maximum body.
+
+The runner writes raw JSON under target and prints a summary for review against evidence/. Timestamps affect raw digests. Library-internal unreachable checks are counted separately. The named claim must succeed and each named cover must be satisfied. These local research runs do not enter the production gate.

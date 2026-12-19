@@ -331,3 +331,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Reviewed GitHub Actions jobs 155908611243 and 155908611117, including their logs and artifact metadata and `sh scripts/check.sh`.
 - Result — The workspace passed and the Linux sandbox ran both profiles, the positive harnesses and the negative control successfully.
 - Limits — GitHub supplied the archive digests. No protected release decision was made.
+
+## VL-016a · 2026-12-19
+- Change — Added standalone framing harness and summary runner.
+- Test — `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
+- Result — 207 passed, three unreachable library checks, six satisfied covers and zero failures. Repository checks passed.
+- Limits — Apple Silicon, unwind 10, at most nine bytes.
