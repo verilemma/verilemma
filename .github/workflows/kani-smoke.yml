@@ -1,0 +1,29 @@
+name: Kani sandbox smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev, main]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          persist-credentials: false
+      - name: Test smoke runner
+        run: python3 -B -m unittest discover -s scripts/kani
+      - name: Probe isolation and verify arithmetic
+        run: python3 -B scripts/kani/smoke.py --output target/kani-smoke
+      - name: Retain diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kani-smoke
+          path: target/kani-smoke/
+          if-no-files-found: warn
+          retention-days: 14

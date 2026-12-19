@@ -80,3 +80,7 @@ cargo verilemma report --store target/report-demo --run "$RUN" --format json
 ```
 
 A successful report command means the referenced files passed integrity checks and could be rendered. The recorded outcome can still be a failure.
+
+## Kani sandbox experiment
+
+The [Linux smoke workflow](.github/workflows/kani-smoke.yml) exercises a Docker worker, two arithmetic harnesses and an intentionally false assertion. See the [runbook](docs/engineering/kani.md) for local execution and artifact review. This experiment runs separately from the CLI and does not authorize merges.

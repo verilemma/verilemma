@@ -169,3 +169,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 Rust and six Python tests passed. cargo kani --version failed locally and the offline registry lacks kani-verifier 0.68.0.
 - Limits — Blocked pending the real Linux image build, captured compiler and CBMC digests and review.
+
+## VL-002c · 2026-12-19
+- Change — Added a push-triggered Linux smoke experiment with isolated harnesses, outcome checks and retained diagnostics.
+- Test — `sh scripts/check.sh`
+- Result — 48 Rust and nine Python tests passed. The staged native arithmetic test passed. The live smoke command stopped at Docker connection.
+- Limits — Blocked pending actual Kani runs. The synthetic parser tests establish no proof result.

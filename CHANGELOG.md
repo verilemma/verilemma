@@ -4,6 +4,8 @@
 
 ### Added
 
+- Add an experimental Linux Kani smoke workflow with sandbox probes and a negative control. Live validation is pending.
+
 - Inspect stored observations, bounds and assumptions with `report --format text` or `report --format json` (VL-013a).
 
 - Fingerprint local sources and planning settings with `cargo verilemma fingerprint` (VL-010a).
