@@ -1,0 +1,61 @@
+"""Reviewed input set for the dependency-free arithmetic experiment."""
+from hashlib import sha256
+from pathlib import Path
+
+from worker import ROOT
+
+# Re-review both manifests and the only permitted cfg(kani) module together.
+MANIFESTS = {
+    "Cargo.toml": "f7219e339e15688c8099031e2108faba777a0abff7169c26a23a10ffb3a3957a",
+    "examples/minimal-arithmetic/Cargo.toml": "6794dd317d9912b63acbe3df758e38699bde252cd49bb4ee188833080d1a1b03",
+}
+SOURCES = {
+    "lib.rs": "41cd9254d04976d89247cddc226f8e3d0489804b7bcff4f2a2bd8642cbf130b5",
+    "verification.rs": "572f11e6e2dc448c7eb2cd6a3097a9fbac0a08aa30bd0c5471bab1a2ddf54374",
+}
+MANIFEST = """[workspace]
+[package]
+name = "minimal-arithmetic"
+version = "0.1.0-dev"
+edition = "2024"
+publish = false
+
+[lints.rust]
+unsafe_code = "forbid"
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+"""
+
+
+def check_configuration(root=ROOT):
+    package = root / "examples/minimal-arithmetic"
+    for path in (root, root / "examples", package):
+        for name in (".cargo/config", ".cargo/config.toml"):
+            if (path / name).exists():
+                raise ValueError(f"unreviewed Cargo configuration: {path / name}")
+    if (package / "build.rs").exists():
+        raise ValueError("unreviewed build script")
+    for name, expected in MANIFESTS.items():
+        path = root / name
+        if path.resolve() != path or sha256(path.read_bytes()).hexdigest() != expected:
+            raise ValueError(f"unreviewed manifest: {name}")
+
+
+# Check the actual bytes written in the worker before any control is appended.
+STAGING = f"expected = {SOURCES!r}\nmanifest = {MANIFEST!r}\n" + r'''
+from hashlib import sha256
+from pathlib import Path
+import sys
+
+root = Path.cwd()
+src = root / "src"
+src.mkdir()
+for name, digest in expected.items():
+    path = Path("/input") / name
+    if path.resolve() != path or not path.is_file():
+        raise SystemExit(f"invalid fixture: {name}")
+    data = path.read_bytes()
+    if sha256(data).hexdigest() != digest:
+        raise SystemExit(f"unreviewed fixture: {name}")
+    (src / name).write_bytes(data)
+(root / "Cargo.toml").write_text(manifest)
+'''

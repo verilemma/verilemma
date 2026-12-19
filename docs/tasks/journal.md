@@ -247,3 +247,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `gh run list --repo verilemma/verilemma --branch dev --limit 4`, `curl -sS 'https://api.github.com/repos/verilemma/verilemma/actions/runs?branch=dev'` and `sh scripts/check.sh`.
 - Result — The Actions API returned 404 for dev and the GitHub CLI lacked authentication. Local checks passed.
 - Limits — Blocked until the Linux job conclusion and artifacts can be inspected. Local checks cannot establish remote CI success.
+
+## VL-006b · 2026-12-19
+- Change — Pin the reviewed workspace, package and source bytes for the arithmetic worker. Align scratch package metadata and lints and reject local Cargo overrides and implicit build scripts.
+- Test — `python3 -B scripts/kani/native.py --toolchain target/kani-host --output target/kani-006b` and `sh scripts/check.sh`.
+- Result — Both positive harnesses passed and the negative control failed as expected. Tests rejected conditional substitutions in both files, manifest edits, a build script and Cargo configuration.
+- Limits — Strict allowlist for the dependency-free arithmetic runner only. External build environments and general Cargo feature equivalence remain outside this check.

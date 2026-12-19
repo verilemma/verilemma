@@ -6,6 +6,7 @@ import re
 import subprocess
 
 from baseline import prepare
+from fixture import STAGING, check_configuration
 from worker import execute, ROOT
 from provision import LINUX
 
@@ -14,24 +15,7 @@ MARKER = "VL_EXPECTED_OVERFLOW_FAILURE"
 
 # Build a dependency-free fixture in private scratch space. Keep the two
 # positive harnesses byte-identical to their reviewed source.
-STAGE = r'''
-from pathlib import Path
-import shutil, sys
-
-root = Path.cwd()
-src = root / "src"
-src.mkdir()
-for name in ("lib.rs", "verification.rs"):
-    shutil.copyfile(Path("/input") / name, src / name)
-(root / "Cargo.toml").write_text("""
-[workspace]
-[package]
-name = "minimal-arithmetic"
-version = "0.0.0"
-edition = "2024"
-[lints.rust]
-unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
-""")
+STAGE = STAGING + r'''
 if sys.argv[1] == "negative_control":
     with (src / "verification.rs").open("a") as f:
         f.write("""
@@ -44,6 +28,7 @@ fn negative_control() {
 
 
 def command(case, extra_source="", extra_args=()):
+    check_configuration()
     if case not in CASES and not extra_source:
         raise ValueError("unknown fixture")
     return ["python3", "-c", STAGE + """

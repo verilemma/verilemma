@@ -52,3 +52,9 @@ The helper validates the tool inventory before running only the known fixture. K
 ## Parsing frozen observations
 
 The [Rust decoder](../../crates/verilemma-kani/) accepts schema 1.0 single-harness exports from Kani 0.68.0. It checks tool identities, summary counts, harness references and the supported check categories before any interpretation. Failure and timeout observations can decode successfully. See the [six live captures](../../tests/fixtures/kani/) for regression inputs. Unsupported formats fail closed.
+
+## Configuration review
+
+The [fixture policy](../../scripts/kani/fixture.py) pins both Cargo manifests and both source files for this dependency-free example. The scratch manifest resolves the inherited package version, edition, publish setting and lints. Its standalone workspace excludes other members. The only reviewed Kani conditional loads the verification module. Any source edit requires re-review, including changes under cfg(kani). The worker checks the bytes it will write before appending any test control. Local Cargo configuration files and an implicit build script are rejected.
+
+These pins assume trusted runner code. They cover this fixture only and do not compare arbitrary Cargo dependency graphs, external Cargo configuration or compiler flags. Never refresh the hashes automatically.
