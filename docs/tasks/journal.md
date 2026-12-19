@@ -277,3 +277,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `cargo test --offline -p verilemma-kani` and `sh scripts/check.sh`.
 - Result — The captured exact_sum export matched. Invalid locations, absent bindings and target substitution failed. A timed-out invocation could not reuse successful output.
 - Limits — One reviewed cover per property. The coordinator remains responsible for enforcing the invocation and retaining the streams.
+
+## VL-009d · 2026-12-19
+- Change — Added check and gate with a pinned external worker, fresh coordinator IDs, snapshot checks, stored streams, raw export revalidation and policy review.
+- Test — `cargo test --locked -p cargo-verilemma --test check` and `sh scripts/check.sh`.
+- Result — 73 Rust and 13 Python tests passed. Simulated workers exercised success, counterexample, timeout, stale IDs, changed inputs, changed tools and altered records. Internal failure mapping was unit-tested.
+- Limits — Unix worker protocol v1 requires independently trusted execution and does not support workspace or backend overrides. Captured exports exercise the protocol without establishing fresh solver evidence.

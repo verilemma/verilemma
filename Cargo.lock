@@ -76,11 +76,14 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+ "thiserror",
  "verilemma-backend",
  "verilemma-config",
  "verilemma-core",
  "verilemma-evidence",
  "verilemma-executor",
+ "verilemma-kani",
+ "verilemma-policy",
  "verilemma-workspace",
 ]
 

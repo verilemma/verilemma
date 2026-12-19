@@ -8,6 +8,9 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
+verilemma-policy = { path = "../verilemma-policy" }
+verilemma-kani = { path = "../verilemma-kani" }
+thiserror.workspace = true
 clap.workspace = true
 verilemma-config.workspace = true
 verilemma-core.workspace = true

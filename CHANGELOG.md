@@ -4,6 +4,8 @@
 
 ### Added
 
+- Execute and recheck reviewed obligations with `check` and `gate` using a pinned external worker (VL-009d).
+
 - Bind project-specific Kani reports to reviewed assertion and cover sites (VL-008c).
 
 - Replay a stored baseline through a caller-supplied collector on a fresh source snapshot with `verilemma::Replay` (VL-012b).

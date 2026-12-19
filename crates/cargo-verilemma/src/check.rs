@@ -1,0 +1,242 @@
+use std::{
+    fs, io,
+    path::{Path, PathBuf},
+};
+use verilemma_backend::{Execution, Outcome, ProcessStatus};
+use verilemma_config::contracts;
+use verilemma_core::{Backend, Property};
+use verilemma_evidence::{Hash, Inputs, Run, Snapshot, Store};
+use verilemma_policy::{Rejection, Review, reconcile};
+
+#[derive(clap::Args)]
+pub struct Options {
+    /// Independently reviewed contract lock.
+    #[arg(long)]
+    contracts: PathBuf,
+    #[arg(long, default_value = "ci")]
+    profile: String,
+    /// Trusted evidence directory outside the source tree.
+    #[arg(long)]
+    store: PathBuf,
+    /// Unique coordinator-issued ID shared by check and gate.
+    #[arg(long)]
+    run_id: String,
+    /// Trusted worker implementing the Kani single-harness protocol.
+    #[arg(long)]
+    worker: PathBuf,
+    /// Expected worker digest from protected configuration.
+    #[arg(long)]
+    worker_sha256: Hash,
+    #[arg(long, value_parser=["aarch64-apple-darwin","x86_64-unknown-linux-gnu"])]
+    target: String,
+}
+
+#[derive(Debug, thiserror::Error)]
+pub enum Failure {
+    #[error("blocked: {0}")]
+    Blocked(String),
+    #[error("inconclusive: {0}")]
+    Inconclusive(String),
+    #[error("{0}")]
+    Invalid(String),
+    #[error("input or evidence error: {0}")]
+    Io(#[from] io::Error),
+    #[error("worker infrastructure failure: {0:?}")]
+    Internal(ProcessStatus),
+}
+
+impl Failure {
+    pub fn code(&self) -> u8 {
+        match self {
+            Self::Blocked(_) => 2,
+            Self::Inconclusive(_) => 3,
+            Self::Invalid(_) | Self::Io(_) => 4,
+            Self::Internal(_) => 5,
+        }
+    }
+}
+
+#[cfg(unix)]
+fn execute(options: &Options, path: &Path, p: &Property) -> Result<Execution, Failure> {
+    use verilemma_backend::{Executor, Invocation};
+    use verilemma_executor::LocalExecutor;
+    let Backend::Kani { unwind } = p.backend;
+    let result = LocalExecutor::new(std::time::Duration::from_secs(180), 16 * 1024 * 1024).execute(
+        &Invocation {
+            executable: options.worker.clone(),
+            args: vec![
+                path.into(),
+                p.package.clone().into(),
+                p.entry.clone().into(),
+                unwind.to_string().into(),
+                options.target.clone().into(),
+            ],
+        },
+    );
+    match result.status {
+        ProcessStatus::CleanupFailed | ProcessStatus::StreamError => {
+            Err(Failure::Internal(result.status))
+        }
+        ProcessStatus::SpawnFailed => Err(Failure::Invalid("cannot launch worker".into())),
+        _ => Ok(result),
+    }
+}
+
+#[cfg(not(unix))]
+fn execute(_: &Options, _: &Path, _: &Property) -> Result<Execution, Failure> {
+    Err(Failure::Inconclusive("worker requires Unix".into()))
+}
+
+fn classify(reason: Rejection) -> Failure {
+    let detail = format!("{reason:?}");
+    match reason {
+        Rejection::Finding(_, Outcome::Unknown | Outcome::Unsupported)
+        | Rejection::Process(
+            _,
+            ProcessStatus::TimedOut
+            | ProcessStatus::Cancelled
+            | ProcessStatus::Terminated
+            | ProcessStatus::ResourceLimit,
+        ) => Failure::Inconclusive(detail),
+        Rejection::StaleRun
+        | Rejection::WrongProfile
+        | Rejection::Inputs(_)
+        | Rejection::Obligations(_) => Failure::Invalid(detail),
+        _ => Failure::Blocked(detail),
+    }
+}
+
+pub fn run(path: &Path, mut opts: Options, digest: Option<Hash>) -> Result<(), Failure> {
+    use Failure::Invalid;
+    let path = path.canonicalize()?;
+    let root = path
+        .parent()
+        .ok_or_else(|| Invalid("missing manifest root".into()))?;
+    opts.worker = opts.worker.canonicalize()?;
+    if Hash::file(&opts.worker)? != opts.worker_sha256 || opts.worker.starts_with(root) {
+        return Err(Invalid(
+            "worker must match its pin and reside outside the project".into(),
+        ));
+    }
+    let manifest = fs::read_to_string(&path)?;
+    let lock = fs::read_to_string(&opts.contracts)?;
+    let store = if digest.is_some() {
+        Store::existing(&opts.store)?
+    } else {
+        Store::open(&opts.store)?
+    };
+    if opts.store.canonicalize()?.starts_with(root) {
+        return Err(Invalid("store must reside outside the project".into()));
+    }
+    let tree = Snapshot::capture(root, manifest.as_bytes(), &opts.profile)?;
+    let read = |file: &Path| fs::read(tree.path().join(file)).map_err(|e| e.to_string());
+    let (registry, bindings) = contracts::check(&manifest, &lock, read).map_err(Invalid)?;
+    if registry.settings().workspace.is_some() || registry.settings().kani.is_some() {
+        return Err(Failure::Inconclusive(
+            "worker protocol v1 cannot enforce workspace or backend overrides".into(),
+        ));
+    }
+    let plan = registry
+        .plan(&opts.profile)
+        .map_err(Invalid)?
+        .collect::<Vec<_>>();
+    if plan.iter().any(|p| bindings[&p.id].kani.is_none()) {
+        return Err(Invalid("missing reviewed Kani sites".into()));
+    }
+    let role = format!("kani-worker-v1:{}", opts.target);
+    let tools = [(role.as_str(), opts.worker.as_path())];
+    let review = Review::prepare(
+        &opts.run_id,
+        &opts.profile,
+        tree.digest(),
+        &manifest,
+        &lock,
+        tools,
+        read,
+    )
+    .map_err(Invalid)?;
+    let digest = match digest {
+        Some(id) => id,
+        None => {
+            let inputs =
+                Inputs::capture(tree.digest(), manifest.as_bytes(), lock.as_bytes(), tools)?;
+            let mut records = Vec::new();
+            for p in plan {
+                let execution = execute(&opts, tree.path(), p)?;
+                tree.verify(manifest.as_bytes(), &opts.profile)?;
+                if Hash::file(&opts.worker)? != opts.worker_sha256 {
+                    return Err(Invalid("worker changed during execution".into()));
+                }
+                store.put(&execution.stdout)?;
+                store.put(&execution.stderr)?;
+                records.push(
+                    verilemma_kani::collect(p, &bindings[&p.id], &opts.target, &execution)
+                        .map_err(Invalid)?,
+                );
+            }
+            let id = store.save(&Run {
+                run_id: opts.run_id.clone(),
+                profile: opts.profile.clone(),
+                inputs,
+                records,
+            })?;
+            println!("run sha256:{id}");
+            id
+        }
+    };
+    let run = store.load(digest)?;
+    let matched = reconcile(&registry, &opts.profile, &run.records)
+        .map_err(|e| Invalid(format!("obligation mismatch: {e:?}")))?;
+    for pair in matched {
+        let r = pair.record;
+        let execution = Execution {
+            status: r.status,
+            stdout: store.read(r.stdout)?,
+            stderr: store.read(r.stderr)?,
+        };
+        let decoded = verilemma_kani::collect(
+            pair.property,
+            &bindings[&pair.property.id],
+            &opts.target,
+            &execution,
+        )
+        .map_err(Invalid)?;
+        if decoded != *r {
+            return Err(Invalid(format!(
+                "{}: stored observation differs from raw output",
+                pair.property.id
+            )));
+        }
+    }
+    review.evaluate(&run).map_err(|reason| {
+        // Kani exits 1 for both counterexamples and incomplete proofs.
+        if let Rejection::Process(id, ProcessStatus::Exited(1)) = &reason
+            && run
+                .records
+                .iter()
+                .any(|r| r.finding.property_id == *id && r.finding.outcome == Outcome::Unknown)
+        {
+            return Failure::Inconclusive(id.clone());
+        }
+        classify(reason)
+    })?;
+    println!(
+        "{} bounded obligations passed for profile {}",
+        run.records.len(),
+        opts.profile
+    );
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn distinguishes_policy_blocks_and_internal_errors() {
+        assert_eq!(
+            classify(Rejection::Finding("P".into(), Outcome::Counterexample)).code(),
+            2
+        );
+        assert_eq!(Failure::Internal(ProcessStatus::CleanupFailed).code(), 5);
+    }
+}

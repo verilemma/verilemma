@@ -1,3 +1,4 @@
+mod check;
 mod doctor;
 mod init;
 mod report;
@@ -23,6 +24,15 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Execute reviewed obligations through an independently pinned worker.
+    Check(check::Options),
+    /// Revalidate a trusted run digest against current inputs and raw reports.
+    Gate {
+        #[command(flatten)]
+        options: check::Options,
+        #[arg(long)]
+        run: verilemma_evidence::Hash,
+    },
     /// Run the fixed arithmetic Kani experiment in Docker from a trusted checkout.
     KaniSmoke {
         /// Fresh directory for the raw reports and diagnostics.
@@ -74,7 +84,15 @@ enum Command {
     },
 }
 
-fn run(cli: Cli) -> Result<(), String> {
+fn run(cli: Cli) -> Result<(), check::Failure> {
+    match cli.command {
+        Command::Check(opts) => check::run(&cli.manifest_path, opts, None),
+        Command::Gate { options, run } => check::run(&cli.manifest_path, options, Some(run)),
+        _ => local(cli).map_err(check::Failure::Invalid),
+    }
+}
+
+fn local(cli: Cli) -> Result<(), String> {
     let path = cli.manifest_path;
     let read_manifest =
         || fs::read_to_string(&path).map_err(|e| format!("{}: {e}", path.display()));
@@ -84,6 +102,7 @@ fn run(cli: Cli) -> Result<(), String> {
         verilemma_config::parse(&input).map_err(|e| format!("{}: {e}", path.display()))
     };
     match cli.command {
+        Command::Check(_) | Command::Gate { .. } => unreachable!(),
         Command::KaniSmoke {
             output,
             native_toolchain,
@@ -185,12 +204,22 @@ fn main() -> ExitCode {
     // Cargo passes the subcommand name as the first argument.
     let mut args = env::args_os().skip(1).peekable();
     args.next_if(|arg| arg == "verilemma");
-    let cli = Cli::parse_from(std::iter::once("cargo-verilemma".into()).chain(args));
+    let cli = match Cli::try_parse_from(std::iter::once("cargo-verilemma".into()).chain(args)) {
+        Ok(cli) => cli,
+        Err(e) => {
+            let _ = e.print();
+            return if e.use_stderr() {
+                ExitCode::from(4)
+            } else {
+                ExitCode::SUCCESS
+            };
+        }
+    };
     match run(cli) {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
             eprintln!("error: {e}");
-            ExitCode::from(4)
+            ExitCode::from(e.code())
         }
     }
 }
