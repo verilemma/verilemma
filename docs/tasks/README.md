@@ -69,7 +69,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-017a | Done | Detect at least ten seeded defects and identify the rejecting obligation for each. |
 | VL-017b | Open | Run ten minutes of fuzz smoke tests and replay saved regressions. |
 | VL-017c | Done | Compare incremental and one-shot decoding for every bounded split position (P07). |
-| VL-017d | Open | Model strict release authorization and reject premature output (P09). |
+| VL-017d | Done | Model strict release authorization and reject premature output (P09). |
 
 ## Agent and release
 

@@ -10,6 +10,9 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 TARGET = "aarch64-apple-darwin"
 CLAIMS = {
+    "session::release::authorization": ("P09 strict release", [
+        "permitted output", "withheld output", "discarded output",
+    ]),
     "envelope::incremental::splits": ("P07 split equivalence", [
         "partial header", "partial payload and suffix",
     ]),

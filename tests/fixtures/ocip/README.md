@@ -19,7 +19,7 @@ These choices define test data only. They are not normative OCIP requirements.
 | P08 | Pending bytes may reach the configured cap exactly. A larger total or oversized chunk is rejected. |
 | P10–P13 | Valid chunks must succeed. Increase sequence by one and both offset and pending count by the chunk length. |
 
-Fixture counters start at zero. Zero-length chunks are allowed and consume one sequence number. The session model covers only a single input transition. HTTP/2, protobuf, decompression, production buffering and release authorization are outside this fixture. Native tests are not Kani proofs.
+Fixture counters start at zero. Zero-length chunks are allowed and consume one sequence number. The session model covers only a single input transition. HTTP/2, protobuf, decompression, production buffering and real authorization are outside this fixture. Native tests are not Kani proofs.
 
 Run `sh scripts/test-ocip.sh` from the repository root. The script checks formatting, compiles a standalone Rust test binary and runs the cases. The framing comparison covers all 256 flag values, ten declared lengths, six caps and nine input prefixes, for 138,240 combinations.
 
@@ -36,3 +36,5 @@ Run `python3 -B tests/fixtures/ocip/verify.py session::transition` to compare on
 Run `python3 -B scripts/mutate-ocip.py` for a clean baseline followed by 13 separately compiled defects. CASES maps each edit to a property and exact rejecting test. Compilation errors and missing tests do not count as detections.
 
 P07 compares a byte-wise decoder with one-shot parsing after each of two feeds, including empty feeds. Run `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits` for all splits of arbitrary inputs up to nine bytes. The decoder has space for four body and suffix bytes combined.
+
+P09 models one buffered byte. Only completed, authorized output can be taken, once. Abort and failure discard it. Other denials preserve it. Run `python3 -B tests/fixtures/ocip/verify.py session::release::authorization`. The authorization input is a boolean supplied by the test.

@@ -355,3 +355,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits`, `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
 - Result — 307 split checks passed, three internal checks unreachable, both covers satisfied. Framing and repository checks passed.
 - Limits — Two feeds totaling up to nine bytes.
+
+## VL-017d · 2026-12-19
+- Change — Modeled completion, authorization, discard and duplicate suppression.
+- Test — `python3 -B tests/fixtures/ocip/verify.py session::release::authorization`, `python3 -B tests/fixtures/ocip/verify.py session::transition` and `sh scripts/check.sh`.
+- Result — 69 authorization checks passed and three covers satisfied. Session and repository checks passed.
+- Limits — Single optional byte and synthetic boolean authorization.

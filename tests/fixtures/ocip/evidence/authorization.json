@@ -1,0 +1,26 @@
+{
+  "harness": "session::release::authorization",
+  "unwind": 10,
+  "target": "aarch64-apple-darwin",
+  "kani": "0.68.0",
+  "module_sha256": "fa965291ba19cf2824587c3e7c5c6e54b45ab998d9f4b612dfef4fe3dbf6637e",
+  "raw_sha256": "9df337312c49e51daa6ed9ba9bc1a58aef33d85beb30ae283db90f099dc1d875",
+  "assertion": "P09 strict release",
+  "satisfied": [
+    "discarded output",
+    "permitted output",
+    "withheld output"
+  ],
+  "counts": {
+    "total_properties": 72,
+    "passed": 69,
+    "failed": 0,
+    "unreachable": 0,
+    "undetermined": 0,
+    "solver_error": 0,
+    "satisfied": 3,
+    "unsatisfiable": 0,
+    "covered": 0,
+    "uncovered": 0
+  }
+}
