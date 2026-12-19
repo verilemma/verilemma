@@ -325,3 +325,171 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — Parsed the SVGs with Python ElementTree, checked PNG dimensions, rendered the preview with resvg and ran `sh scripts/check.sh`.
 - Result — All three SVGs parsed. The avatar and social preview matched their expected dimensions. The workspace passed 78 Rust and 22 Python tests.
 - Limits — GitHub profile and social preview settings are managed separately from Git.
+
+## VL-004b · 2026-12-19
+- Change — Recorded the successful Linux jobs and artifact inventory for dea6d18.
+- Test — Reviewed GitHub Actions jobs 155908611243 and 155908611117, including their logs and artifact metadata and `sh scripts/check.sh`.
+- Result — The workspace passed and the Linux sandbox ran both profiles, the positive harnesses and the negative control successfully.
+- Limits — GitHub supplied the archive digests. No protected release decision was made.
+
+## VL-016a · 2026-12-19
+- Change — Added standalone framing harness and summary runner.
+- Test — `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
+- Result — 207 passed, three unreachable library checks, six satisfied covers and zero failures. Repository checks passed.
+- Limits — Apple Silicon, unwind 10, at most nine bytes.
+
+## VL-016b · 2026-12-19
+- Change — Compared the reducer with a widened state oracle and added a negative control.
+- Test — `python3 -B tests/fixtures/ocip/verify.py session::transition`, `python3 -B tests/fixtures/ocip/reject_all.py` and `sh scripts/check.sh`.
+- Result — 96 checks passed and five covers were satisfied. The mutant failed the named assertion. Repository checks passed.
+- Limits — One transition from arbitrary state on Apple Silicon.
+
+## VL-017a · 2026-12-19
+- Change — Added isolated mutation trials for framing, counters, limits, phase and positive progress.
+- Test — `python3 -B scripts/mutate-ocip.py` and `sh scripts/check.sh`.
+- Result — The baseline passed and all 13 mutants failed their assigned test. Repository checks passed.
+- Limits — Curated native mutations only.
+
+## VL-017c · 2026-12-19
+- Change — Added stateful byte decoding and compared both intermediate and final views.
+- Test — `python3 -B tests/fixtures/ocip/verify.py envelope::incremental::splits`, `python3 -B tests/fixtures/ocip/verify.py envelope::framing` and `sh scripts/check.sh`.
+- Result — 307 split checks passed, three internal checks unreachable, both covers satisfied. Framing and repository checks passed.
+- Limits — Two feeds totaling up to nine bytes.
+
+## VL-017d · 2026-12-19
+- Change — Modeled completion, authorization, discard and duplicate suppression.
+- Test — `python3 -B tests/fixtures/ocip/verify.py session::release::authorization`, `python3 -B tests/fixtures/ocip/verify.py session::transition` and `sh scripts/check.sh`.
+- Result — 69 authorization checks passed and three covers satisfied. Session and repository checks passed.
+- Limits — Single optional byte and synthetic boolean authorization.
+
+## VL-019a · 2026-12-19
+- Change — Created a separate optional workspace crate for exclusive, bounded scratch writes.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — Traversal, replacement, oversized input, cleanup and both link cases passed with repository checks.
+- Limits — Trusted private temp root. Files are inert and never executed.
+
+## VL-019b · 2026-12-19
+- Change — Restricted proposals to five total byte operations and rendered fixed Rust from enum values.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — All 15 adversarial inputs rejected before writing. Existing path and repository tests passed.
+- Limits — No arbitrary Rust support. Semantic correctness still needs independent checks.
+
+## VL-020a · 2026-12-19
+- Change — Added attempt, elapsed time and cumulative per-error limits with a scripted provider and controllable clock.
+- Test — `cargo test --locked -p verilemma-assist` and `sh scripts/check.sh`.
+- Result — Six assistance tests and repository checks passed, including late success rejection.
+- Limits — Cooperative deadlines for trusted callbacks only.
+
+## VL-020b · 2026-12-19
+- Change — Reviewed widened byte tasks and added independent exhaustive reruns with mismatched negative controls.
+- Test — `cargo run --locked -p verilemma-assist --example local -- --local` and `sh scripts/check.sh`.
+- Result — Ten proposals rejected, five suggested, five negative controls detected and ten full-domain reruns passed. Repository checks passed.
+- Limits — Enumerative local provider, synthetic tasks, same host. No external model or release approval.
+
+## VL-017b · 2026-12-19
+- Change — Added deterministic frame generation and replayed eight saved boundary inputs in normal checks.
+- Test — `sh scripts/fuzz-ocip.sh 600`, `sh scripts/fuzz-ocip.sh 1` and `sh scripts/check.sh`.
+- Result — 3,027,500,000 frames compared in 600.014420042 seconds without a mismatch. Replay and repository checks passed.
+- Limits — Biased pseudo-random sampling through 69 bytes without coverage feedback. The ten-minute run used the same native parser before adding separate bounded harnesses.
+
+## VL-023a · 2026-12-19
+- Change — Added a separate read-only metadata collector with identity checks and diagnostic-only classification.
+- Test — `python3 -B -m unittest discover -s scripts/ci` and `sh scripts/check.sh`.
+- Result — Valid receipt accepted and 14 tamper cases rejected. Repository checks passed.
+- Limits — Requires default branch adoption for live PR runs. No archive inspection, branch protection changes or merge authority.
+
+## VL-023b · 2026-12-19
+- Change — Rechecked both workspace harnesses in a fresh offline read-only Linux container.
+- Test — `docker run --rm --platform linux/amd64 --network none --read-only --cap-drop ALL --security-opt no-new-privileges --memory 2048m --memory-swap 2048m --tmpfs /tmp:exec,size=1g -v "$PWD/examples/feature-workspace:/input:ro" -v "$PWD/scripts/kani/measure.py:/measure.py:ro" sha256:d53b5524997b8e4875d50781dd3b070ffe17b19ae589f866194a52b6f8b1c6db timeout 180 python3 -I /measure.py` and `sh scripts/check.sh`.
+- Result — Cold runs took 2.814 and 2.325 seconds, warm runs 1.598 and 1.605. Peak RSS values recorded in ci.md. Repository checks passed.
+- Limits — Emulated amd64, single samples, largest process RSS.
+
+## VL-024b · 2026-12-19
+- Change — Added a clean hosted Apple Silicon walkthrough and let both example scripts use the installed CLI.
+- Test — `CARGO_NET_OFFLINE=true sh scripts/test-install.sh` and `sh scripts/check.sh`.
+- Result — Local installation, arithmetic, counter, workspace and repository checks passed. Online installation could not resolve the index locally.
+- Limits — Clean hosted result pending. Local run reused cached dependencies and pinned tools.
+
+## VL-024a · 2026-12-19
+- Change — Added CycloneDX inventory generation and documented registry and licensing observations.
+- Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `python3.11 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Two identical inventories with 74 components, 62 registry checksums and 12 missing workspace licenses. Registry lookups for both entry points returned 404. Repository checks passed.
+- Limits — Blocked on a maintainer license decision, ownership and distribution review. No namespace reserved.
+
+## VL-001c · 2026-12-19
+- Change — Separated proposed verification, infrastructure and release responsibilities and review evidence.
+- Test — `rg -n 'approval|owner' docs/engineering/release.md` and `sh scripts/check.sh`.
+- Result — Reviewed ownership coverage and passed repository checks.
+- Limits — Named reviewers and maintainer approval are outstanding. No repository settings changed.
+
+## VL-024b · 2026-12-19
+- Change — Recorded the clean hosted result for the published instructions.
+- Test — `python3 -B scripts/kani/provision.py aarch64-apple-darwin target/kani-host`, `sh scripts/test-install.sh` and `sh scripts/check.sh`.
+- Result — Job 155915800103 passed all three examples including negative controls. Repository checks passed.
+- Limits — Source checkout installation on Apple Silicon only.
+
+## VL-024c · 2026-12-19
+- Change — Added OpenSSH checksum validation and documented outstanding alpha criteria.
+- Test — `python3 -B -m unittest discover -s scripts/release` and `sh scripts/check.sh`.
+- Result — Ephemeral signature accepted. Wrong signer, traversal, modified artifact and rewritten manifest rejected. All repository checks passed.
+- Limits — Blocked on explicit approval, release identity, real signed artifacts and remaining readiness decisions. No tag or publication.
+
+## VL-003a · 2026-12-19
+- Change — Pinned Hax, Charon and Aeneas and retained LLBC and generated Lean identities.
+- Test — `RUSTUP_HOME="$PWD/target/research/rustup" sh tests/research/extract.sh` and `sh scripts/check.sh`.
+- Result — Produced both artifacts with the recorded digests and passed repository checks.
+- Limits — Apple Silicon, default Rust sysroot, extraction only.
+
+## VL-003b · 2026-12-19
+- Change — Added the Fin 256 to Fin 65536 theorem and recorded Lean dependencies.
+- Test — `target/research/lean-4.37.1-darwin_aarch64/bin/lean -o target/ByteSum.olean tests/research/ByteSum.lean` and `sh scripts/check.sh`.
+- Result — Lean built exactSum with propext, Classical.choice and Quot.sound. Repository checks passed.
+- Limits — Independent model, no Hax refinement proof.
+
+## VL-021a · 2026-12-19
+- Change — Bound source and generated outputs to the reviewed inventory.
+- Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/extraction.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
+- Result — Fresh extraction matched 13 files. Missing, partial and linked outputs were rejected. Repository checks passed.
+- Limits — Fixture-specific extraction status only.
+
+## VL-021b · 2026-12-19
+- Change — Pinned the standalone theorem source, built in a fresh directory and checked the exact dependency report.
+- Test — `python3 -B tests/research/theorem.py` and `sh scripts/check.sh`.
+- Result — Verilemma.exactSum compiled and all changed identity, placeholder and additional dependency cases were rejected. Repository checks passed.
+- Limits — One reviewed theorem with trusted local Lean binaries.
+
+## VL-022a · 2026-12-19
+- Change — Checked separate Lean and Rust claims with matching byte domains and a maximum-pair cover.
+- Test — `python3 -B tests/research/compare.py` and `sh scripts/check.sh`.
+- Result — Lean audit passed and all four Kani checks including the cover succeeded. Repository checks passed.
+- Limits — Independent representations with a reviewed manual mapping, no machine-checked refinement.
+
+## VL-025a · 2026-12-19
+- Change — Ran Verus on correct, incorrect and external-body fixtures with pinned positive identity.
+- Test — `RUSTUP_HOME="$PWD/target/research/rustup" python3 -B tests/research/verus_probe.py` and `sh scripts/check.sh`.
+- Result — One verified, one failed at line 5, and zero verified on the rejected bypass. Repository checks passed.
+- Limits — Experimental fixture-specific classifier.
+
+## VL-026a · 2026-12-19
+- Change — Reviewed Creusot v0.16.0 package manifests and added normalized obligation reconciliation.
+- Test — `python3 -B -m unittest discover -s tests/research` and `sh scripts/check.sh`.
+- Result — Complete synthetic set accepted. Partial, duplicate, unknown, stale and failed sets rejected. Repository checks passed.
+- Limits — No live solver integration, redistribution or legal determination.
+
+## VL-027a · 2026-12-19
+- Change — Checked the complete output digests and validated the local structured function entry.
+- Test — `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"` and `sh scripts/check.sh`.
+- Result — Fresh export yielded byte_claim::sum. Eight changed or incomplete cases rejected. Repository checks passed.
+- Limits — Pinned fixture and Charon version only.
+
+## VL-024c · 2026-12-19
+- Change — Updated milestones, tested platform scope and public reporting guidance.
+- Test — `curl -sS https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting` and `sh scripts/check.sh`.
+- Result — GitHub returned enabled=false. Repository checks passed.
+- Limits — No private contact was invented. Reporting setup, release artifacts and explicit approval remain outstanding.
+
+## VL-024a · 2026-12-20
+- Change — Adopted MIT at the project owner's request. Added LICENSE, Cargo declarations, a metadata regression test and updated release documentation. Reviewed the two license-only manifest diffs and refreshed the Kani fixture pins.
+- Test — `CARGO_NET_OFFLINE=true python3.11 scripts/release/inventory.py >target/sbom.json`, `sh scripts/check.sh` and `export RUSTUP_HOME="$PWD/target/research/rustup"; python3 -B tests/research/charon.py "$(sh tests/research/extract.sh)"`.
+- Result — All 17 first-party packages resolved to MIT. The regenerated inventory recorded MIT for all 12 workspace members. The extraction matched the reviewed fixture and repository checks passed.
+- Limits — The project license is settled. VL-024a remains blocked on crate ownership and distribution review. Publishing stays disabled.

@@ -1,0 +1,28 @@
+{
+  "harness": "session::transition",
+  "unwind": 10,
+  "target": "aarch64-apple-darwin",
+  "kani": "0.68.0",
+  "module_sha256": "33e295b10710b1cdcbf7852a027d03906cc0e0615cffb2e6a7c3f0cacd942067",
+  "raw_sha256": "7815bcbfd462fe197d85518716e8ecafb7d2c1d024559b0575d3635e253ee1ec",
+  "assertion": "exact session transition",
+  "satisfied": [
+    "closed input",
+    "empty chunk",
+    "exact capacity",
+    "misordered",
+    "offset overflow"
+  ],
+  "counts": {
+    "total_properties": 101,
+    "passed": 96,
+    "failed": 0,
+    "unreachable": 0,
+    "undetermined": 0,
+    "solver_error": 0,
+    "satisfied": 5,
+    "unsatisfiable": 0,
+    "covered": 0,
+    "uncovered": 0
+  }
+}

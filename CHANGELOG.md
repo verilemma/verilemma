@@ -4,6 +4,10 @@
 
 ### Added
 
+- Adopt the MIT License for Verilemma and declare it in Cargo metadata (VL-024a).
+
+- Reproduce an isolated source installation and run three native examples on Apple Silicon (VL-024b).
+
 - Enforce Linux Kani timeout, memory and job budgets with ordered evidence collection (VL-018d).
 
 - Export bounded findings and validated source locations with `report --format sarif` (VL-013b).

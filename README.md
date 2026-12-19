@@ -84,7 +84,7 @@ The [check and gate guide](docs/engineering/check.md) explains worker arguments,
 | [Bounded counter](examples/bounded-counter/) | Run `sh scripts/kani/test-project.sh` on macOS arm64 to see stale evidence rejection and a real counterexample. |
 | [Feature workspace](examples/feature-workspace/) | Select two packages with `ci` or one with `quick`. Follow the [native](docs/engineering/check.md#workspace-protocol-v2) or [Linux Docker](docs/engineering/check.md#linux-workspace-worker) walkthrough. |
 
-The [Kani runbook](docs/engineering/kani.md) covers provisioning and tool hashes. The native macOS arm64 worker runs without isolation. The Linux x86-64 worker uses Docker with read-only inputs, disabled networking, and resource limits. The image build requires network access. End-to-end validation of the hosted Linux workflow remains open.
+The [Kani runbook](docs/engineering/kani.md) covers provisioning and tool hashes. The native macOS arm64 worker runs without isolation. The Linux x86-64 worker uses Docker with read-only inputs, disabled networking, and resource limits. The image build requires network access. See the [hosted Linux results](docs/engineering/ci.md) for a completed run.
 
 To try the arithmetic smoke test, choose one command and a fresh output directory.
 
@@ -95,6 +95,17 @@ cargo verilemma kani-smoke --output target/kani-docker-first
 # macOS arm64 after provisioning the native tools
 cargo verilemma kani-smoke --native-toolchain target/kani-host --output target/kani-native-first
 ```
+
+### Reproduce a source installation
+
+From a fresh trusted checkout on Apple Silicon with rustup installed, run
+
+```sh
+python3 -B scripts/kani/provision.py aarch64-apple-darwin target/kani-host
+sh scripts/test-install.sh
+```
+
+This installs a locked debug build under a new directory in target, plans all three examples and uses the installed CLI for arithmetic, counter and workspace checks. The smoke command depends on the original checkout. Native execution has no sandbox.
 
 ## Inspect an example report
 
@@ -111,25 +122,25 @@ A successful report command means the stored objects passed integrity checks and
 
 ## Milestones
 
-The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, workspace profiles, evidence replay, and reporting. The following milestones describe planned work. Release dates and scope remain open.
+The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, workspace profiles, evidence replay, and reporting. Kani remains the only supported verification backend. See the [task ledger](docs/tasks/README.md) for individual results and the [release review](docs/engineering/release.md) for outstanding decisions.
 
-| Milestone | Completion criteria |
+| Milestone | Current scope and remaining work |
 | --- | --- |
-| **Protected CI** | Isolate reviewed policy and evidence collection from pull request code. Reject tampered artifacts, reproduce a clean Linux run, and publish cold and warm timings and peak memory. |
-| **Verification test suite** | Collect bounded evidence for parser and session properties, test split inputs, detect at least ten seeded defects, and replay fuzz regressions. The [OCIP fixtures](tests/fixtures/ocip/) are test inputs only. |
-| **Public alpha** | Reproduce installation and all three examples on a clean machine. Document supported platforms, the trust model, and security reporting. Review licensing, crate ownership, dependencies, and the software bill of materials. Validate signed checksums and obtain maintainer approval. |
-| **Optional proof assistance** | Restrict proposed changes to scratch helpers, cap retries, and protect assertions and assumptions. Evaluate five reviewed tasks with independent reruns and publish failures as well as successes. |
-| **Hax and Lean beta** | Pin a compatible toolchain, distinguish successful extraction from a checked theorem, audit dependencies and axioms, and compare a Lean theorem with a Kani claim over the same domain. |
+| **Protected CI** | [Linux rechecks and measurements](docs/engineering/ci.md) are recorded. A separate collector identifies PR diagnostics. Default-branch rollout and enforced review remain open. |
+| **Verification test suite** | The [OCIP fixtures](tests/fixtures/ocip/) cover framing, session transitions, split inputs and release rules. The suite detected 13 seeded defects and completed a ten-minute differential fuzz run. These fixtures ship no protocol implementation. |
+| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Crate ownership, security reporting, signed artifacts and approval remain open. |
+| **Optional proof assistance** | [Five local search tasks](docs/adr/003-assistance.md) passed independent reruns. This experiment accepts five expressions and has no authority over verification policy. |
+| **Hax and Lean beta** | [Research fixtures](tests/research/) separate extraction from theorem checking. Lean and Kani agree on byte addition. Proving the generated Lean translation remains open. |
 
-Longer-term research includes Verus and Creusot/Why3 adapters, Charon and Aeneas integration, and identifying which properties a change affects. Signed evidence, remote workers, and reusable policy templates are also under consideration. Kani is the only supported verification backend today.
+The research directory also contains Verus diagnostics, Charon inventory checks and synthetic Why3 tests. Remote workers, reusable policies and change impact analysis remain future work.
 
 ## Contributing
 
-This preview is available for feedback. The repository does not yet include a project license.
+See [tested platforms and security reporting](SECURITY.md). This preview is available for feedback. Verilemma is licensed under the [MIT License](LICENSE).
 
 Feedback on the manifest, Rust API, and verification diagnostics is welcome. For a reproducible issue, include the target triple, tool versions, command, and a minimal example with sensitive data removed.
 
-Run the local checks with Python 3.9 or newer and the pinned Rust toolchain.
+Run the local checks with Python 3.9 or newer, OpenSSH with SSH signature support and the pinned Rust toolchain.
 
 ```sh
 sh scripts/check.sh

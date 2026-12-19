@@ -59,7 +59,7 @@ sh scripts/kani/test-workspace.sh "$out"
 
 The workflow runs ci and quick, saving their run IDs, digest lines and content-addressed store under the smoke artifact. Check the artifact independently before relying on the results. This is a trusted development workflow. It has no protected approval authority.
 
-On 2026-12-19 both feature-gated workspace harnesses passed in separate linux/amd64 Docker runs. The limits harness passed with all features and failed to match with proofs disabled. The local Python process lacked socket access, so the CLI regression used the captured exports. A complete CI invocation still requires confirmation.
+On 2026-12-19 both feature-gated workspace harnesses passed in separate linux/amd64 Docker runs. The limits harness passed with all features and failed to match with proofs disabled. The local Python process lacked socket access, so the CLI regression used the captured exports. The [hosted Linux workflow](ci.md) subsequently ran both profiles end to end.
 
 
 ## Linux resource limits

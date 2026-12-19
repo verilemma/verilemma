@@ -1,0 +1,25 @@
+{
+  "harness": "envelope::incremental::splits",
+  "unwind": 10,
+  "target": "aarch64-apple-darwin",
+  "kani": "0.68.0",
+  "module_sha256": "f2e338d29857f3c358f4e46832fee7f763a5485cc08aae3b13878839320a095d",
+  "raw_sha256": "9eca531327c370d46831be194e595097501846f8d83a5be35b591bc6c0c3ef78",
+  "assertion": "P07 split equivalence",
+  "satisfied": [
+    "partial header",
+    "partial payload and suffix"
+  ],
+  "counts": {
+    "total_properties": 312,
+    "passed": 307,
+    "failed": 0,
+    "unreachable": 3,
+    "undetermined": 0,
+    "solver_error": 0,
+    "satisfied": 2,
+    "unsatisfiable": 0,
+    "covered": 0,
+    "uncovered": 0
+  }
+}

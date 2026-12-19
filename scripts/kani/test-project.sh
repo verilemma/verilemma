@@ -3,8 +3,12 @@
 set -eu
 cd "$(dirname "$0")/../.."
 export VERILEMMA_KANI_HOME="${VERILEMMA_KANI_HOME:-$PWD/target/kani-host}"
-cargo build --locked -p cargo-verilemma
-cli="$PWD/target/debug/cargo-verilemma"
+if [ -n "${VERILEMMA_CLI:-}" ]; then
+    cli="$VERILEMMA_CLI"
+else
+    cargo build --locked -p cargo-verilemma
+    cli="$PWD/target/debug/cargo-verilemma"
+fi
 worker="$PWD/scripts/kani/project_worker.py"
 pin=91277f2efea792e2e0007488fdd77512118255292985d2ccee350e74843b02ac
 work=$(mktemp -d "$PWD/target/counter.XXXXXXXX")

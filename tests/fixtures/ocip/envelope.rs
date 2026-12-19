@@ -90,3 +90,53 @@ fn all_flags_and_length_boundaries_match_independent_decoder() {
         }
     }
 }
+
+#[cfg(kani)]
+#[kani::proof]
+#[kani::unwind(10)]
+fn framing() {
+    let bytes: [u8; 9] = kani::any();
+    let n: usize = kani::any();
+    kani::assume(n <= bytes.len());
+    let cap: u32 = kani::any();
+    let input = &bytes[..n];
+    let result = parse(input, cap);
+    let expected = reference(input, cap);
+    kani::cover!(
+        matches!(expected, Frame::Complete {payload, rest} if payload.len() == 4 && rest.is_empty()),
+        "P01 full bounded body"
+    );
+    kani::cover!(
+        n < 5 && matches!(expected, Frame::NeedMore),
+        "P02 short header"
+    );
+    kani::cover!(
+        n >= 5 && matches!(expected, Frame::NeedMore),
+        "P02 short body"
+    );
+    kani::cover!(
+        matches!(expected, Frame::Complete {payload, rest} if !payload.is_empty() && !rest.is_empty()),
+        "P03 payload and suffix"
+    );
+    kani::cover!(
+        n == 5
+            && bytes[0] == 0
+            && bytes[1..5] == [255; 4]
+            && cap < u32::MAX
+            && matches!(expected, Frame::Rejected),
+        "P04 maximum length rejected"
+    );
+    kani::cover!(
+        n == 5
+            && bytes[0] == 0
+            && bytes[1..5] == [255; 4]
+            && cap == u32::MAX
+            && matches!(expected, Frame::NeedMore),
+        "P04 maximum length incomplete"
+    );
+    assert!(result == expected, "P01-P04 framing");
+}
+
+#[cfg(any(test, kani))]
+#[path = "incremental.rs"]
+mod incremental;
