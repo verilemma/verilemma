@@ -1,14 +1,12 @@
-# Build with this Dockerfile as stdin and no repository build context.
-FROM rust:1.95.0-trixie
-RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates \
+FROM debian:trixie-slim
+RUN apt-get update && apt-get install -y --no-install-recommends python3 ca-certificates curl xz-utils g++ \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd --gid 10001 verifier && useradd --uid 10001 --gid 10001 --create-home verifier
-ENV HOME=/home/verifier KANI_HOME=/opt/kani
-ARG KANI_VERSION
-RUN test -n "$KANI_VERSION" \
-    && cargo install --locked kani-verifier --version "=$KANI_VERSION" \
-    && cargo kani setup \
-    && cargo kani --version \
-    && chmod -R a+rX "$KANI_HOME"
+COPY provision.py toolchains.json /opt/setup/
+RUN python3 -B /opt/setup/provision.py x86_64-unknown-linux-gnu /opt/verilemma
+ENV HOME=/home/verifier \
+    PATH=/opt/verilemma/kani-0.68.0/bin:/opt/verilemma/toolchain/bin:$PATH \
+    LD_LIBRARY_PATH=/opt/verilemma/toolchain/lib
 USER 10001:10001
 WORKDIR /tmp
+RUN cargo kani --version && cbmc --version

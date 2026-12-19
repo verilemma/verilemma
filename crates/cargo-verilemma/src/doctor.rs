@@ -61,6 +61,16 @@ fn parse_version(bytes: &[u8]) -> Result<Version, String> {
     let output = std::str::from_utf8(bytes).map_err(|_| "Kani version output is not UTF-8")?;
     let words: Vec<_> = output.split_whitespace().collect();
     let raw = match words.as_slice() {
+        [
+            "Kani",
+            "Rust",
+            "Verifier",
+            version,
+            "(cargo",
+            "plugin)",
+            "CBMC",
+            cbmc,
+        ] if Version::parse(cbmc).is_ok() => version,
         ["kani" | "cargo-kani" | "kani-verifier" | "Kani", version] => version,
         _ => return Err("unrecognized cargo kani --version output".into()),
     };

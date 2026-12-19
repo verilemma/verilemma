@@ -1,0 +1,30 @@
+{
+  "aarch64-apple-darwin": {
+    "archives": {
+      "kani": "a5d39a5d5e748253a553aa62f295c6c397287927a28e5e32691d7ff2eda0c398",
+      "rustc": "d9096c50eb2d844cc302398aa654e9d55a7a047d18e4e9d156a5276c3ff35fad",
+      "rust-std": "737516996e2d61c6fa28230cbd1537b2eb53ea5856228623ff45435f27a41fa7",
+      "cargo": "a5f614be4d41298087d4d37a7b71fdfca470290435e37ee59a072a59b7ed0311"
+    },
+    "binaries": {
+      "cbmc": "db1a99dc5187df6f67be351555aa7951d10f37700eccc7ea726d441594675e77",
+      "kani-compiler": "88c115b843454b7b16b53955b31c6bc81c0168e7bfc6fbf97d9b688e53c67154",
+      "kani-driver": "14192396d9e4b5c0d7f9197130692a44bbcb3d2509283ee2bb8e0befad9e12d2",
+      "rustc": "810c21d31c80aaf16d19821282dc075bac26afec59a60d0404a6da6f89862694"
+    }
+  },
+  "x86_64-unknown-linux-gnu": {
+    "archives": {
+      "kani": "32e2b484d73ede0bbf64a2cf0879c4259422497d8aec4ee67d448de9ae7843d3",
+      "rustc": "e531815fa551362b5a485e0d286b6c96555312d49359c0b8fe9e8f34c45594b4",
+      "rust-std": "52cd12570c6f967c3d04173e061fdab1cd44ab9613f53df8e04f7ce3b52ea3a3",
+      "cargo": "51306dcd70ad7ea807727fb313b6a0cbc6406934ad230b6c18db79a97c539c57"
+    },
+    "binaries": {
+      "cbmc": "01ae2ae74a9dc5673631e42256f780393081650f4a22d6f4220566c0deb1643a",
+      "kani-compiler": "d627c15f3e46f2ffd95a08a2e16e0c1d7dbbe1cb7ee9c05d69a8bd14a4336b71",
+      "kani-driver": "a0f84272664e45a6b9f1ad7671c2e20aa4523676fb57f5310c18b0a359278a6d",
+      "rustc": "d28cb0e099f1c7fe85910e03eaea7b04cdcb0ce88b393acd17cfa9e849fda820"
+    }
+  }
+}

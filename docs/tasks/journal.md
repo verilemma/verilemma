@@ -193,3 +193,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`
 - Result — 48 workspace tests, nine Python checks and six OCIP tests passed. Session coverage includes 256 counter combinations.
 - Limits — Test-only single transition semantics. No production OCIP dependency or formal evidence.
+
+## VL-002b · 2026-12-19
+- Change — Pinned the two Kani archive sets, nightly Rust components and installed binary hashes. Fixed doctor to handle the observed Kani and CBMC version lines.
+- Test — `python3 -B scripts/kani/provision.py TARGET DEST --cache target/archives` for both targets, native inventory comparison, `cargo verilemma doctor --expect-kani 0.68.0` and `sh scripts/check.sh`.
+- Result — Both installations matched the archive and binary digests. Native doctor and inventory passed, as did 54 Rust and nine Python tests.
+- Limits — Blocked on live Linux execution. Linux files were checked from macOS. Docker Desktop did not start.

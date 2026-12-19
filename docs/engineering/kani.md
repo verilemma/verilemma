@@ -6,11 +6,11 @@ A unit test of Docker arguments is not evidence of isolation. Record a successfu
 
 The worker requests two CPUs, 4 GiB of memory without extra swap, 256 processes and a 1 GiB scratch filesystem. A cgroup v2 probe checks CPU, memory and PID limits. The host treats Docker's OOMKilled flag as resource failure, separately from a subprocess timeout. Exit 137 on its own does not establish an out-of-memory kill.
 
-## Candidate Linux toolchain
+## Pinned toolchain
 
-The experiment uses [Kani 0.68.0](https://github.com/model-checking/kani/releases/tag/kani-0.68.0) and its [nightly toolchain declaration](https://github.com/model-checking/kani/blob/kani-0.68.0/rust-toolchain.toml). The [upstream installer](https://model-checking.github.io/kani/install-guide.html) runs only during image construction, without workspace files. Runtime containers use the resulting image ID, never a mutable tag. The image build still depends on a base tag and upstream downloads.
+[toolchains.json](../../scripts/kani/toolchains.json) records the release archives and installed binaries for Linux x86-64 and macOS arm64. The installer compares every archive with SHA-256 before extraction. The expected digests come from the [Kani 0.68.0 release](https://github.com/model-checking/kani/releases/tag/kani-0.68.0) and [Rust nightly manifest](https://static.rust-lang.org/dist/2026-08-21/channel-rust-nightly.toml). Rust 1.100.0-nightly (8925ea358) and CBMC 6.11.0 are required. The local installation does not change the default Rust toolchain.
 
-Save the captured image ID, versions and SHA-256 inventory for review. Until an actual Linux run provides these and they have been independently checked, this is a candidate baseline. No compiler or CBMC digests are guessed. A recorded digest alone is not an approved pin.
+The container build sends only the Dockerfile, installer and lock, and uses a Debian base tag. Runtime containers use the resulting image ID. Both archive sets were checked locally. Linux execution and isolation still require a live worker.
 
 ## Running the experiment
 

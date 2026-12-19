@@ -22,6 +22,7 @@ fn diagnoses_version_mismatch_missing_backend_and_unexpected_output() {
         r#"#!/bin/sh
 [ "$*" = "kani --version" ] || exit 99
 case "$FIXTURE" in
+    release) echo 'Kani Rust Verifier 0.68.0 (cargo plugin)'; echo 'CBMC 6.11.0' ;;
     missing) echo 'no such command: kani' >&2; exit 101 ;;
     malformed) echo 'other 0.1.0' ;;
     *) echo 'kani 0.1.0' ;;
@@ -39,6 +40,7 @@ esac
             .output()
             .unwrap()
     };
+    assert!(run("release", "0.68.0").status.success());
     assert!(run("ok", "0.1.0").status.success());
     for (fixture, version, diagnostic) in [
         ("ok", "0.1.1", "expected 0.1.1, found 0.1.0"),
