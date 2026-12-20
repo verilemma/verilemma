@@ -11,7 +11,7 @@ On 2026-12-20, the crates.io API listed `ogunkirikci` as publisher and sole owne
 | [verilemma](https://crates.io/crates/verilemma/0.1.0-alpha.1) | `64bce11fd996a7d25a830fb6bd832d65d365d4dc71faba66025d1cb0749b4df4` |
 | [cargo-verilemma](https://crates.io/crates/cargo-verilemma/0.1.0-alpha.1) | `ec31942d8395a978e8f84cc5abae53607f61ab665ffa431656fefaae3eabbd1a` |
 
-An isolated Cargo home used the downloaded archives, cached registry index and dependencies. Offline installation and a standalone consumer resolved the registry versions without path overrides. Both planned ADD-01 and ADD-02. This check did not run a solver. The GitHub prerelease and signing remain pending.
+An isolated Cargo home used the downloaded archives, cached registry index and dependencies. Offline installation and a standalone consumer resolved the registry versions without path overrides. Both planned ADD-01 and ADD-02. This check did not run a solver.
 
 ## Dependency inventory
 
@@ -77,9 +77,18 @@ With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`.
 
 The initial upload published `verilemma-core`, `verilemma-backend`, `verilemma-config`, `verilemma-evidence` and `verilemma-executor` before a registry rate limit stopped publication. The five component packages were subsequently removed. The [new layout](../adr/004-public-packages.md) has no dependency on those packages. Do not resume the old batch or reuse its staged files. Rebuild from the reviewed two-package revision. The earlier hosted rehearsal only covers the previous layout.
 
-## GitHub prerelease draft
+## Signed GitHub prerelease
 
-Use [v0.1.0-alpha.1](../releases/v0.1.0-alpha.1.md) as the release body. The source links refer to the future tag. Target the reviewed main revision, select prerelease and leave the latest stable release unchanged. Keep the draft unpublished until registry installation and release checks are confirmed.
+The [v0.1.0-alpha.1 prerelease](https://github.com/verilemma/verilemma/releases/tag/v0.1.0-alpha.1) was published on 2026-12-20. The tag points to the reviewed source revision `3ac9bdf`. The maintainer authorized an OpenSSH Ed25519 signature over `SHA256SUMS` for this release. The signature covers the source tarball, CycloneDX inventory, release notes and revision through their checksums. GitHub's automatically generated archives are outside this set.
+
+Download the six named assets into a clean directory. Confirm the signing key fingerprint against an independently trusted copy before using the [release-specific signer file](../releases/v0.1.0-alpha.1.allowed_signers). The approved fingerprint is `SHA256:u6iWEJjz5f2Kc/QFhs0HO4lcS8hZU9nYcfJWxuTUdBM`. Run from a checkout containing that file with `dir` set to the download directory.
+
+```sh
+python3 -B scripts/release/verify.py "$dir" docs/releases/v0.1.0-alpha.1.allowed_signers ogunkirikci \
+  RELEASE.md REVISION verilemma-0.1.0-alpha.1.cdx.json verilemma-0.1.0-alpha.1.tar.gz
+```
+
+The six files downloaded after publication matched the reviewed local copies byte for byte. The public key file contains no private key material.
 
 ## First publication checklist
 

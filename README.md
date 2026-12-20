@@ -7,7 +7,7 @@
 
 Verilemma is a Rust library and Cargo subcommand for **planning bounded verification, running Kani, and reviewing the evidence**. Give each property a stable ID, choose the properties a profile requires, and check that the recorded results cover the same source, harnesses, and bounds.
 
-**Public alpha 0.1.0-alpha.1** · [Quick start](#quick-start) · [Rust API](#rust-api) · [Examples](#examples) · [Milestones](#milestones) · [Contributing](#contributing)
+**[Public alpha 0.1.0-alpha.1](https://github.com/verilemma/verilemma/releases/tag/v0.1.0-alpha.1)** · [Quick start](#quick-start) · [Rust API](#rust-api) · [Examples](#examples) · [Milestones](#milestones) · [Contributing](#contributing)
 
 Consider a byte counter that should never decrease. A saturating increment satisfies that property. A wrapping increment takes 255 back to 0. In the [counter walkthrough](docs/engineering/check.md#live-standalone-counter-example), changing that one operation invalidates the previous run. A fresh Kani run then finds a counterexample.
 
@@ -142,7 +142,7 @@ The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, w
 | --- | --- |
 | **Protected CI** | [Linux rechecks and measurements](docs/engineering/ci.md) are recorded. A separate collector identifies PR diagnostics. Default-branch rollout and enforced review remain open. |
 | **Verification test suite** | The [OCIP fixtures](tests/fixtures/ocip/) cover framing, session transitions, split inputs and release rules. The suite detected 13 seeded defects and completed a ten-minute differential fuzz run. These fixtures ship no protocol implementation. |
-| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Both crates are on crates.io. [Registry checks](docs/engineering/release.md#registry-verification) passed. Use the [private reporting channel](SECURITY.md#reporting) for security issues. |
+| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Both crates are on crates.io. [Verify the signed release](docs/engineering/release.md#signed-github-prerelease). [Registry checks](docs/engineering/release.md#registry-verification) passed. Use the [private reporting channel](SECURITY.md#reporting) for security issues. |
 | **Optional proof assistance** | [Five local search tasks](docs/adr/003-assistance.md) passed independent reruns. This experiment accepts five expressions and has no authority over verification policy. |
 | **Hax and Lean beta** | [Research fixtures](tests/research/) separate extraction from theorem checking. Lean and Kani agree on byte addition. Proving the generated Lean translation remains open. |
 
