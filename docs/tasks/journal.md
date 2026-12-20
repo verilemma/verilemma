@@ -541,3 +541,27 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`, `python3 -B scripts/release/rehearse.py --offline`, `CARGO_NET_OFFLINE=true python3.11 -B scripts/release/inventory.py > target/two-package-sbom.json`.
 - Result — 87 Rust and 40 Python tests passed. The installed CLI and the independent library consumer each planned two obligations from the packaged sources. Inventory validation accepted four workspace packages and 62 registry components.
 - Limits — The rehearsal uses unpacked sources and cached dependencies. Registry installation, signing and publishing remain separate steps.
+
+## VL-024k · 2026-12-20
+- Change — Recorded publication of the two alpha packages, their ownership and checksums. Updated the quick start and release notes to use the exact registry versions.
+- Test — In a temporary Cargo home with both downloaded crates and a cached index, ran `cargo install cargo-verilemma --version '=0.1.0-alpha.1' --locked --offline --root "$PWD"`, then `cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml` from the repository root. Ran `cargo run --locked --offline --quiet` on the README consumer and `sh scripts/check.sh` in the checkout.
+- Result — Both archive digests matched the registry and staged packages. Both commands selected ADD-01 and ADD-02. The consumer lockfile resolved the registry checksum without local patches. 87 Rust and 40 Python tests passed.
+- Limits — Cargo used cached dependencies. No live solver, GitHub release, tag or signature was produced in this check.
+
+## VL-001c · 2026-12-20
+- Change — Recorded Ogün Kırıkçı’s approval of single-maintainer ownership for verification, infrastructure and releases. Documented the evidence required for self-review and changes to protected inputs.
+- Test — `sh scripts/check.sh` and `python3 scripts/check_tasks.py`.
+- Result — 87 Rust and 40 Python tests passed. The review procedure distinguishes maintainer decisions from automated results.
+- Limits — No independent second reviewer was appointed. No repository permissions or protection rules changed.
+
+## VL-024a · 2026-12-20
+- Change — Completed the source distribution review for main at 3ac9bdf using the registry owner checks in VL-024k. Added an archive checker pinned to the release SBOM and crate digests.
+- Test — `python3.11 -B scripts/release/audit_alpha.py target/alpha/3ac*/ target/alpha/live.3WgUyCmN ~/.cargo/registry/cache/index.crates.io-*` and `sh scripts/check.sh`.
+- Result — All 62 cached dependency digests and the two published crates matched. Both license files matched the project MIT license. Reviewed all nine declared license expressions and recorded the additional Unicode notice. 87 Rust and 41 Python tests passed.
+- Limits — Source distribution only. No external toolchain review, vulnerability scan or binary redistribution assessment.
+
+## VL-024c · 2026-12-20
+- Change — Recorded maintainer approval for the alpha, enabled private vulnerability reporting, updated the reporting instructions and saved a GitHub prerelease draft targeting main at 3ac9bdf.
+- Test — `curl -sS -H 'Cache-Control: no-cache' 'https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting?check=alpha1'`, `(cd target/alpha/3ac*/ && shasum -a 256 -c SHA256SUMS)` and `sh scripts/check.sh`.
+- Result — The settings page and fresh API response confirmed reporting is enabled. All four artifact checksums, 87 Rust tests and 41 Python tests passed.
+- Limits — Signing identity selection and a real detached signature are pending. The GitHub draft has no published tag or attached assets. Preserve the reviewed main revision until publication.

@@ -7,7 +7,7 @@
 
 Verilemma is a Rust library and Cargo subcommand for **planning bounded verification, running Kani, and reviewing the evidence**. Give each property a stable ID, choose the properties a profile requires, and check that the recorded results cover the same source, harnesses, and bounds.
 
-**Development preview** · [Quick start](#quick-start) · [Rust API](#rust-api) · [Examples](#examples) · [Milestones](#milestones) · [Contributing](#contributing)
+**Public alpha 0.1.0-alpha.1** · [Quick start](#quick-start) · [Rust API](#rust-api) · [Examples](#examples) · [Milestones](#milestones) · [Contributing](#contributing)
 
 Consider a byte counter that should never decrease. A saturating increment satisfies that property. A wrapping increment takes 255 back to 0. In the [counter walkthrough](docs/engineering/check.md#live-standalone-counter-example), changing that one operation invalidates the previous run. A fresh Kani run then finds a counterexample.
 
@@ -15,11 +15,15 @@ Consider a byte counter that should never decrease. A saturating increment satis
 
 ## Quick start
 
-Use rustup and a POSIX shell. Active development happens on `dev`. The [workspace toolchain](rust-toolchain.toml) pins Rust 1.95.0. Planning needs no solver. Run from the repository root.
+Install the [Cargo subcommand](https://crates.io/crates/cargo-verilemma/0.1.0-alpha.1) on Unix with Rust and Cargo.
 
 ```sh
-cargo build --locked -p cargo-verilemma
-export PATH="$PWD/target/debug:$PATH"
+cargo install cargo-verilemma --version '=0.1.0-alpha.1' --locked
+```
+
+To try the arithmetic example, clone this repository and run the following command from its root. Planning needs no solver.
+
+```sh
 cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml
 ```
 
@@ -40,13 +44,23 @@ cargo verilemma plan --manifest-path examples/minimal-arithmetic/verilemma.toml 
 
 In your own project, `cargo verilemma init` creates a starter manifest without overwriting an existing file. Edit the package, item, claim, harness, and bounds, then run `cargo verilemma list` and `cargo verilemma plan`. See the [manifest reference](docs/engineering/manifest.md) for the supported fields.
 
+### Build from source
+
+Use rustup and a POSIX shell. Active development happens on `dev`. The [workspace toolchain](rust-toolchain.toml) pins Rust 1.95.0. Planning needs no solver. Run from the repository root.
+
+```sh
+cargo build --locked -p cargo-verilemma
+export PATH="$PWD/target/debug:$PATH"
+cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml
+```
+
 ## Rust API
 
-The two release candidates are the `verilemma` library and the `cargo-verilemma` CLI. The CLI enables the library’s optional `execution` feature for Cargo workspace discovery and local process execution. Use a local path dependency until publication. For a project next to this checkout, add the following entry to `Cargo.toml`.
+Add the [library](https://crates.io/crates/verilemma/0.1.0-alpha.1) to your project’s `Cargo.toml`. Planning works with the default features. The CLI enables the optional `execution` feature for Cargo workspace discovery and local process execution.
 
 ```toml
 [dependencies]
-verilemma = { path = "../verilemma/crates/verilemma" }
+verilemma = "=0.1.0-alpha.1"
 ```
 
 With `verilemma.toml` at the root of your package, this `src/main.rs` prints the selected harnesses without starting Cargo or Kani.
@@ -128,7 +142,7 @@ The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, w
 | --- | --- |
 | **Protected CI** | [Linux rechecks and measurements](docs/engineering/ci.md) are recorded. A separate collector identifies PR diagnostics. Default-branch rollout and enforced review remain open. |
 | **Verification test suite** | The [OCIP fixtures](tests/fixtures/ocip/) cover framing, session transitions, split inputs and release rules. The suite detected 13 seeded defects and completed a ten-minute differential fuzz run. These fixtures ship no protocol implementation. |
-| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Crate ownership, security reporting, signed artifacts and approval remain open. |
+| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Both crates are on crates.io. [Registry checks](docs/engineering/release.md#registry-verification) passed. Use the [private reporting channel](SECURITY.md#reporting) for security issues. |
 | **Optional proof assistance** | [Five local search tasks](docs/adr/003-assistance.md) passed independent reruns. This experiment accepts five expressions and has no authority over verification policy. |
 | **Hax and Lean beta** | [Research fixtures](tests/research/) separate extraction from theorem checking. Lean and Kani agree on byte addition. Proving the generated Lean translation remains open. |
 

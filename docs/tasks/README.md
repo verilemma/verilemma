@@ -8,7 +8,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | --- | --- | --- |
 | VL-001a | Done | Establish English knowledge base and validate task records locally. |
 | VL-001b | Done | Document crate boundaries and identify untrusted inputs before execution. |
-| VL-001c | Blocked | Record maintainer approval and ownership rules for policy and tool changes. |
+| VL-001c | Done | Record maintainer approval and ownership rules for policy and tool changes. |
 | VL-001d | Done | Provide a Rust library entry point and demonstrate project-independent planning without the CLI. |
 | VL-001e | Done | Replace the standalone development plan with English README milestones and audit documentation and comments. |
 | VL-001f | Done | Publish the brand assets, theme-aware README logo and repository preview artwork. |
@@ -81,7 +81,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-020b | Done | Evaluate an opt-in local provider on five reviewed tasks with independent reruns. |
 | VL-023a | Done | Separate protected policy and artifact collection from untrusted PR execution. Test tampering. |
 | VL-023b | Done | Recheck on a clean pinned Linux worker and record cold and warm time and memory. |
-| VL-024a | Blocked | Verify namespace, licensing, dependencies, SBOM and release ownership. |
+| VL-024a | Done | Verify namespace, licensing, dependencies, SBOM and release ownership. |
 | VL-024b | Done | Reproduce installation and three examples from published instructions on a clean worker. |
 | VL-024c | Blocked | Review alpha criteria, record explicit approval and validate signed release checksums. |
 | VL-024d | Done | Prepare alpha package metadata and pin internal dependencies without enabling uploads. |
@@ -91,6 +91,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-024h | Done | Prepare reviewable alpha artifacts from a clean revision and document first publication. |
 | VL-024i | Done | Consolidate eight components into library modules and migrate CLI, examples and tests. |
 | VL-024j | Done | Audit both packaged targets, rehearse installation and revise the publication runbook. |
+| VL-024k | Done | Verify published archives, install the CLI and test a standalone registry consumer. |
 
 ## Optional research and later releases
 
