@@ -1,6 +1,6 @@
 # Security and platform status
 
-Verilemma is a development preview. No version has a security maintenance commitment.
+Verilemma is a public alpha. No version has a security maintenance commitment.
 
 | Tested environment | Observed scope |
 | --- | --- |
@@ -11,4 +11,6 @@ Only use trusted source, toolchains and workers. Native verification executes bu
 
 ## Reporting
 
-A private reporting channel has not yet been designated. Please keep vulnerability details, reproductions, credentials and affected private code out of public issues. To request a private contact, open an issue asking only for a security contact without disclosing the finding. Release readiness requires a confirmed private reporting route.
+Use [GitHub private vulnerability reporting](https://github.com/verilemma/verilemma/security/advisories/new) to contact the maintainers. Include the affected version, target, steps to reproduce and expected impact. Redact tokens, private keys, personal data and unrelated project code.
+
+Keep vulnerability details out of public issues. If the private form is unavailable, open an issue requesting a private contact without describing the finding.
