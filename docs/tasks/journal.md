@@ -565,3 +565,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `curl -sS -H 'Cache-Control: no-cache' 'https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting?check=alpha1'`, `(cd target/alpha/3ac*/ && shasum -a 256 -c SHA256SUMS)` and `sh scripts/check.sh`.
 - Result — The settings page and fresh API response confirmed reporting is enabled. All four artifact checksums, 87 Rust tests and 41 Python tests passed.
 - Limits — Signing identity selection and a real detached signature are pending. The GitHub draft has no published tag or attached assets. Preserve the reviewed main revision until publication.
+
+## VL-024c · 2026-12-20
+- Change — With the maintainer’s approval, signed SHA256SUMS using the authorized Ed25519 key and published the [GitHub prerelease](https://github.com/verilemma/verilemma/releases/tag/v0.1.0-alpha.1). Verified the tag points to 3ac9bdf. Added the public signer record and verification instructions.
+- Test — Downloaded the six assets into `target/alpha/github-verified`. Ran `python3 -B scripts/release/verify.py target/alpha/github-verified docs/releases/v0.1.0-alpha.1.allowed_signers ogunkirikci RELEASE.md REVISION verilemma-0.1.0-alpha.1.cdx.json verilemma-0.1.0-alpha.1.tar.gz`, `diff -qr target/alpha/github-verified target/alpha/3ac*/` and `sh scripts/check.sh`.
+- Result — The public API confirmed a published prerelease. All six files matched locally. The detached signature and four checksums verified. Both crate archives and 62 dependency digests passed the repeat audit. 87 Rust and 41 Python tests passed.
+- Limits — The signature authenticates the checksum list. It does not sign the Git tag or GitHub-generated archives. Platform and verification limits remain those of the public alpha.

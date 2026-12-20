@@ -4,7 +4,7 @@
 
 ## 0.1.0-alpha.1 — 2026-12-20
 
-Published `verilemma` and `cargo-verilemma` on crates.io. See the [release notes](docs/releases/v0.1.0-alpha.1.md) and [registry verification](docs/engineering/release.md#registry-verification).
+Published `verilemma` and `cargo-verilemma` on crates.io and [signed source artifacts on GitHub](https://github.com/verilemma/verilemma/releases/tag/v0.1.0-alpha.1). See the [release notes](docs/releases/v0.1.0-alpha.1.md) and [registry verification](docs/engineering/release.md#registry-verification).
 
 ### Changed
 
