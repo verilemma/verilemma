@@ -21,15 +21,19 @@ On 2026-12-19 the inventory contained 62 registry packages with declared license
 
 On 2026-12-20 the project adopted MIT. All workspace packages inherit the license and standalone examples and fixtures declare it directly. Third-party dependencies retain their own licenses.
 
-## Proposed ownership rules pending maintainer approval
+## Maintainer responsibilities
 
-| Change | Review responsibility | Required evidence |
-| --- | --- | --- |
-| Policy, contracts, assumptions, bounds and exclusions | Designated verification maintainer independent of the author | Semantic diff, affected properties and reruns including negative controls |
-| Tool inventory, workers, isolation and CI workflows | Designated infrastructure maintainer independent of the author | Provenance, digest changes, clean smoke run and failure cases |
-| Crate publishing and release signing | Named release owner and independent reviewer | Approved revision, supported targets, SBOM, signed checksums and verification record |
+On 2026-12-20, Ogün Kırıkçı ([@ogunkirikci](https://github.com/ogunkirikci)) approved the single-maintainer model for the public alpha. He owns release decisions, verification policy and infrastructure review. Contributors propose changes against `dev`. Promote reviewed milestones to `main` through a pull request.
 
-Record the approving identities, reviewed revision, scope, date and review links in the journal. Reopen review when a protected input changes. Neither a green job nor a generated suggestion establishes ownership. No reviewers have been assigned and these proposed rules are not enforced by repository settings.
+| Area | What the maintainer checks |
+| --- | --- |
+| Policy, contracts, assumptions, bounds and exclusions | Review the semantic diff, list affected properties and rerun the relevant checks including negative controls. |
+| Tool inventory, workers, isolation and CI | Check provenance and digest changes, run the sandbox smoke tests and examine failure cases. |
+| Publication and signing | Match the reviewed revision to the release, check platform scope, owners, licenses, SBOM and artifact signatures. |
+
+Record scope, revision, evidence and the decision in the pull request or dated journal. Reopen review if protected inputs change. Identify self-review explicitly when the maintainer authors a change. Seek independent review for changes to trust boundaries when another reviewer is available. A contributor, automation or passing CI cannot grant release approval. Review this assignment before adding another publisher or signer.
+
+These are project procedures. They do not change GitHub permissions or branch protections.
 
 ## Alpha review on 2026-12-19
 

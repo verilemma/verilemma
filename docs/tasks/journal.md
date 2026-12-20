@@ -547,3 +547,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — In a temporary Cargo home with both downloaded crates and a cached index, ran `cargo install cargo-verilemma --version '=0.1.0-alpha.1' --locked --offline --root "$PWD"`, then `cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml` from the repository root. Ran `cargo run --locked --offline --quiet` on the README consumer and `sh scripts/check.sh` in the checkout.
 - Result — Both archive digests matched the registry and staged packages. Both commands selected ADD-01 and ADD-02. The consumer lockfile resolved the registry checksum without local patches. 87 Rust and 40 Python tests passed.
 - Limits — Cargo used cached dependencies. No live solver, GitHub release, tag or signature was produced in this check.
+
+## VL-001c · 2026-12-20
+- Change — Recorded Ogün Kırıkçı’s approval of single-maintainer ownership for verification, infrastructure and releases. Documented the evidence required for self-review and changes to protected inputs.
+- Test — `sh scripts/check.sh` and `python3 scripts/check_tasks.py`.
+- Result — 87 Rust and 40 Python tests passed. The review procedure distinguishes maintainer decisions from automated results.
+- Limits — No independent second reviewer was appointed. No repository permissions or protection rules changed.
