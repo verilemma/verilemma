@@ -21,6 +21,20 @@ On 2026-12-19 the inventory contained 62 registry packages with declared license
 
 On 2026-12-20 the project adopted MIT. All workspace packages inherit the license and standalone examples and fixtures declare it directly. Third-party dependencies retain their own licenses.
 
+### Alpha distribution review on 2026-12-20
+
+The source archive at `3ac9bdf` contains four MIT workspace members and references 62 registry packages. Both published archives include the project MIT license. The library lockfile references 45 registry dependencies. The CLI lockfile references 62 plus the published library. All dependency digests matched the reviewed CycloneDX inventory or the library digest above. The archives contain no vendored dependency tree or compiled verifier.
+
+Every registry license expression offers MIT, including the legacy slash expression in `version_check`. The `unicode-ident` expression also requires Unicode-3.0. Preserve its Unicode notice alongside applicable dependency notices if distributing compiled code or vendored sources. The current release distributes source only. Review binary distributions separately.
+
+Reproduce the archive and lockfile review with Python 3.11 or newer. Supply the directory containing the alpha SBOM, the downloaded pair of crates and the Cargo cache directory containing the dependency archives.
+
+```sh
+python3.11 -B scripts/release/audit_alpha.py "$assets" "$packages" "$cache"
+```
+
+The audit pins this release's digests. It checks declared licenses and package integrity. It does not scan for vulnerabilities or cover external toolchains.
+
 ## Maintainer responsibilities
 
 On 2026-12-20, Ogün Kırıkçı ([@ogunkirikci](https://github.com/ogunkirikci)) approved the single-maintainer model for the public alpha. He owns release decisions, verification policy and infrastructure review. Contributors propose changes against `dev`. Promote reviewed milestones to `main` through a pull request.

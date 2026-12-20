@@ -553,3 +553,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh` and `python3 scripts/check_tasks.py`.
 - Result — 87 Rust and 40 Python tests passed. The review procedure distinguishes maintainer decisions from automated results.
 - Limits — No independent second reviewer was appointed. No repository permissions or protection rules changed.
+
+## VL-024a · 2026-12-20
+- Change — Completed the source distribution review for main at 3ac9bdf using the registry owner checks in VL-024k. Added an archive checker pinned to the release SBOM and crate digests.
+- Test — `python3.11 -B scripts/release/audit_alpha.py target/alpha/3ac*/ target/alpha/live.3WgUyCmN ~/.cargo/registry/cache/index.crates.io-*` and `sh scripts/check.sh`.
+- Result — All 62 cached dependency digests and the two published crates matched. Both license files matched the project MIT license. Reviewed all nine declared license expressions and recorded the additional Unicode notice. 87 Rust and 41 Python tests passed.
+- Limits — Source distribution only. No external toolchain review, vulnerability scan or binary redistribution assessment.
