@@ -559,3 +559,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `python3.11 -B scripts/release/audit_alpha.py target/alpha/3ac*/ target/alpha/live.3WgUyCmN ~/.cargo/registry/cache/index.crates.io-*` and `sh scripts/check.sh`.
 - Result — All 62 cached dependency digests and the two published crates matched. Both license files matched the project MIT license. Reviewed all nine declared license expressions and recorded the additional Unicode notice. 87 Rust and 41 Python tests passed.
 - Limits — Source distribution only. No external toolchain review, vulnerability scan or binary redistribution assessment.
+
+## VL-024c · 2026-12-20
+- Change — Recorded maintainer approval for the alpha, enabled private vulnerability reporting, updated the reporting instructions and saved a GitHub prerelease draft targeting main at 3ac9bdf.
+- Test — `curl -sS -H 'Cache-Control: no-cache' 'https://api.github.com/repos/verilemma/verilemma/private-vulnerability-reporting?check=alpha1'`, `(cd target/alpha/3ac*/ && shasum -a 256 -c SHA256SUMS)` and `sh scripts/check.sh`.
+- Result — The settings page and fresh API response confirmed reporting is enabled. All four artifact checksums, 87 Rust tests and 41 Python tests passed.
+- Limits — Signing identity selection and a real detached signature are pending. The GitHub draft has no published tag or attached assets. Preserve the reviewed main revision until publication.

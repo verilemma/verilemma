@@ -55,6 +55,10 @@ The [clean installation](ci.md#clean-source-installation) and negative controls 
 
 For a trusted read-only staging directory run `python3 scripts/release/verify.py DIRECTORY ALLOWED_SIGNERS IDENTITY ARTIFACT...`. Supply an independently reviewed OpenSSH allowed-signers file, signer identity and the complete expected filenames including version and platform. The verifier requires a detached SSH signature over SHA256SUMS with namespace verilemma-release and checks the sorted two-space SHA-256 list against those names. Only the named files are checked. The test uses a temporary fixture key with no release authority.
 
+## Alpha review on 2026-12-20
+
+Ogün Kırıkçı approved the GitHub prerelease for the two crates at [3ac9bdf](https://github.com/verilemma/verilemma/commit/3ac9bdf0a8fd5dff32f06ece9ac41050b84a9911d0338b7c18dc92b3188bd53b). [Workspace checks](https://github.com/verilemma/verilemma/actions/runs/50544701867), [Kani sandbox smoke](https://github.com/verilemma/verilemma/actions/runs/50544701957) and [packaging rehearsal](https://github.com/verilemma/verilemma/actions/runs/50544701750) passed on that revision. The [private reporting form](https://github.com/verilemma/verilemma/security/advisories/new) is enabled. See [tested platforms](../../SECURITY.md) for the scope of this alpha.
+
 ## Alpha candidates
 
 The workspace version is 0.1.0-alpha.1. Publish only `verilemma` followed by `cargo-verilemma`. The CLI requires the exact library prerelease with the `execution` feature. The experimental assistant and arithmetic example remain private. Package archives include the MIT license, a [registry README](../alpha/README.md), sources and the CLI template where applicable. Integration tests depend on checkout fixtures and run in the repository.

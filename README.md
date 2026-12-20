@@ -142,7 +142,7 @@ The current preview includes the Rust API, Cargo CLI, Kani 0.68.0 integration, w
 | --- | --- |
 | **Protected CI** | [Linux rechecks and measurements](docs/engineering/ci.md) are recorded. A separate collector identifies PR diagnostics. Default-branch rollout and enforced review remain open. |
 | **Verification test suite** | The [OCIP fixtures](tests/fixtures/ocip/) cover framing, session transitions, split inputs and release rules. The suite detected 13 seeded defects and completed a ten-minute differential fuzz run. These fixtures ship no protocol implementation. |
-| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Both crates are on crates.io. [Registry checks](docs/engineering/release.md#registry-verification) passed. Security reporting and signed GitHub release assets remain open. |
+| **Public alpha** | [Clean source installation](docs/engineering/ci.md#clean-source-installation) and three examples passed on Apple Silicon. Both crates are on crates.io. [Registry checks](docs/engineering/release.md#registry-verification) passed. Use the [private reporting channel](SECURITY.md#reporting) for security issues. |
 | **Optional proof assistance** | [Five local search tasks](docs/adr/003-assistance.md) passed independent reruns. This experiment accepts five expressions and has no authority over verification policy. |
 | **Hax and Lean beta** | [Research fixtures](tests/research/) separate extraction from theorem checking. Lean and Kani agree on byte addition. Proving the generated Lean translation remains open. |
 
