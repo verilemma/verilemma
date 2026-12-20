@@ -91,6 +91,7 @@ Each row is one deliverable. Task IDs are stable across [milestones](../../READM
 | VL-024h | Done | Prepare reviewable alpha artifacts from a clean revision and document first publication. |
 | VL-024i | Done | Consolidate eight components into library modules and migrate CLI, examples and tests. |
 | VL-024j | Done | Audit both packaged targets, rehearse installation and revise the publication runbook. |
+| VL-024k | Done | Verify published archives, install the CLI and test a standalone registry consumer. |
 
 ## Optional research and later releases
 

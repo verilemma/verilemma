@@ -541,3 +541,9 @@ Append a dated record for each completed or blocked task. Use the same fields on
 - Test — `sh scripts/check.sh`, `python3 -B scripts/release/rehearse.py --offline`, `CARGO_NET_OFFLINE=true python3.11 -B scripts/release/inventory.py > target/two-package-sbom.json`.
 - Result — 87 Rust and 40 Python tests passed. The installed CLI and the independent library consumer each planned two obligations from the packaged sources. Inventory validation accepted four workspace packages and 62 registry components.
 - Limits — The rehearsal uses unpacked sources and cached dependencies. Registry installation, signing and publishing remain separate steps.
+
+## VL-024k · 2026-12-20
+- Change — Recorded publication of the two alpha packages, their ownership and checksums. Updated the quick start and release notes to use the exact registry versions.
+- Test — In a temporary Cargo home with both downloaded crates and a cached index, ran `cargo install cargo-verilemma --version '=0.1.0-alpha.1' --locked --offline --root "$PWD"`, then `cargo verilemma plan --profile ci --manifest-path examples/minimal-arithmetic/verilemma.toml` from the repository root. Ran `cargo run --locked --offline --quiet` on the README consumer and `sh scripts/check.sh` in the checkout.
+- Result — Both archive digests matched the registry and staged packages. Both commands selected ADD-01 and ADD-02. The consumer lockfile resolved the registry checksum without local patches. 87 Rust and 40 Python tests passed.
+- Limits — Cargo used cached dependencies. No live solver, GitHub release, tag or signature was produced in this check.

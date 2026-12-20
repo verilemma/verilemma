@@ -1,6 +1,17 @@
 # Release readiness
 
-Verilemma uses the [MIT License](../../LICENSE). The library and CLI are pending publication. Five earlier component packages were uploaded separately. Keep publish disabled until maintainers confirm crate ownership, signing identities and release approval. Repository access alone cannot establish those decisions.
+Verilemma uses the [MIT License](../../LICENSE). Both alpha packages are on crates.io. Keep publication disabled in the development workspace.
+
+## Registry verification
+
+On 2026-12-20, the crates.io API listed `ogunkirikci` as publisher and sole owner of both 0.1.0-alpha.1 packages. Neither version was yanked. The downloaded archives matched the API checksums and the staged files from [main at 3ac9bdf](https://github.com/verilemma/verilemma/commit/3ac9bdf0a8fd5dff32f06ece9ac41050b84a9911d0338b7c18dc92b3188bd53b).
+
+| Package | SHA-256 |
+| --- | --- |
+| [verilemma](https://crates.io/crates/verilemma/0.1.0-alpha.1) | `64bce11fd996a7d25a830fb6bd832d65d365d4dc71faba66025d1cb0749b4df4` |
+| [cargo-verilemma](https://crates.io/crates/cargo-verilemma/0.1.0-alpha.1) | `ec31942d8395a978e8f84cc5abae53607f61ab665ffa431656fefaae3eabbd1a` |
+
+An isolated Cargo home used the downloaded archives, cached registry index and dependencies. Offline installation and a standalone consumer resolved the registry versions without path overrides. Both planned ADD-01 and ADD-02. This check did not run a solver. The GitHub prerelease and signing remain pending.
 
 ## Dependency inventory
 
@@ -42,7 +53,7 @@ With cached dependencies use `python3 -B scripts/release/rehearse.py --offline`.
 
 [Linux rehearsal 155951475671](https://github.com/verilemma/verilemma/actions/runs/50541913253/job/155951475671) at `83e86d5c369d214202c8dd3479a7a54c6a36fb7b1bdc46b2637e09c06ac93998` verified ten 0.1.0-alpha.1 candidates. Cargo skipped every upload. The independent rebuild and both planned properties passed.
 
-The initial upload published `verilemma-core`, `verilemma-backend`, `verilemma-config`, `verilemma-evidence` and `verilemma-executor` before a registry rate limit stopped publication. The [new layout](../adr/004-public-packages.md) has no dependency on those packages. Do not resume the old batch or reuse its staged files. Rebuild from the reviewed two-package revision. The earlier hosted rehearsal only covers the previous layout.
+The initial upload published `verilemma-core`, `verilemma-backend`, `verilemma-config`, `verilemma-evidence` and `verilemma-executor` before a registry rate limit stopped publication. The five component packages were subsequently removed. The [new layout](../adr/004-public-packages.md) has no dependency on those packages. Do not resume the old batch or reuse its staged files. Rebuild from the reviewed two-package revision. The earlier hosted rehearsal only covers the previous layout.
 
 ## GitHub prerelease draft
 
